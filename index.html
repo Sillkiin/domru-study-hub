@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дом.ру — Интерактивный конспект и тренажёр (День 1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b1220;
+      --card: #131d31;
+      --content: #0f172a;
+      --border: #24324c;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --link: #38bdf8;
+    }
+    html.light {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .tab-btn[aria-selected="true"],
+    .subtab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    code {
+      background: rgba(148, 163, 184, 0.16);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      font-size: 0.92em;
+    }
+    svg text { font-family: inherit; }
+  </style>
+</head>
+<body class="antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Дом.ру · День 1</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Интерактивный конспект и тренажёр</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">
+            Инфографики Nano Banana + оригинальные PDF-схемы (PPPoE &amp; DHCP opt.82) + стенд EQM + видео + 8 кейсов ДЗ.
+          </p>
+        </div>
+        <button id="theme-toggle" class="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
+          ☀️ Светлая тема
+        </button>
+      </div>
+
+      <!-- Quick Action Bar: Both PDFs + EQM + Rutube -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
+        <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--content)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">
+          📄 PDF: Роутер PPPoE ↗
+        </a>
+        <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--content)] hover:bg-[var(--success)] hover:text-[#082f49] transition">
+          📄 PDF: Роутер DHCP opt.82 ↗
+        </a>
+        <a href="https://eqm.dom-stp.ru/eqm" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">
+          🖥️ Стенд EQM ↗
+        </a>
+        <a href="https://rutube.ru/video/private/f79f0fdea5e5c1ee4fe0dc5d03c4ff4c/?p=pPv0FlcqFY-0Z3a8bnJrIQ" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">
+          🎬 Видео Rutube ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 whitespace-nowrap" role="tablist" id="main-tabs">
+      <button role="tab" aria-selected="true" data-tab="mustknow" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        📌 Главное на опрос
+      </button>
+      <button role="tab" aria-selected="false" data-tab="visuals" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        🗺️ Сеть и протоколы
+      </button>
+      <button role="tab" aria-selected="false" data-tab="wizard" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        🧭 Блок-схемы PDF
+      </button>
+      <button role="tab" aria-selected="false" data-tab="eqm" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        🖥️ Тестовый стенд EQM
+      </button>
+      <button role="tab" aria-selected="false" data-tab="video" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        🎬 Видео, Шрайтер, KPI
+      </button>
+      <button role="tab" aria-selected="false" data-tab="cards" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        🃏 Карточки (<span id="cards-badge">0/25</span>)
+      </button>
+      <button role="tab" aria-selected="false" data-tab="quiz" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        🎯 Кейсы ДЗ и тест
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 0: MUST KNOW FOR EXAM ==================== -->
+    <section id="panel-mustknow" class="space-y-4">
+
+      <!-- Nano Banana Infographics Showcase -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-bold">🎨 Визуальные шпаргалки (нажми на картинку, чтобы открыть на весь экран)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Удобно повторять с телефона</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <figure class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)] cursor-pointer group zoomable" data-src="./assets/infographic_protocols.jpg" data-cap="PPPoE vs DHCP opt.82 (IPoE)">
+            <img src="./assets/infographic_protocols.jpg" alt="PPPoE vs DHCP opt.82" class="w-full h-auto group-hover:opacity-95 transition" />
+            <figcaption class="px-3 py-2 text-xs font-medium flex justify-between items-center">
+              <span>PPPoE vs DHCP opt.82 (IPoE)</span>
+              <span class="text-[var(--primary)]">🔍 Увеличить</span>
+            </figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)] cursor-pointer group zoomable" data-src="./assets/infographic_eqm.jpg" data-cap="Шпаргалка диагностики EQM — День 1">
+            <img src="./assets/infographic_eqm.jpg" alt="Шпаргалка диагностики EQM" class="w-full h-auto group-hover:opacity-95 transition" />
+            <figcaption class="px-3 py-2 text-xs font-medium flex justify-between items-center">
+              <span>Шпаргалка диагностики EQM — День 1</span>
+              <span class="text-[var(--primary)]">🔍 Увеличить</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Circled Core Comparison: PPPoE vs IPoE -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
+          <h2 class="text-sm font-bold">Главное отличие PPPoE и IPoE (DHCP opt.82) — куда вводятся логин и пароль</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-3.5 space-y-1.5">
+            <div class="font-bold text-sm">🔑 PPPoE</div>
+            <p class="leading-relaxed">
+              Подключение, при котором <b class="underline">логин и пароль от провайдера вводятся вручную</b>:
+            </p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>в <b>веб-интерфейсе роутера</b> (раздел Интернет → тип <code>PPPoE</code> / <code>PPPoE Россия</code>);</li>
+              <li>либо <b>прямо в Windows</b>, если компьютер подключён кабелем напрямую к коммутатору провайдера без роутера.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border-2 border-[var(--success)] bg-[var(--content)] p-3.5 space-y-1.5">
+            <div class="font-bold text-sm">🌐 IPoE (DHCP Option 82)</div>
+            <p class="leading-relaxed">
+              В интерфейс роутера или Windows <b class="underline">логин и пароль вводить НЕ нужно</b> (там просто стоит <code>Dynamic IP / DHCP</code>).
+            </p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Авторизация проходит <b>самостоятельно через страницу <code>start.dom.ru</code></b> с любого устройства (телефон по Wi-Fi или ПК по кабелю), подключённого к роутеру/коммутатору.</li>
+              <li>На портале клиент вводит <b>номер договора и пароль</b> (при первом подключении или замене роутера).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Curator's #1 Trick Highlight -->
+        <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3.5 text-xs space-y-1">
+          <div class="font-bold text-[var(--warning)]">⚠️ АКЦЕНТ КУРАТОРА (спросят на опросе!): Зачем на PPPoE жать «Перевести на PPPoE»?</div>
+          <p class="leading-relaxed">
+            Даже если у клиента по тарифу уже стоит <b>PPPoE</b>, на каком-то этапе мог произойти <b>сбой (кривой переход на DHCP / IPoE с середины)</b>. В результате оборудование путается, в логе ошибок сыпется <code>Reject due ban PPPoE</code>, и роутер не может поднять сессию. <b>Принудительно нажимаем «Перевести на PPPoE»</b> — это исправляет сбой, чтобы подключение всё-таки установилось!
+          </p>
+        </div>
+      </div>
+
+      <!-- Callouts: EQM & PM -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">?</span>
+            <h3 class="text-sm font-bold">Сноска: что такое EQM?</h3>
+          </div>
+          <p class="leading-relaxed">
+            <b>EQM</b> (<i>Equipment Quality Monitoring</i>) — это <b>окно диагностики в ВЕБ АРМ</b>, которое в реальном времени опрашивает коммутатор в домовом шкафу (ДШ) и показывает состояние порта клиента: Admin/Oper, MAC за портом, скорость, дуплекс, дельту ошибок и сессии соседей.
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">?</span>
+            <h3 class="text-sm font-bold">Сноска: что такое РМ (Речевой модуль)?</h3>
+          </div>
+          <p class="leading-relaxed">
+            <b>РМ (Речевой модуль)</b> — это <b>готовая утверждённая фраза / скрипт</b>, которую ты обязан озвучить клиенту в конкретной ситуации.
+            <br/><span class="italic">Пример «РМ аварии»: «К сожалению, по вашему адресу сейчас общие технические ограничения, приносим извинения за неудобства. Срок восстановления — 4 часа (или постараемся восстановить в ближайшее время), могу подключить SMS-уведомление».</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Definitions & Abbreviations (High Contrast, Left-Aligned) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-sm font-bold">Определения параметров диагностики (выучить наизусть!)</h3>
+          </div>
+          <div class="divide-y divide-[var(--border)] text-xs leading-relaxed">
+            <div class="py-2"><b class="text-[var(--primary)]">1. Admin status</b> — программное состояние порта (<code>UP</code> — включён, <code>Down</code> — выключен).</div>
+            <div class="py-2"><b class="text-[var(--primary)]">2. Oper status</b> — физическое состояние порта (<code>UP</code> — есть линк, <code>Down</code> — нет линка).</div>
+            <div class="py-2"><b class="text-[var(--primary)]">3. Линк (Link)</b> — наличие связи («горит индикатор») между элементами сети (ПК ↔ роутер, роутер ↔ коммутатор и т.д.).</div>
+            <div class="py-2"><b class="text-[var(--primary)]">4. Скорость согласования порта</b> — максимальная физическая скорость работы, с которой согласовались устройство клиента и коммутатор. <span class="font-semibold text-[var(--success)]">Норма: 100 или 1000.</span></div>
+            <div class="py-2"><b class="text-[var(--primary)]">5. Duplex порта</b> — режим работы: одновременная передача в обе стороны (<code>Full-Duplex</code>) или поочерёдная (<code>Half-Duplex</code>). <span class="font-semibold text-[var(--success)]">Норма: только Full.</span></div>
+            <div class="py-2"><b class="text-[var(--primary)]">6. Дельта ошибок порта</b> — значение, показывающее наличие/отсутствие роста входящих/исходящих ошибок с клиентского порта. <span class="font-semibold text-[var(--success)]">Норма: 0.</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-sm font-bold">Аббревиатуры (выучить!)</h3>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-baseline gap-2.5 py-1 border-b border-[var(--border)]">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">ААО (ДИ)</span>
+              <span class="font-medium">Администраторы активного оборудования (Дежурные инженеры)</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 py-1 border-b border-[var(--border)]">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">СЗ</span>
+              <span class="font-medium">Сервисная заявка</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 py-1 border-b border-[var(--border)]">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">СИ</span>
+              <span class="font-medium">Сервисный инженер (выездной техник)</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 py-1 border-b border-[var(--border)]">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">РМ</span>
+              <span class="font-medium">Речевой модуль (утверждённый скрипт)</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 py-1 border-b border-[var(--border)]">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">ДШ</span>
+              <span class="font-medium">Домовой шкаф (с коммутатором)</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 py-1 border-b border-[var(--border)]">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">EQM</span>
+              <span class="font-medium">Окно диагностики порта в ВЕБ АРМ</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 py-1">
+              <span class="w-20 shrink-0 font-bold text-[var(--primary)]">ЗУ</span>
+              <span class="font-medium">Заводские установки (сброс Reset)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Must-Know Exam Checklist -->
+      <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>
+          <h3 class="text-sm font-bold">Что ещё 100% спросят на опросе (акценты куратора + ДЗ)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 leading-relaxed">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">🔒 Локаут vs Чёрный список IPoE</div>
+            <div><b>Локаут</b> — временный «домашний арест» за частые запросы роутера к коммутатору (неверный пароль, DDoS).</div>
+            <div><b>ЧС IPoE</b> — «тюрьма»: если запросы не прекратились, коммутатор блокирует жёстче (исключаем вручную).</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">💡 Как проверить линк на роутере</div>
+            <div>• <b>Есть индикаторы LAN:</b> кабель <code>WAN → LAN</code>, проверяем лампочку LAN, <b>обязательно возвращаем в WAN</b>.</div>
+            <div>• <b>Нет индикаторов LAN:</b> смотрим «глобус / планету» (зелёный или красный = линк есть).</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">📦 5 пакетов PPPoE + 3 поля DHCP opt.82</div>
+            <div>• <b>PPPoE (без подглядок!):</b> <code>PADI</code> (поиск BRAS) → <code>PADO</code> (ответ BRAS) → <code>PADR</code> (логин/пароль) → <code>PADS</code> (Session ID) → <code>PADT</code> (завершение).</div>
+            <div>• <b>DHCP opt.82 (в БД):</b> MAC устройства + MAC коммутатора + № порта (+ логин/пароль).</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">📊 KPI + FLR + Проверка IP на ПК</div>
+            <div>• <b>KPI:</b> <code>AHT</code> (время), <code>ГОК</code> (бизнес-процессы), <code>CSAT</code> (оценки), <code>SL</code> (95/40). <b>FLR</b> — решено с 1-го звонка без СЗ.</div>
+            <div>• <b>Выдача IP на ПК:</b> в Сведениях подключения должен быть <b>Шлюз по умолчанию IPv4</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Types of Questions -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">4</span>
+          <h3 class="text-sm font-bold">3 типа вопросов — живые примеры для опроса</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Открытые (развёрнутый ответ)</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><i>«Что именно происходит при попытке открыть сайт?»</i></li>
+              <li><i>«Какие индикаторы сейчас горят на роутере?»</i></li>
+              <li><i>«После чего перестал работать интернет?»</i></li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Закрытые (ответ «Да / Нет»)</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><i>«Вы сейчас находитесь дома?»</i></li>
+              <li><i>«У вас установлен Wi-Fi роутер?»</i></li>
+              <li><i>«Интернет не работает на всех устройствах?»</i></li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">Альтернативные («или–или»)</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><i>«Вам удобно провести диагностику сейчас или заказать обратный звонок?»</i></li>
+              <li><i>«Будем настраивать роутер вместе сейчас или вызвать специалиста на дом?»</i></li>
+              <li><i>«Вы выходите в интернет по Wi-Fi или по кабелю?»</i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: VISUAL NETWORK MAP & PROTOCOLS ==================== -->
+    <section id="panel-visuals" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold">Как устроена рабочая сеть Дом.ру (интерактивная схема)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Нажми на любой узел на схеме, чтобы увидеть, за что он отвечает и что мы проверяем в диагностике.</p>
+        </div>
+
+        <div class="w-full overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <svg viewBox="0 0 820 175" class="w-full min-w-[640px] h-auto" id="net-svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.6" />
+              </marker>
+            </defs>
+            <line x1="150" y1="80" x2="205" y2="80" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" marker-end="url(#arr)" />
+            <line x1="355" y1="80" x2="410" y2="80" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" marker-end="url(#arr)" />
+            <line x1="560" y1="80" x2="615" y2="80" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" marker-end="url(#arr)" />
+            <text x="177" y="68" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">WAN</text>
+            <text x="382" y="68" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">opt.82</text>
+            <text x="587" y="68" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">IP</text>
+
+            <g class="net-node cursor-pointer" data-node="client">
+              <rect x="10" y="25" width="140" height="110" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+              <text x="80" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">1. Квартира</text>
+              <text x="80" y="75" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Роутер / ПК</text>
+              <text x="80" y="96" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">MAC клиента</text>
+              <text x="80" y="116" text-anchor="middle" font-size="11" fill="var(--primary)">Индикация / Линк</text>
+            </g>
+            <g class="net-node cursor-pointer" data-node="switch">
+              <rect x="210" y="25" width="145" height="110" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="282" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">2. ДШ (Коммутатор)</text>
+              <text x="282" y="75" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Admin / Oper Status</text>
+              <text x="282" y="96" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">MAC коммута + № порта</text>
+              <text x="282" y="116" text-anchor="middle" font-size="11" fill="var(--primary)">100/1000 Full · Дельта 0</text>
+            </g>
+            <g class="net-node cursor-pointer" data-node="bras">
+              <rect x="415" y="25" width="145" height="110" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="487" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">3. BRAS + БД</text>
+              <text x="487" y="75" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Авторизация</text>
+              <text x="487" y="96" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Локаут / ЧС / Лог</text>
+              <text x="487" y="116" text-anchor="middle" font-size="11" fill="var(--primary)">Белый IP vs 172.x</text>
+            </g>
+            <g class="net-node cursor-pointer" data-node="internet">
+              <rect x="620" y="25" width="190" height="110" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="715" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">4. Итог соединения</text>
+              <text x="715" y="76" text-anchor="middle" font-size="12" fill="var(--success)">Белый IP → Интернет</text>
+              <text x="715" y="98" text-anchor="middle" font-size="12" fill="var(--warning)">Серый 172.x → redirect</text>
+              <text x="715" y="118" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">start.dom.ru / оплата</text>
+            </g>
+          </svg>
+        </div>
+        <div id="net-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs leading-relaxed"></div>
+      </div>
+
+      <!-- PPPoE Interactive 5 Steps -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">PPPoE — 5 шагов установления соединения</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Кликай шаги, чтобы запомнить порядок пакетов по мнемонике.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="pppoe-prev" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">←</button>
+            <button id="pppoe-next" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Следующий шаг →</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5" id="pppoe-pills"></div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4">
+          <div class="grid grid-cols-3 items-center gap-2 text-center">
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+              <div class="text-base">💻 / 📡</div>
+              <div class="text-xs font-bold">Клиент</div>
+              <div class="text-xs text-[var(--muted-foreground)]">MAC отправителя</div>
+            </div>
+            <div class="space-y-1">
+              <div id="pppoe-packet-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">PADI</div>
+              <div id="pppoe-arrow" class="text-base font-mono font-bold text-[var(--primary)]">───────▶</div>
+              <div id="pppoe-mnemonic" class="text-xs font-medium text-[var(--muted-foreground)]"></div>
+            </div>
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+              <div class="text-base">🏢</div>
+              <div class="text-xs font-bold">BRAS</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Access Concentrator</div>
+            </div>
+          </div>
+          <p id="pppoe-desc" class="text-xs mt-3 pt-3 border-t border-[var(--border)] leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- DHCP opt.82 Interactive -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">DHCP opt.82 (подвид IPoE) — белый IP vs серый 172.x</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">В роутере стоит Dynamic IP (DHCP). Логин и пароль в роутер НЕ вводятся.</p>
+          </div>
+          <button id="dhcp-step-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Следующий шаг →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2" id="dhcp-steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PDF FLOWCHART WIZARD + ORIGINAL PDF VIEWER ==================== -->
+    <section id="panel-wizard" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">PDF-схема:</span>
+            <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]">
+              <button id="proto-dhcp" class="px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">DHCP opt.82</button>
+              <button id="proto-pppoe" class="px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]">PPPoE</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="wiz-back" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer" disabled>← Назад</button>
+            <button id="wiz-reset" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">↺ С начала</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 text-center text-xs">
+          <button data-jump="res_si" class="wiz-quick p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-bold">Нет пинга</div><div class="text-[var(--muted-foreground)]">→ СЗ на СИ</div>
+          </button>
+          <button data-jump="res_rm" class="wiz-quick p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-bold">Авария ДШ</div><div class="text-[var(--muted-foreground)]">→ РМ аварии</div>
+          </button>
+          <button data-jump="res_aao" class="wiz-quick p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-bold">Down / Down</div><div class="text-[var(--muted-foreground)]">→ СЗ на ААО</div>
+          </button>
+          <button data-jump="indication" class="wiz-quick p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-bold">Up / Down</div><div class="text-[var(--muted-foreground)]">→ Индикация</div>
+          </button>
+          <button data-jump="mac_check" class="wiz-quick p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-bold">Up / Up</div><div class="text-[var(--muted-foreground)]">→ MAC порта</div>
+          </button>
+          <button data-jump="no_eqm_cable" class="wiz-quick p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-bold">Нет EQM</div><div class="text-[var(--muted-foreground)]">→ Кабель/линк</div>
+          </button>
+        </div>
+
+        <div id="wiz-crumbs" class="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]"></div>
+        <div id="wiz-stage" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3"></div>
+
+        <!-- Original PDF Files Card (Open / Download / Inline Preview) -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold">📄 Оригинальные PDF блок-схемы (всегда под рукой)</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Открыть PPPoE.pdf ↗</a>
+              <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[#082f49] transition">Открыть DHCP_opt82.pdf ↗</a>
+              <button id="toggle-pdf-embed" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">👁️ Показать PDF прямо здесь</button>
+            </div>
+          </div>
+          <div id="pdf-embed-wrap" class="hidden space-y-2">
+            <div class="flex gap-2">
+              <button data-pdf="./docs/router_pppoe.pdf" class="pdf-pick px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Схема PPPoE</button>
+              <button data-pdf="./docs/router_dhcp_opt82.pdf" class="pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Схема DHCP opt.82</button>
+            </div>
+            <iframe id="pdf-iframe" src="./docs/router_pppoe.pdf" class="w-full h-[540px] rounded-lg border border-[var(--border)] bg-white"></iframe>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
+            <summary class="font-semibold cursor-pointer select-none">🌐 Веб-интерфейс не открывается</summary>
+            <ol class="list-decimal pl-4 mt-2 space-y-1">
+              <li>Перезагрузить роутер.</li>
+              <li>Проверить схему: нет ли петли <code>LAN ↔ LAN</code>.</li>
+              <li>Открыть с другого устройства.</li>
+              <li>Проверить выдачу IP (есть ли <b>Шлюз по умолчанию IPv4</b>).</li>
+              <li>Сбросить роутер до <b>ЗУ (Reset)</b> → открыть повторно.</li>
+              <li>Не открылся → <b>Тип собственности роутера</b>.</li>
+            </ol>
+          </details>
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
+            <summary class="font-semibold cursor-pointer select-none">💡 Проверка линка на роутере</summary>
+            <ul class="list-disc pl-4 mt-2 space-y-1">
+              <li><b>Есть индикаторы LAN:</b> кабель <code>WAN → LAN</code>, проверить лампочку, <b>вернуть в WAN</b>.</li>
+              <li><b>Нет индикаторов LAN:</b> смотрим на «глобус / планету» (зелёный или красный = линк есть).</li>
+              <li><b>Только 1 общий индикатор</b> (Huawei, Xiaomi, DIR-830M): «нет возможности проверить».</li>
+            </ul>
+          </details>
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
+            <summary class="font-semibold cursor-pointer select-none">⚖️ Главные отличия PPPoE vs DHCP</summary>
+            <ul class="list-disc pl-4 mt-2 space-y-1">
+              <li><b>MAC есть → после неавторизованных:</b><br/>DHCP: <code>start.dom.ru</code> → Dynamic IP → основная стажировка.<br/>PPPoE: настройки → «Неверный пароль» → ЧС IPoE → <b>Сессии у соседей</b>.</li>
+              <li><b>Нет EQM + Reject due ban PPPoE:</b><br/>DHCP: модель роутера (старый → продажа → отказ → PPPoE).<br/>PPPoE: сразу <b>Перевести на PPPoE</b>.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FULL INTERACTIVE EQM TEST STAND ==================== -->
+    <section id="panel-eqm" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-eqmtab="main" aria-selected="true" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">Главное окно (FTTH/Ethernet)</button>
+            <button data-eqmtab="session" aria-selected="false" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Проверка сессии</button>
+            <button data-eqmtab="neighbors" aria-selected="false" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Сессии соседей</button>
+          </div>
+          <a href="https://eqm.dom-stp.ru/eqm" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--link)] underline">Открыть оригинал eqm.dom-stp.ru ↗</a>
+        </div>
+
+        <div id="eqm-sub-main" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold">Переключатели стенда (как в EQM)</div>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">Протокол клиента</span>
+              <select id="eqm-proto" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
+                <option value="dhcp">DHCP opt.82</option>
+                <option value="pppoe">PPPoE</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">Состояние портов (Admin / Oper)</span>
+              <select id="eqm-status" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
+                <option value="up_up">Admin UP / Oper UP</option>
+                <option value="up_down">Admin UP / Oper DOWN</option>
+                <option value="down_down">Admin DOWN / Oper DOWN</option>
+                <option value="no_ping">Не выполнен пинг коммутатора</option>
+                <option value="no_eqm">Ошибка EQM (нет данных)</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">MAC за портом</span>
+              <select id="eqm-mac" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
+                <option value="client">Есть MAC клиента (50-C7-BF-BB-24-56)</option>
+                <option value="none">Нет MAC адреса (NO)</option>
+                <option value="multi">Несколько MAC адресов</option>
+                <option value="foreign">Чужой MAC</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">Скорость и Duplex порта</span>
+              <select id="eqm-speed" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
+                <option value="100_fd">100 FD (норма)</option>
+                <option value="1000_fd">1000 FD (норма)</option>
+                <option value="100_hd">100 HD (отклонение!)</option>
+                <option value="10_fd">10 FD (отклонение!)</option>
+                <option value="10_hd">10 HD (отклонение!)</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-[var(--muted-foreground)]">Ошибки за портом (Дельта)</span>
+              <select id="eqm-delta" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
+                <option value="0">Нет ошибок (дельта=0)</option>
+                <option value="grow">Копятся ошибки (дельта=65 / 7)</option>
+              </select>
+            </label>
+            <div class="pt-1 flex gap-2">
+              <button id="eqm-btn-reboot" class="flex-1 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-medium cursor-pointer">🔄 Перезапустить порт</button>
+              <button id="eqm-btn-reseterr" class="flex-1 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-medium cursor-pointer">🧹 Сбросить ошибки</button>
+            </div>
+            <div id="eqm-action-toast" class="text-[var(--primary)] font-medium min-h-[16px]"></div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+                <div class="font-bold mb-1.5 pb-1 border-b border-[var(--border)]">Коммутатор и порт (1-й день)</div>
+                <div id="eqm-table-left" class="divide-y divide-[var(--border)]"></div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+                <div class="font-bold mb-1.5 pb-1 border-b border-[var(--border)]">Линия, ошибки, соседи</div>
+                <div id="eqm-table-right" class="divide-y divide-[var(--border)]"></div>
+              </div>
+            </div>
+            <div id="eqm-verdict" class="rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-3.5 space-y-1"></div>
+          </div>
+        </div>
+
+        <div id="eqm-sub-session" class="hidden space-y-3 text-xs">
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="font-semibold">Сценарий сессии:</span>
+            <button data-sess="active" class="sess-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Активная сессия</button>
+            <button data-sess="none" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Нет сессии</button>
+            <button data-sess="redirect" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Закрытый доступ (172 + redirect)</button>
+            <button data-sess="ban" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Лог: Reject due ban PPPoE</button>
+            <button data-sess="unauth" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Неавторизованные IPoE</button>
+          </div>
+          <div id="eqm-session-view" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 leading-relaxed"></div>
+        </div>
+
+        <div id="eqm-sub-neighbors" class="hidden space-y-3 text-xs">
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="font-semibold">Сценарий у соседей (ветка PPPoE):</span>
+            <button data-nb="ok" class="nb-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">У соседей всё OK</button>
+            <button data-nb="same" class="nb-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Упали в ОДНО время (10:57–10:58)</button>
+            <button data-nb="diff" class="nb-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Упали в РАЗНОЕ время</button>
+          </div>
+          <div id="eqm-neighbors-view" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: VIDEO, COMPANY, SHREITER, KPI ==================== -->
+    <section id="panel-video" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Rutube · 16:44</span>
+              <h2 class="text-sm font-bold">Добро пожаловать в Дом.Ru! (Полная выжимка)</h2>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ЭР-Телеком (май 2001, Пермь: «Элсвязь» + «Рейтелеком»). Принцип: «Изменение мира к лучшему».</p>
+          </div>
+          <a href="https://rutube.ru/video/private/f79f0fdea5e5c1ee4fe0dc5d03c4ff4c/?p=pPv0FlcqFY-0Z3a8bnJrIQ" target="_blank" rel="noopener noreferrer"
+             class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            ▶ Смотреть видео ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-base font-bold text-[var(--primary)]">Топ-1</div>
+            <div class="text-xs text-[var(--muted-foreground)]">по скорости интернета в РФ</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-base font-bold text-[var(--primary)]">Топ-2 / Топ-5</div>
+            <div class="text-xs text-[var(--muted-foreground)]">провайдеров / телеком РФ</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-base font-bold text-[var(--primary)]">95 000 км</div>
+            <div class="text-xs text-[var(--muted-foreground)]">оптоволокна · 56 городов</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-base font-bold text-[var(--primary)]">№1 в РФ</div>
+            <div class="text-xs text-[var(--muted-foreground)]">домофонная компания</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"><b>🌐 Интернет:</b> технология «Оптика дома», мониторинг 24/7 до устройства клиента.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"><b>📺 Цифровое ТВ (Movix):</b> единая платформа на всех устройствах, управление просмотром, видеотека.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"><b>📡 Аналоговое/Кабельное ТВ:</b> 50–60 аналог. каналов (vs 20 у антенны) + &gt;133 цифровых с DVB-C.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"><b>🚪 Домофония:</b> по существующей линии, «Умный Дом.ру», архив <b>7 дней</b>, без доп. платы, доступ по приглашению.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"><b>📷 Видеонаблюдение:</b> внутренние/внешние камеры в «Умный Дом.ру», доступ только у клиента, архив.</div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]"><b>☎️ Телефонная связь</b> + экосистема Умного дома.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold">Телефонное общение и 2-частная конструкция</h3>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div><b>Плюсы телефона:</b> безопасность, нет визуальной оценки, можно смотреть шпаргалки/БЗ.</div>
+            <div><b>Главное правило:</b> впечатление складывается за <b>7–10 секунд</b> и переносится на всю компанию. Инструмент — голос и речь (без слов-паразитов, верные ударения).</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)] space-y-1">
+            <div class="font-bold">Формула 2-частной речевой конструкции:</div>
+            <div><b>Часть 1 (специалист):</b> что вижу / делаю / могу сделать.</div>
+            <div><b>Часть 2 (клиент):</b> что нужно сделать клиенту.</div>
+            <div class="italic text-[var(--muted-foreground)]">«Я вас сейчас переключу на старшего специалиста, оставайтесь, пожалуйста, на линии до соединения».</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+            <span class="text-[var(--warning)] font-semibold">Запрет упоминания РКН:</span> говорим <i>«сложности с регулированием работы иностранных онлайн-сервисов»</i>.
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold">Типология Тома Шрайтера (нажми на тип)</h3>
+          <div class="grid grid-cols-2 gap-1.5" id="shreiter-btns"></div>
+          <div id="shreiter-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+        <h3 class="text-sm font-bold">3 кита оценки КЦ (KPI), FLR и Домашнее задание</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">1. Доступность — SL</div>
+            <div><b>Service Level</b> (напр. <b>95/40</b> = 95% звонков за ≤40 сек). Критична <b>дисциплина</b> (без опозданий!).</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">2. Качество — ГОК + CSAT</div>
+            <div><b>ГОК</b> — соблюдение БП/вежливости. <b>CSAT</b> — оценки клиентов (хорошие к плохим).</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">3. Результативность — AHT</div>
+            <div><b>Average Handle Time</b> = разговор + постобработка (заявка, поиск инфы).</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--warning)]">Бонус — FLR</div>
+            <div>Не в KPI, но смотрят: доля вопросов, решённых <b>в 1 точке контакта</b> без создания СЗ.</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">3 правила успеха в КЦ: 1) Не опаздывай · 2) Изучай регламенты · 3) Будь вежлив.</div>
+          <div class="pt-1 border-t border-[var(--border)] font-semibold">Чек-лист ДЗ:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw1" /> 1. Блок-схемы PPPoE / DHCP</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw2" /> 2. Термины EQM и аббревиатуры</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw3" /> 3. Локаут, ЧС IPoE, Проверка линка</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw4" /> 4. Видео от РГ («Добро пожаловать»)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw5" /> 5. KPI (SL, AHT, ГОК, CSAT) + FLR + 8 кейсов</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: FLASHCARDS (25) ==================== -->
+    <section id="panel-cards" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5" id="card-filters">
+            <button data-cat="all" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Все (25)</button>
+            <button data-cat="abbr" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">Аббревиатуры</button>
+            <button data-cat="eqm" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">EQM и Сеть</button>
+            <button data-cat="trick" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">С подвохом</button>
+            <button data-cat="video" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">Видео и KPI</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <span id="card-counter">1 / 25</span>
+            <button id="card-reset-progress" class="underline hover:text-[var(--foreground)] cursor-pointer">Сбросить</button>
+          </div>
+        </div>
+
+        <div id="flashcard" class="rounded-xl border-2 border-[var(--border)] bg-[var(--content)] p-6 min-h-[200px] flex flex-col justify-between cursor-pointer select-none hover:border-[var(--primary)] transition">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="card-tag" class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-medium"></span>
+            <span id="card-side-hint">Нажми, чтобы перевернуть ↻</span>
+          </div>
+          <div class="my-4 text-center">
+            <div id="card-front" class="text-base sm:text-lg font-bold"></div>
+            <div id="card-back" class="hidden text-xs sm:text-sm leading-relaxed text-left mt-3 pt-3 border-t border-[var(--border)]"></div>
+          </div>
+          <div class="text-center text-xs text-[var(--muted-foreground)]" id="card-status-text"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="card-prev" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">← Предыдущая</button>
+          <div class="flex items-center gap-2">
+            <button id="card-repeat" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--warning)] cursor-pointer">🔁 Повторить</button>
+            <button id="card-known" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">✅ Запомнил</button>
+          </div>
+          <button id="card-next" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">Следующая →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: QUIZ ==================== -->
+    <section id="panel-quiz" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold">Кейсы и тест</h2>
+            <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]">
+              <button id="qmode-hw" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📋 8 кейсов ДЗ (со скринами)</button>
+              <button id="qmode-extra" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]">🧠 Видео, протоколы и подвохи (10)</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="quiz-score" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-semibold">Счёт: 0 / 0</span>
+            <button id="quiz-restart" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">↺ Заново</button>
+          </div>
+        </div>
+        <div id="quiz-body" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="max-w-5xl w-full space-y-2">
+      <div class="flex items-center justify-between text-white text-xs">
+        <span id="lb-cap" class="font-semibold"></span>
+        <button id="lb-close" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer">✕ Закрыть</button>
+      </div>
+      <img id="lb-img" src="" alt="" class="w-full max-h-[85vh] object-contain rounded-xl border border-white/20" />
+    </div>
+  </div>
+
+  <script>
+    // ==================== THEME TOGGLE ====================
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('light', mode === 'light');
+      themeBtn.textContent = mode === 'light' ? '🌙 Тёмная тема' : '☀️ Светлая тема';
+      try { localStorage.setItem('domru_theme', mode); } catch (_) {}
+    }
+    try { applyTheme(localStorage.getItem('domru_theme') || 'dark'); } catch (_) {}
+    themeBtn.addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+    });
+
+    // ==================== LIGHTBOX ====================
+    const lb = document.getElementById('lightbox');
+    function openLightbox(src, cap) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap || '';
+      lb.classList.remove('hidden');
+    }
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.add('hidden'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.add('hidden'); });
+    document.querySelectorAll('.zoomable').forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.src, el.dataset.cap));
+    });
+
+    // ==================== PDF INLINE PREVIEW ====================
+    document.getElementById('toggle-pdf-embed').addEventListener('click', () => {
+      document.getElementById('pdf-embed-wrap').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.pdf-pick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('pdf-iframe').src = btn.dataset.pdf;
+        document.querySelectorAll('.pdf-pick').forEach(b => {
+          b.className = b === btn
+            ? 'pdf-pick px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer'
+            : 'pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+        });
+      });
+    });
+
+    // ==================== MAIN TABS ====================
+    const tabBtns = document.querySelectorAll('#main-tabs [role="tab"]');
+    const panels = {
+      mustknow: document.getElementById('panel-mustknow'),
+      visuals: document.getElementById('panel-visuals'),
+      wizard: document.getElementById('panel-wizard'),
+      eqm: document.getElementById('panel-eqm'),
+      video: document.getElementById('panel-video'),
+      cards: document.getElementById('panel-cards'),
+      quiz: document.getElementById('panel-quiz')
+    };
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== target));
+      });
+    });
+
+    // ==================== TAB 1: SVG NETWORK + PROTOCOLS ====================
+    const NET_INFO = {
+      client: '<b>1. Квартира (Роутер / ПК):</b> кабель провайдера должен быть в <b>WAN</b> (не в LAN!). Проверяем питание, индикацию, линк (глобус или тест WAN→LAN), отсутствие петли <code>LAN↔LAN</code> и правильный тип подключения (PPPoE или Dynamic IP).',
+      switch: '<b>2. Домовой шкаф — ДШ (Коммутатор):</b> именно его мы видим в <b>EQM</b>. Здесь смотрим Admin/Oper status, MAC за портом, скорость (100/1000) и Full-Duplex, дельту ошибок (0). В DHCP opt.82 коммутатор дописывает к запросу <b>свой MAC и № порта</b>.',
+      bras: '<b>3. BRAS (Access Concentrator) + БД:</b> сервер доступа, который сверяет логин/пароль (PPPoE) или связку <code>MAC клиента + MAC коммутатора + порт</code> (DHCP opt.82). Здесь же живут <b>Локаут</b>, <b>ЧС IPoE</b> и <b>Лог ошибок</b>.',
+      internet: '<b>4. Итог соединения:</b> если всё совпало → выдаётся <b>белый IP-адрес</b> и полный доступ в интернет. Если данных нет, сменился роутер или не оплачено → выдаётся <b>серый IP 172.x.x.x (redirect)</b> с доступом только на <code>start.dom.ru</code>.'
+    };
+    function selectNetNode(key) {
+      document.querySelectorAll('.net-node rect').forEach(r => r.setAttribute('stroke', 'var(--border)'));
+      const active = document.querySelector(`.net-node[data-node="${key}"] rect`);
+      if (active) active.setAttribute('stroke', 'var(--primary)');
+      document.getElementById('net-detail').innerHTML = NET_INFO[key];
+    }
+    document.querySelectorAll('.net-node').forEach(g => g.addEventListener('click', () => selectNetNode(g.dataset.node)));
+    selectNetNode('client');
+
+    const PPPOE_STEPS = [
+      { code: 'PADI', dir: '───────▶', mnem: '«Поди найди BRAS»', desc: 'Шаг 1 (Initiation): широковещательный пакет всем в сети. Содержит MAC отправителя (клиента), MAC получателя не указан — ищем сервер BRAS.' },
+      { code: 'PADO', dir: '◀───────', mnem: '«Подо-ответ от BRAS»', desc: 'Шаг 2 (Offer): BRAS отвечает адресно нашему устройству — указывает свой MAC-адрес и имя предоставляемой службы.' },
+      { code: 'PADR', dir: '───────▶', mnem: '«Падр — дай доступ (логин/пароль)»', desc: 'Шаг 3 (Request): устройство передаёт BRAS учётные данные (логин и пароль) для сверки с базой.' },
+      { code: 'PADS', dir: '◀───────', mnem: '«Падс — сессия одобрена!»', desc: 'Шаг 4 (Session-confirmation): BRAS одобряет запрос, выдаёт уникальный Session ID и сетевые параметры. Интернет работает!' },
+      { code: 'PADT', dir: '◀─────▶', mnem: '«Падт — завершение (пока!)»', desc: 'Шаг 5 (Terminate): завершение сессии по запросу со стороны BRAS или компьютера/роутера.' }
+    ];
+    let pppoeIdx = 0;
+    function renderPppoe() {
+      const pills = document.getElementById('pppoe-pills');
+      pills.innerHTML = PPPOE_STEPS.map((s, i) => `
+        <button data-i="${i}" class="pppoe-pill py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${i === pppoeIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+          ${i + 1}. ${s.code}
+        </button>`).join('');
+      pills.querySelectorAll('.pppoe-pill').forEach(b => b.addEventListener('click', () => { pppoeIdx = Number(b.dataset.i); renderPppoe(); }));
+      const cur = PPPOE_STEPS[pppoeIdx];
+      document.getElementById('pppoe-packet-badge').textContent = cur.code;
+      document.getElementById('pppoe-arrow').textContent = cur.dir;
+      document.getElementById('pppoe-mnemonic').textContent = cur.mnem;
+      document.getElementById('pppoe-desc').textContent = cur.desc;
+    }
+    document.getElementById('pppoe-next').addEventListener('click', () => { pppoeIdx = (pppoeIdx + 1) % PPPOE_STEPS.length; renderPppoe(); });
+    document.getElementById('pppoe-prev').addEventListener('click', () => { pppoeIdx = (pppoeIdx - 1 + PPPOE_STEPS.length) % PPPOE_STEPS.length; renderPppoe(); });
+    renderPppoe();
+
+    const DHCP_STEPS = [
+      { title: '1. Устройство (Dynamic IP)', text: 'При подключении кабеля отправляет в сеть запрос со своим MAC-адресом.' },
+      { title: '2. Коммутатор (Option 82)', text: 'Перехватывает запрос и добавляет: свой MAC-адрес + номер порта клиента.' },
+      { title: '3. Сверка с БД', text: 'БД проверяет связку: ФИО + MAC устройства + порт + MAC коммутатора.' },
+      { title: '4. Белый IP или 172.x', text: 'Совпало → Белый IP (интернет). Нет/новый роутер → Серый 172.x (портал авторизации).' }
+    ];
+    let dhcpIdx = 0;
+    function renderDhcp() {
+      const grid = document.getElementById('dhcp-steps-grid');
+      grid.innerHTML = DHCP_STEPS.map((s, i) => `
+        <div data-i="${i}" class="dhcp-card p-3 rounded-lg border transition cursor-pointer ${i === dhcpIdx ? 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)] bg-[var(--content)] opacity-75'}">
+          <div class="text-xs font-bold">${s.title}</div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">${s.text}</p>
+        </div>`).join('');
+      grid.querySelectorAll('.dhcp-card').forEach(c => c.addEventListener('click', () => { dhcpIdx = Number(c.dataset.i); renderDhcp(); }));
+    }
+    document.getElementById('dhcp-step-btn').addEventListener('click', () => { dhcpIdx = (dhcpIdx + 1) % DHCP_STEPS.length; renderDhcp(); });
+    renderDhcp();
+
+    // ==================== TAB 2: PDF WIZARD ====================
+    let wizProto = 'dhcp', wizHistory = ['start'];
+    const WIZ_NODES = {
+      start: { title: 'Шаг 1: Аварии и общие ограничения', desc: 'Проверяем договор: авария на адресе, ППР или дебиторская задолженность (неоплата).', options: [{ label: 'Есть авария / ППР / задолженность', next: 'res_rm' }, { label: 'Ограничений нет', next: 'session' }] },
+      session: { title: 'Шаг 2: Проверяем наличие сессии', desc: 'Кликаем логин клиента в ВЕБ АРМ → «Найти сессию».', options: [{ label: 'Сессия есть', next: 'kill_session' }, { label: 'Нет сессии', next: 'reboot_router' }] },
+      kill_session: { title: 'Убийство сессии + перезагрузка роутера', desc: 'Запускаем сценарий убийства сессии в ВЕБ АРМ → ждём исчезновения → перезагружаем роутер.', options: [{ label: 'Сессия установилась, но страницы не открываются', next: 'res_staj' }, { label: 'Сессия не установилась', next: 'diag' }] },
+      reboot_router: { title: 'Перезагружаем роутер по питанию', desc: 'Отключаем роутер из розетки на пару секунд и включаем обратно.', options: [{ label: 'Заработало!', next: 'res_ok' }, { label: 'Сессия не установилась', next: 'diag' }] },
+      diag: { title: 'Шаг 3: Сценарий диагностики в ВЕБ АРМ (EQM)', desc: 'Смотрим опрос коммутатора и значения Admin Status / Oper Status.', options: [{ label: 'Не выполнен пинг коммутатора', next: 'res_si' }, { label: 'Авария на ДШ', next: 'res_rm' }, { label: 'Admin Down / Oper Down', next: 'res_aao' }, { label: 'Admin UP / Oper Down', next: 'indication' }, { label: 'Admin UP / Oper UP', next: 'mac_check' }, { label: 'Нет информации EQM', next: 'no_eqm_cable' }] },
+      indication: { title: 'Admin UP / Oper Down: Индикация на роутере', desc: 'Горят ли лампочки на роутере?', options: [{ label: 'Индикация есть', next: 'up_down_cable' }, { label: 'Индикации нет', next: 'no_power' }] },
+      up_down_cable: { title: 'Целостность кабеля и схема подключения', desc: 'Проверяем целостность линии и плотность кабеля → не помогло → проверяем схему подключения.', options: [{ label: 'Помогло', next: 'res_ok' }, { label: 'Не помогло', next: 'res_si' }] },
+      no_power: { title: 'Проверка питания роутера', desc: 'Кабель питания / кнопка включения на корпусе / другая розетка.', options: [{ label: 'Включился, работает', next: 'res_ok' }, { label: 'Не помогло → Тип собственности', next: 'ownership' }] },
+      ownership: { title: 'Тип собственности роутера', desc: 'Проверяем по договору: аренда/гарантия или свой/гарантия истекла.', options: [{ label: 'В аренде / на гарантии', next: 'res_si' }, { label: 'Роутер клиента / гарантия закончилась', next: 'res_sell' }] },
+      mac_check: { title: 'Admin UP / Oper UP: MAC-адрес за портом', desc: 'Что отображается в строке «MAC за портом»?', options: [{ label: 'Нет MAC-адреса (NO)', next: 'no_mac_port' }, { label: 'MAC-адрес клиента', next: 'client_mac_port' }, { label: 'Несколько MAC-адресов', next: 'multi_mac' }, { label: 'Чужой MAC-адрес', next: 'foreign_mac' }] },
+      no_mac_port: { title: 'Нет MAC: Перезапуск порта → Отклонения', desc: 'Перезапускаем порт. Проверяем: Скорость (100/1000), Дуплекс (Full), Дельта ошибок (0).', options: [{ label: 'Есть отклонения', next: 'replug_si' }, { label: 'Нет отклонений', next: 'no_mac_lan' }] },
+      no_mac_lan: { title: 'Схема, кабель и тест WAN → LAN', desc: 'Проверяем схему и целостность кабеля → переключаем кабель в LAN-разъём и проверяем MAC.', options: [{ label: 'Нет MAC-адреса', next: 'res_si' }, { label: 'Есть MAC клиента', next: 'reconfig_router' }] },
+      reconfig_router: { title: 'Перенастройка роутера', desc: 'Если веб-интерфейс не открывается — проходим чек-лист (ребут, нет петли LAN↔LAN, др. устройство, шлюз IPv4, сброс до ЗУ).', options: [{ label: 'Настроили, работает!', next: 'res_ok' }, { label: 'Не помогло / интерфейс не открылся', next: 'ownership' }] },
+      replug_si: { title: 'Отклонения по порту → Переподключаем кабель', desc: 'Переподключаем кабель и снова проверяем EQM.', options: [{ label: 'Отклонения ушли, заработало', next: 'res_ok' }, { label: 'Не помогло', next: 'res_si' }] },
+      multi_mac: { title: 'Несколько MAC: Схема подключения → Линк', desc: 'Проверяем схему (часто кабель в LAN вместо WAN) → проверяем наличие линка на роутере.', options: [{ label: 'Нет линка', next: 'res_si' }, { label: 'Есть линк → Настройки роутера', next: 'proto_settings_after_multi' }] },
+      foreign_mac: { title: 'Чужой MAC: Реакция Oper status на отключение кабеля', desc: 'Просим вытащить кабель интернет из WAN и смотрим, упал ли Oper status.', options: [{ label: 'Есть реакция', next: 'client_mac_port' }, { label: 'Нет реакции', next: 'no_eqm_indication' }] },
+      client_mac_port: { title: 'MAC клиента: Перезапуск порта → Отклонения', desc: 'Перезапускаем порт. Проверяем Скорость (100/1000), Дуплекс (Full), Дельту ошибок (0).', options: [{ label: 'Есть отклонения', next: 'replug_si' }, { label: 'Нет отклонений → Лог ошибок', next: 'log_ban' }] },
+      log_ban: { title: 'Лог ошибок: «Reject due ban PPPoE»?', desc: 'Проверяем наличие записей в логе ошибок.', options: [{ label: 'Есть записи', next: 'res_to_pppoe' }, { label: 'Нет записей → Локаут', next: 'lockout' }] },
+      lockout: { title: 'Проверка MAC в локауте', desc: 'Кнопка «Проверка/чистка локаута».', options: [{ label: 'MAC в локауте', next: 'res_staj' }, { label: 'Нет / не удалось проверить', next: 'unauth_ipoe' }] },
+      unauth_ipoe: { title: 'Неавторизованные сессии IPoE', desc: 'Сверяем MAC клиента, MAC коммутатора и № порта → привязываем опцию 82.', options: [{ label: 'Привязали, заработало!', next: 'res_ok' }, { label: 'Не найден / не помогло', next: 'branch_split' }] },
+      dhcp_portal: { title: '[DHCP] Портал start.dom.ru', desc: 'Подключаемся к Wi-Fi/кабелю роутера → start.dom.ru → авторизация → ждём 45 сек → ребут роутера.', options: [{ label: 'Портал открылся, но сессии нет после ребута', next: 'dhcp_dyn_ip' }, { label: 'Портал не открылся', next: 'dhcp_dyn_ip' }] },
+      dhcp_dyn_ip: { title: '[DHCP] Настройки роутера: Dynamic IP', desc: 'Выставляем Dynamic IP / DHCP. Если веб-интерфейс не открывается — чек-лист → Тип собственности.', options: [{ label: 'Заработало!', next: 'res_ok' }, { label: 'Веб-интерфейс не открылся', next: 'ownership' }, { label: 'Настройки верны, не помогло', next: 'res_staj' }] },
+      pppoe_settings: { title: '[PPPoE] Настройки роутера (PPPoE)', desc: 'Проверяем PPPoE и логин/пароль. Если веб-интерфейс не открывается — чек-лист → Тип собственности.', options: [{ label: 'Заработало!', next: 'res_ok' }, { label: 'Веб-интерфейс не открылся', next: 'ownership' }, { label: 'Не помогло → Лог «Неверный пароль»', next: 'pppoe_wrong_pass' }] },
+      pppoe_wrong_pass: { title: '[PPPoE] Лог ошибок: «Неверный пароль»?', desc: 'Проверяем лог на неверный пароль.', options: [{ label: 'Есть записи → Вводим пароль по буквам', next: 'res_ok' }, { label: 'Нет записей → ЧС IPoE и Соседи', next: 'pppoe_blacklist' }] },
+      pppoe_blacklist: { title: '[PPPoE] Чёрный список IPoE → Сессии у соседей', desc: 'Исключаем из ЧС IPoE (если там). Не помогло → запускаем «Сессии у соседей».', options: [{ label: 'У соседей ЕСТЬ сессии', next: 'ownership' }, { label: 'У соседей НЕТ сессий — в РАЗНОЕ время', next: 'ownership' }, { label: 'У соседей НЕТ сессий — в ОДНО время (±1 мин)', next: 'res_aao' }] },
+      no_eqm_cable: { title: 'Нет EQM: Целостность кабеля и плотность', desc: 'Проверяем кабель в квартире и плотность подключения.', options: [{ label: 'Помогло', next: 'res_ok' }, { label: 'Не помогло → Индикация', next: 'no_eqm_indication' }] },
+      no_eqm_indication: { title: 'Нет EQM / нет реакции: Индикация на роутере', desc: 'Горит ли индикация на роутере?', options: [{ label: 'Индикации нет', next: 'no_power' }, { label: 'Индикация есть → Схема и Линк', next: 'no_eqm_link' }] },
+      no_eqm_link: { title: 'Схема подключения и Линк на роутере', desc: 'Проверяем схему (WAN) и линк (глобус / WAN→LAN).', options: [{ label: 'Нет линка', next: 'res_si' }, { label: 'Есть линк / нет возможности проверить → Лог', next: 'no_eqm_log' }] },
+      no_eqm_log: { title: 'Лог ошибок: «Reject due ban PPPoE»?', desc: 'Отличие PDF-схем в ветке «Нет EQM»!', options: [{ label: 'Есть записи «Reject due ban PPPoE»', next: 'no_eqm_ban_split' }, { label: 'Нет записей → Локаут и start.dom.ru', next: 'no_eqm_portal' }] },
+      dhcp_old_router: { title: '[DHCP] Модель роутера клиента', desc: 'Старый провайдерский с кастомной прошивкой или новый/свой?', options: [{ label: 'Старый → Предлагаем новый (отказ → перевод на PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Настраиваем DHCP (не помогло → PPPoE)', next: 'res_to_pppoe' }] },
+      no_eqm_portal: { title: 'Локаут → start.dom.ru → ребут роутера', desc: 'Не в локауте → start.dom.ru → 45 сек → перезагрузка роутера.', options: [{ label: 'MAC в локауте', next: 'res_staj' }, { label: 'Нет сессии после ребута', next: 'no_eqm_end_split' }] },
+      pppoe_no_eqm_end: { title: '[PPPoE] Неавторизованные → Настройки роутера', desc: 'Поиск через неавторизованные (привязка + ребут) → не найден → проверяем настройки.', options: [{ label: 'Веб-интерфейс не открывается', next: 'ownership' }, { label: 'Настройки верны, не помогло', next: 'res_aao' }] },
+      res_ok: { verdict: true, title: '✅ Вопрос решён!', desc: 'Проверяем открытие сайтов, переводим на оценку (CSAT) и пишем комментарий.' },
+      res_si: { verdict: true, title: '🔧 Создать СЗ на СИ', desc: 'Сервисная заявка на выездного сервисного инженера.' },
+      res_aao: { verdict: true, title: '🖥️ Создать СЗ на ДИ (ААО)', desc: 'Заявка на администраторов активного оборудования (порт/коммутатор).' },
+      res_rm: { verdict: true, title: '📢 РМ аварии / информирование', desc: 'Озвучиваем аварию и сроки решения (или необходимость внесения платежа при задолженности).' },
+      res_sell: { verdict: true, title: '🛒 Роутер неисправен — предлагаем НАШ', desc: 'Роутер клиента / гарантия закончилась → информируем и предлагаем наш роутер.' },
+      res_to_pppoe: { verdict: true, title: '🔄 Переводим на PPPoE', desc: 'Нажимаем кнопку «Перевести на PPPoE».' },
+      res_staj: { verdict: true, title: '📚 Далее разбирается на основной стажировке', desc: 'Эта ветка разбирается на основной стажировке.' }
+    };
+    function resolveNext(id) {
+      if (id === 'branch_split') return wizProto === 'dhcp' ? 'dhcp_portal' : 'pppoe_settings';
+      if (id === 'proto_settings_after_multi') return wizProto === 'dhcp' ? 'dhcp_dyn_ip' : 'pppoe_settings';
+      if (id === 'no_eqm_ban_split') return wizProto === 'dhcp' ? 'dhcp_old_router' : 'res_to_pppoe';
+      if (id === 'no_eqm_end_split') return wizProto === 'dhcp' ? 'res_staj' : 'pppoe_no_eqm_end';
+      return id;
+    }
+    function renderWizard() {
+      const currentId = wizHistory[wizHistory.length - 1];
+      const node = WIZ_NODES[currentId];
+      document.getElementById('wiz-back').disabled = wizHistory.length <= 1;
+      document.getElementById('wiz-crumbs').innerHTML = wizHistory.map((id, idx) => {
+        const label = WIZ_NODES[id].title.replace(/^Шаг \d+:\s*/, '').slice(0, 30);
+        return `<span class="${idx === wizHistory.length - 1 ? 'text-[var(--foreground)] font-semibold' : ''}">${label}</span>${idx < wizHistory.length - 1 ? '<span>›</span>' : ''}`;
+      }).join('');
+      const stage = document.getElementById('wiz-stage');
+      if (node.verdict) {
+        stage.innerHTML = `<div class="space-y-2"><div class="text-base font-bold">${node.title}</div><p class="text-xs text-[var(--muted-foreground)]">${node.desc}</p><button id="wiz-again" class="mt-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">↺ Пройти другой сценарий</button></div>`;
+        document.getElementById('wiz-again').addEventListener('click', () => { wizHistory = ['start']; renderWizard(); });
+      } else {
+        stage.innerHTML = `<div class="space-y-1"><div class="text-sm font-bold">${node.title}</div><p class="text-xs text-[var(--muted-foreground)]">${node.desc}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">${node.options.map((o, i) => `<button data-idx="${i}" class="wiz-opt text-left px-3 py-2.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition cursor-pointer">${o.label} →</button>`).join('')}</div>`;
+        stage.querySelectorAll('.wiz-opt').forEach(btn => btn.addEventListener('click', () => { wizHistory.push(resolveNext(node.options[Number(btn.dataset.idx)].next)); renderWizard(); }));
+      }
+    }
+    document.querySelectorAll('.wiz-quick').forEach(b => b.addEventListener('click', () => { wizHistory = ['start', 'diag', b.dataset.jump]; renderWizard(); }));
+    document.getElementById('proto-dhcp').addEventListener('click', () => { wizProto = 'dhcp'; document.getElementById('proto-dhcp').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'; document.getElementById('proto-pppoe').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]'; wizHistory = ['start']; renderWizard(); });
+    document.getElementById('proto-pppoe').addEventListener('click', () => { wizProto = 'pppoe'; document.getElementById('proto-pppoe').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'; document.getElementById('proto-dhcp').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]'; wizHistory = ['start']; renderWizard(); });
+    document.getElementById('wiz-back').addEventListener('click', () => { if (wizHistory.length > 1) { wizHistory.pop(); renderWizard(); } });
+    document.getElementById('wiz-reset').addEventListener('click', () => { wizHistory = ['start']; renderWizard(); });
+    renderWizard();
+
+    // ==================== TAB 3: FULL EQM TEST STAND ====================
+    const eqmSubBtns = document.querySelectorAll('[data-eqmtab]');
+    const eqmSubs = { main: document.getElementById('eqm-sub-main'), session: document.getElementById('eqm-sub-session'), neighbors: document.getElementById('eqm-sub-neighbors') };
+    eqmSubBtns.forEach(btn => btn.addEventListener('click', () => {
+      const t = btn.dataset.eqmtab;
+      eqmSubBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      Object.entries(eqmSubs).forEach(([k, el]) => el.classList.toggle('hidden', k !== t));
+    }));
+    function renderEqmMain() {
+      const proto = document.getElementById('eqm-proto').value;
+      const status = document.getElementById('eqm-status').value;
+      const mac = document.getElementById('eqm-mac').value;
+      const speed = document.getElementById('eqm-speed').value;
+      const delta = document.getElementById('eqm-delta').value;
+      const isUpUp = status === 'up_up';
+      const badSpeed = ['100_hd', '10_fd', '10_hd'].includes(speed);
+      const leftRows = [
+        ['Опрос коммутатора', status === 'no_ping' ? 'Не выполнен пинг' : (status === 'no_eqm' ? 'Ошибка EQM' : 'OK'), status === 'no_ping' || status === 'no_eqm'],
+        ['Admin статус', status === 'down_down' ? 'Down' : (status === 'no_eqm' || status === 'no_ping' ? '—' : 'Up'), status === 'down_down'],
+        ['Oper статус', (status === 'up_down' || status === 'down_down') ? 'Down' : (status === 'no_eqm' || status === 'no_ping' ? '—' : 'Up'), status === 'up_down' || status === 'down_down'],
+        ['Коммутатор', 'D-Link DES-1228/ME (Упр.)', false],
+        ['MAC коммутатора', '34:08:04:9E:69:C5', false],
+        ['Номер порта', '9', false],
+        ['MAC за портом', !isUpUp ? 'NO' : (mac === 'client' ? '50-C7-BF-BB-24-56' : mac === 'none' ? 'NO' : mac === 'multi' ? 'NO + 3 MAC (70-4D...)' : 'AA-11-22-33-44-55 (чужой)'), !isUpUp || mac !== 'client'],
+        ['Скорость / duplex', !isUpUp ? '—' : speed.replace('_', ' / ').replace('fd', 'Full-Duplex').replace('hd', 'Half-Duplex'), isUpUp && badSpeed]
+      ];
+      const rightRows = [
+        ['Длина линии', status === 'up_down' || status === 'down_down' ? 'Обрыв open-28; no-cable-0' : '56 м', status === 'up_down' || status === 'down_down'],
+        ['Исходящие ошибки', delta === '0' ? '0, дельта=0' : '478, дельта=65', isUpUp && delta === 'grow'],
+        ['Входящие ошибки', delta === '0' ? '0, дельта=0' : '514, дельта=7', isUpUp && delta === 'grow'],
+        ['Магистральный порт', '25 (1000 Full-Duplex)', false],
+        ['Port Flop / Storm / STP', '3 / 4 / 3 (2-й день)', false],
+        ['CPU load / Uptime', '3% / 3085 min', false],
+        ['Наличие MAC у соседей', 'OK', false],
+        ['Сессии у соседей', 'OK', false]
+      ];
+      const fmt = rows => rows.map(([k, v, bad]) => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="text-[var(--muted-foreground)]">${k}</span><span class="font-mono font-semibold text-right ${bad ? 'text-[var(--error)]' : ''}">${v}</span></div>`).join('');
+      document.getElementById('eqm-table-left').innerHTML = fmt(leftRows);
+      document.getElementById('eqm-table-right').innerHTML = fmt(rightRows);
+      let t = '', d = '';
+      if (status === 'no_ping') { t = '🔧 СЗ на СИ'; d = 'Не выполнен пинг коммутатора → сразу оформляем СЗ на СИ.'; }
+      else if (status === 'down_down') { t = '🖥️ СЗ на ДИ (ААО)'; d = 'Admin Down / Oper Down → порт выключен программно → СЗ на ААО.'; }
+      else if (status === 'up_down') { t = '💡 Проверка индикации на роутере'; d = 'Есть индикация → кабель и схема → СЗ на СИ. Нет индикации → питание/розетка → тип собственности.'; }
+      else if (status === 'no_eqm') { t = '🔌 Ветка «Нет информации EQM»'; d = 'Кабель → индикация → схема → линк → лог Reject due ban PPPoE → локаут → start.dom.ru.'; }
+      else if (mac === 'multi') { t = '🔀 Несколько MAC за портом'; d = 'Проверяем схему (кабель в WAN?) → линк (нет → СЗ на СИ; есть → настройки роутера).'; }
+      else if (mac === 'foreign') { t = '🕵️ Чужой MAC за портом'; d = 'Отключаем кабель из WAN и смотрим реакцию Oper status. Есть → ветка MAC клиента. Нет → ветка Нет EQM.'; }
+      else if (badSpeed || delta === 'grow') { t = '⚠️ Отклонение по порту!'; d = 'Перезапускаем порт → переподключаем кабель → если осталось (как в Кейсе 8), создаём СЗ на СИ.'; }
+      else if (mac === 'none') { t = '❓ Нет MAC за портом'; d = 'Перезапуск порта → схема → кабель → тест WAN→LAN (нет MAC → СЗ на СИ; есть → перенастройка роутера).'; }
+      else { t = '✅ Порт в норме → идём во вкладку «Проверка сессии»'; d = proto === 'dhcp' ? 'Лог Reject due ban PPPoE → Локаут → Неавторизованные IPoE (сверяем MAC коммута и порт 9) → start.dom.ru → Dynamic IP.' : 'Лог Reject due ban PPPoE → Локаут → Неавторизованные IPoE → Настройки PPPoE → «Неверный пароль» → ЧС IPoE → Сессии у соседей.'; }
+      document.getElementById('eqm-verdict').innerHTML = `<div class="text-xs font-bold uppercase text-[var(--primary)]">Подсказка по блок-схеме (${proto.toUpperCase()})</div><div class="text-sm font-bold">${t}</div><p class="text-xs text-[var(--muted-foreground)]">${d}</p>`;
+    }
+    ['eqm-proto', 'eqm-status', 'eqm-mac', 'eqm-speed', 'eqm-delta'].forEach(id => document.getElementById(id).addEventListener('change', renderEqmMain));
+    document.getElementById('eqm-btn-reboot').addEventListener('click', () => { document.getElementById('eqm-action-toast').textContent = '✓ Порт 9 перезапущен. Проверь, появилась ли сессия и ушли ли отклонения.'; });
+    document.getElementById('eqm-btn-reseterr').addEventListener('click', () => { document.getElementById('eqm-delta').value = '0'; document.getElementById('eqm-action-toast').textContent = '✓ Счётчики ошибок сброшены.'; renderEqmMain(); });
+    renderEqmMain();
+
+    const SESS_DATA = {
+      active: '<b>Активная сессия:</b> Логин <code>w9512345</code> · IP <code>95.79.42.118</code> (белый) · MAC <code>50-C7-BF-BB-24-56</code> · Профиль <code>Standard</code>.<br/><b>Действие:</b> нажимаем «Отключить сессию» (убийство сессии) → ждём 1–2 мин → перезагружаем роутер.',
+      none: '<b>Нет активной сессии.</b><br/><b>Действие:</b> перезагружаем роутер по питанию → если сессия не поднялась, запускаем диагностику EQM.',
+      redirect: '<b>Сессия с закрытым доступом:</b> IP <code>172.16.45.12</code> (серый!) · Профиль <code>redirect</code>.<br/><b>Причина:</b> чаще всего <b>неоплата</b> или <b>новое устройство / первое подключение</b> (авторизация на <code>start.dom.ru</code>).',
+      ban: '<b>Лог ошибок:</b> <code>Reject due ban PPPoE</code>.<br/><b>Действие:</b> нажимаем <b>«Перевести на PPPoE»</b> (даже если клиент уже на PPPoE — чинит кривой переход на DHCP!).',
+      unauth: '<b>Неавторизованные сессии IPoE:</b> MAC <code>50-C7-BF-BB-24-56</code> · MAC коммутатора <code>34:08:04:9E:69:C5</code> · Порт <code>9</code>.<br/><b>Действие:</b> сверяем с EQM → нажимаем <b>«Привязать опцию 82»</b>.'
+    };
+    function renderSess(k) {
+      document.querySelectorAll('.sess-btn').forEach(b => { b.className = b.dataset.sess === k ? 'sess-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer' : 'sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer'; });
+      document.getElementById('eqm-session-view').innerHTML = SESS_DATA[k];
+    }
+    document.querySelectorAll('.sess-btn').forEach(b => b.addEventListener('click', () => renderSess(b.dataset.sess)));
+    renderSess('active');
+
+    const NB_DATA = {
+      ok: '<b>Соседи по коммутатору:</b> у остальных сессии активны (<code>OK</code>).<br/><b>Действие (PPPoE):</b> проверяем <b>тип собственности роутера</b>.',
+      same: '<b>Соседи по коммутатору:</b> сессий нет, завершились в <code>10:58</code>, <code>10:58</code>, <code>10:57</code> (разница ≤ 1 мин!).<br/><b>Действие (PPPoE):</b> проблема на коммутаторе → <b>СЗ на ДИ (ААО)</b>.',
+      diff: '<b>Соседи по коммутатору:</b> завершились в разное время (<code>08:12</code>, <code>14:40</code>, <code>19:05</code>).<br/><b>Действие (PPPoE):</b> проверяем <b>тип собственности роутера</b>.'
+    };
+    function renderNb(k) {
+      document.querySelectorAll('.nb-btn').forEach(b => { b.className = b.dataset.nb === k ? 'nb-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer' : 'nb-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer'; });
+      document.getElementById('eqm-neighbors-view').innerHTML = NB_DATA[k];
+    }
+    document.querySelectorAll('.nb-btn').forEach(b => b.addEventListener('click', () => renderNb(b.dataset.nb)));
+    renderNb('ok');
+
+    // ==================== TAB 4: SHREITER & HOMEWORK ====================
+    const SHREITER = [
+      { id: 'red', label: '🔴 Красный', title: 'Красный — Явный лидер', desc: 'Уверенное поведение, ориентация на цель. Главное — получить желаемое любой ценой и как можно скорее.', tip: 'Чётко, уверенно, без лишней воды и оправданий.' },
+      { id: 'blue', label: '🔵 Синий', title: 'Синий — Открытый и эмоциональный', desc: 'Живой, любит общение; внимание неустойчиво — интерес быстро возникает и быстро угасает.', tip: 'Дружелюбно, но мягко возвращай к шагам диагностики (держи AHT).' },
+      { id: 'green', label: '🟢 Зелёный', title: 'Зелёный — Логичный и рациональный', desc: 'Вдумчивый, практичный, заранее просчитывает последствия решений.', tip: 'Объясняй логику действий точно и аргументированно.' },
+      { id: 'yellow', label: '🟡 Жёлтый', title: 'Жёлтый — Мягкий и учтивый', desc: 'Ждёт такого же отношения к себе; оценивает внимание и эмоции. Часто неуверенные/возрастные пользователи.', tip: 'Максимально спокойно, просто, пошагово и с заботой.' }
+    ];
+    let shrId = 'red';
+    function renderShreiter() {
+      const btns = document.getElementById('shreiter-btns');
+      btns.innerHTML = SHREITER.map(s => `<button data-id="${s.id}" class="shr-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition cursor-pointer ${s.id === shrId ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${s.label}</button>`).join('');
+      btns.querySelectorAll('.shr-btn').forEach(b => b.addEventListener('click', () => { shrId = b.dataset.id; renderShreiter(); }));
+      const cur = SHREITER.find(s => s.id === shrId);
+      document.getElementById('shreiter-detail').innerHTML = `<div class="font-bold">${cur.title}</div><div>${cur.desc}</div><div><b>Как общаться:</b> ${cur.tip}</div>`;
+    }
+    renderShreiter();
+
+    document.querySelectorAll('.hw-check').forEach(cb => {
+      try {
+        cb.checked = localStorage.getItem('domru_' + cb.dataset.id) === '1';
+        cb.addEventListener('change', () => localStorage.setItem('domru_' + cb.dataset.id, cb.checked ? '1' : '0'));
+      } catch (_) {}
+    });
+
+    // ==================== TAB 5: FLASHCARDS (25) ====================
+    const CARDS = [
+      { id: 1, cat: 'abbr', tag: 'Аббревиатура', q: 'ААО (ДИ)', a: 'Администраторы активного оборудования (Дежурные инженеры) — коммутаторы и вышестоящее оборудование (клиенту говорим «админы»).' },
+      { id: 2, cat: 'abbr', tag: 'Аббревиатура', q: 'СЗ и СИ', a: 'СЗ — Сервисная заявка. СИ — Сервисный инженер (выездной техник).' },
+      { id: 3, cat: 'abbr', tag: 'Аббревиатура', q: 'РМ, ДШ, ЗУ', a: 'РМ — Речевой модуль (готовая утверждённая фраза/скрипт ответа клиенту, напр. при аварии). ДШ — Домовой шкаф. ЗУ — Заводские установки (Reset).' },
+      { id: 25, cat: 'abbr', tag: 'Аббревиатура', q: 'Что такое EQM?', a: 'Equipment Quality Monitoring — окно диагностики в ВЕБ АРМ, которое опрашивает коммутатор в ДШ и показывает статусы порта, MAC, скорость, дуплекс, дельту ошибок и соседей.' },
+      { id: 4, cat: 'eqm', tag: 'EQM', q: 'Admin status', a: 'Программное состояние порта: UP (включён) или Down (выключен → СЗ на ААО).' },
+      { id: 5, cat: 'eqm', tag: 'EQM', q: 'Oper status и Линк', a: 'Oper status — физическое состояние порта (UP = есть линк, Down = нет линка). Линк — наличие физической связи («горит индикатор / глобус»).' },
+      { id: 6, cat: 'eqm', tag: 'EQM', q: 'Норма скорости и Duplex', a: 'ТОЛЬКО 100 или 1000 Full-Duplex. 10 Мбит/с или Half-Duplex (даже при 100) — отклонение → переподключение кабеля → СЗ на СИ.' },
+      { id: 7, cat: 'eqm', tag: 'EQM', q: 'Дельта ошибок порта', a: 'Рост входящих/исходящих ошибок. В норме дельта = 0. Если растёт — отклонение.' },
+      { id: 8, cat: 'eqm', tag: 'Сеть', q: 'Белый IP vs Серый 172.x.x.x (redirect)', a: 'Белый IP = полный доступ в интернет. Серый 172.x.x.x + redirect = ограниченный доступ (неоплата, первое подключение или новый роутер → start.dom.ru).' },
+      { id: 9, cat: 'eqm', tag: 'Сеть', q: '5 пакетов PPPoE', a: 'PADI (поиск BRAS) → PADO (ответ BRAS) → PADR (логин/пароль) → PADS (Session ID) → PADT (завершение).' },
+      { id: 10, cat: 'eqm', tag: 'Сеть', q: 'Что такое Option 82 (DHCP opt.82)?', a: 'Коммутатор добавляет к запросу устройства свой MAC-адрес и номер порта. В БД сверяется: MAC клиента + MAC коммутатора + № порта.' },
+      { id: 11, cat: 'trick', tag: 'С подвохом!', q: 'Почему на PPPoE при «Reject due ban PPPoE» жмём «Перевести на PPPoE»?', a: 'Произошёл кривой переход на DHCP (с середины). Оборудование путается и отклоняет PPPoE; кнопка принудительно исправляет авторизацию.' },
+      { id: 12, cat: 'trick', tag: 'С подвохом!', q: 'Локаут vs Чёрный список IPoE', a: 'Локаут — временный «домашний арест» за частые запросы к коммутатору. Если запросы продолжаются — попадает в ЧС IPoE («тюрьма», исключать вручную).' },
+      { id: 13, cat: 'trick', tag: 'С подвохом!', q: 'Как проверить линк на роутере?', a: 'С индикаторами LAN: кабель WAN→LAN, проверить лампочку, вернуть в WAN. Без LAN-индикаторов: смотрим «глобус». 1 общий индикатор: нет возможности проверить.' },
+      { id: 14, cat: 'trick', tag: 'С подвохом!', q: 'Как проверить корректность выдачи IP на ПК?', a: 'Панель управления → Сеть и интернет → Сведения: должен прилетать «Шлюз по умолчанию IPv4». Нет шлюза = ПК не общается с роутером.' },
+      { id: 15, cat: 'trick', tag: 'С подвохом!', q: 'Сессии у соседей (ветка PPPoE)', a: 'Упали в ОДНО время (±1 мин) → СЗ на ДИ (ААО). В разное время или сессии есть → проверяем тип собственности роутера.' },
+      { id: 16, cat: 'trick', tag: 'С подвохом!', q: 'Что отвечать про YouTube / WhatsApp?', a: 'РКН не упоминаем! Говорим: «Сложности с регулированием работы иностранных онлайн-сервисов».' },
+      { id: 17, cat: 'video', tag: 'Видео', q: 'Откуда название ЭР-Телеком и когда основана?', a: 'Май 2001 года, Пермь: объединение «Элсвязь» + «Рейтелеком». ~95 000 км оптики, 56 городов, №1 по скорости интернета.' },
+      { id: 18, cat: 'video', tag: 'Видео', q: '6 продуктов Дом.ру', a: 'Интернет («Оптика дома»), Цифровое ТВ (Movix), Аналоговое/Кабельное ТВ (50–60 / >133 DVB-C), Домофония (архив 7 дней), Видеонаблюдение («Умный Дом.ру»), Телефония.' },
+      { id: 19, cat: 'video', tag: 'Видео', q: 'За сколько секунд складывается первое впечатление?', a: 'За 7–10 секунд разговора — и клиент переносит это впечатление на всю компанию.' },
+      { id: 20, cat: 'video', tag: 'Видео', q: 'Из каких 2 частей состоит эффективная речевая конструкция?', a: '1) Что видит/делает специалист. 2) Что нужно сделать клиенту. (Обе части обязательны, чтобы клиент понял с 1-го раза).' },
+      { id: 21, cat: 'video', tag: 'Видео', q: 'Типология Тома Шрайтера (4 цвета)', a: 'Красный (лидер/цель), Синий (эмоциональный/неустойчивое внимание), Зелёный (логичный/рациональный), Жёлтый (мягкий/учтивый, ценит внимание).' },
+      { id: 22, cat: 'video', tag: 'KPI', q: 'Что такое SL (Service Level) 95/40?', a: 'Показатель доступности: 95% входящих звонков должны быть приняты не более чем за 40 секунд. Напрямую зависит от дисциплины (без опозданий!).' },
+      { id: 23, cat: 'video', tag: 'KPI', q: 'AHT, ГОК, CSAT', a: 'AHT — время обработки контакта (разговор + постобработка). ГОК — соблюдение БП/вежливости. CSAT — соотношение хороших оценок к плохим.' },
+      { id: 24, cat: 'video', tag: 'Метрика', q: 'Что такое FLR?', a: 'Доля вопросов, решённых в одной точке контакта (без создания СЗ на СИ/ААО). Не входит в KPI, но руководители посматривают.' }
+    ];
+    let cardCat = 'all', cardIdx = 0, knownSet = new Set();
+    try { knownSet = new Set(JSON.parse(localStorage.getItem('domru_known_cards_v2') || '[]')); } catch (_) {}
+    function saveKnown() {
+      try { localStorage.setItem('domru_known_cards_v2', JSON.stringify([...knownSet])); } catch (_) {}
+      document.getElementById('cards-badge').textContent = `${knownSet.size}/${CARDS.length}`;
+    }
+    function filteredCards() { return cardCat === 'all' ? CARDS : CARDS.filter(c => c.cat === cardCat); }
+    function renderCard(resetFlip = true) {
+      const list = filteredCards();
+      if (cardIdx >= list.length) cardIdx = 0;
+      if (cardIdx < 0) cardIdx = list.length - 1;
+      const c = list[cardIdx];
+      document.getElementById('card-counter').textContent = `${cardIdx + 1} / ${list.length}`;
+      document.getElementById('card-tag').textContent = c.tag;
+      document.getElementById('card-front').textContent = c.q;
+      document.getElementById('card-back').textContent = c.a;
+      if (resetFlip) {
+        document.getElementById('card-back').classList.add('hidden');
+        document.getElementById('card-side-hint').textContent = 'Нажми, чтобы перевернуть ↻';
+      }
+      document.getElementById('card-status-text').textContent = knownSet.has(c.id) ? '✅ Отмечено как изученное' : 'Ещё не изучено';
+      saveKnown();
+    }
+    document.getElementById('flashcard').addEventListener('click', () => {
+      const hidden = document.getElementById('card-back').classList.toggle('hidden');
+      document.getElementById('card-side-hint').textContent = hidden ? 'Нажми, чтобы перевернуть ↻' : 'Ответ открыт';
+    });
+    document.getElementById('card-next').addEventListener('click', () => { cardIdx++; renderCard(); });
+    document.getElementById('card-prev').addEventListener('click', () => { cardIdx--; renderCard(); });
+    document.getElementById('card-known').addEventListener('click', () => { knownSet.add(filteredCards()[cardIdx].id); cardIdx++; renderCard(); });
+    document.getElementById('card-repeat').addEventListener('click', () => { knownSet.delete(filteredCards()[cardIdx].id); cardIdx++; renderCard(); });
+    document.getElementById('card-reset-progress').addEventListener('click', () => { knownSet.clear(); renderCard(); });
+    document.querySelectorAll('.card-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cardCat = btn.dataset.cat; cardIdx = 0;
+        document.querySelectorAll('.card-cat-btn').forEach(b => {
+          b.className = b === btn ? 'card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer' : 'card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer';
+        });
+        renderCard();
+      });
+    });
+    renderCard();
+
+    // ==================== TAB 6: QUIZ ====================
+    const HW_CASES = [
+      { q: 'КЕЙС 1 (DHCP): Обращение по неработающему интернету. На договоре окно: на адресе Авария, срок решения — 4 часа.', opts: ['Перезагружаем роутер и открываем EQM', 'Проинформировать об Аварии и сроках решения', 'Создать СЗ на ААО', 'Создать СЗ на СИ'], ans: 1, exp: 'Ответ: Проинформирован об Аварии и сроках решения.' },
+      { q: 'КЕЙС 2 (PPPoE): Не работает интернет. На договоре окно: Дебиторская Задолженность (не оплачено).', opts: ['Убиваем сессию и перезагружаем роутер', 'Создать СЗ на СИ', 'Проинформировать о необходимости внесения платежа', 'Переводим на DHCP'], ans: 2, exp: 'Ответ: Проинформирован о необходимости внесения платежа.' },
+      { q: 'КЕЙС 3 (DHCP): Не работает интернет. При открытии EQM висит плашка: «Не выполнен пинг коммутатора».', opts: ['Создать СЗ на ДИ (ААО)', 'Создать СЗ на СИ', 'Проверить индикацию', 'Озвучить РМ аварии'], ans: 1, exp: 'Ответ: Создать СЗ на СИ.' },
+      { q: 'КЕЙС 4 (PPPoE): Не работает интернет. При открытии EQM вышла информация со скрина:', imgs: [{ src: './assets/case4_eqm.jpg', cap: 'Скрин EQM (Admin Down / Oper Down)' }], opts: ['Создать СЗ на СИ', 'Создать СЗ на ААО', 'Проверить индикацию', 'Перезапустить порт'], ans: 1, exp: 'Ответ: Создать СЗ на ААО (Admin Down / Oper Down — порт выключен программно).' },
+      { q: 'КЕЙС 5 (DHCP): Не работает интернет. На роутере нет индикации; розетки, кабель и кнопку проверили — не загорелась. Роутер куплен клиентом самостоятельно.', imgs: [{ src: './assets/case5_eqm.jpg', cap: 'Скрин EQM (Admin Up / Oper Down)' }], opts: ['Создать СЗ на СИ', 'Информируем, что роутер неисправен, предлагаем НАШ роутер', 'Создать СЗ на ААО', 'Сброс до ЗУ'], ans: 1, exp: 'Ответ: Информируем о том, что его роутер неисправен, предлагаем НАШ роутер.' },
+      { q: 'КЕЙС 6 (DHCP): Ограничений нет, EQM не открывается. Индикация есть (1 общий индикатор без обозначений). Лог: Reject due ban PPPoE. Старый роутер с нашей кастомизированной прошивкой, менять отказывается.', opts: ['Настраиваем на DHCP', 'Создать СЗ на СИ', 'Переводим на PPPoE', 'На основной стажировке'], ans: 2, exp: 'Ответ: Переводим на PPPoE (старый роутер → отказ от замены → перевод на PPPoE).' },
+      { q: 'КЕЙС 7 (DHCP): Ограничений нет. Основной кабель в WAN, индикатор планеты горит (под LAN индикации нет), настройки корректные.', imgs: [{ src: './assets/case7_eqm.jpg', cap: 'Скрин EQM (Admin Up / Oper Up, несколько MAC)' }], opts: ['Создать СЗ на СИ', 'Создать СЗ на ААО', 'Переводим на PPPoE', 'Далее разбирается на основной стажировке'], ans: 3, exp: 'Ответ: Далее разбирается на основной стажировке.' },
+      { q: 'КЕЙС 8 (DHCP): Ограничений нет. Открыли EQM (скрин 1). Переподключили кабель в роутере (скрин 2). Итог?', imgs: [{ src: './assets/case8_eqm_1.jpg', cap: 'Скрин 1: 10 Half-Duplex' }, { src: './assets/case8_eqm_2.jpg', cap: 'Скрин 2 (после переподключения): 10 Half-Duplex + дельта ошибок 65 / 7' }], opts: ['Создать СЗ на СИ', 'Создать СЗ на ААО', 'Переводим на PPPoE', 'Проверить локаут'], ans: 0, exp: 'Ответ: Создать СЗ на СИ (отклонения скорости/дуплекса + рост дельты ошибок после переподключения кабеля).' }
+    ];
+    const EXTRA_QUIZ = [
+      { q: 'За сколько секунд разговора у клиента складывается первое впечатление о специалисте?', opts: ['За 30–60 секунд', 'За 7–10 секунд', 'В конце звонка'], ans: 1, exp: 'В первые 7–10 секунд, и клиент переносит это впечатление на всю компанию.' },
+      { q: 'Из каких двух частей состоит эффективная речевая конструкция?', opts: ['Приветствие и прощание', 'Что делает специалист + что нужно делать клиенту', 'Открытый и закрытый вопрос'], ans: 1, exp: 'Часть 1: что видит/делает специалист. Часть 2: что делать клиенту.' },
+      { q: 'Что означает норматив SL (Service Level) 95/40?', opts: ['95 звонков за 40 минут', '95% звонков приняты не более чем за 40 секунд', '95% положительных оценок'], ans: 1, exp: 'SL — показатель доступности КЦ. Опоздания и прогулы напрямую бьют по SL.' },
+      { q: 'У клиента тариф PPPoE, MAC есть, отклонений нет, в логе «Reject due ban PPPoE». Что делаем?', opts: ['СЗ на СИ', 'Нажимаем «Перевести на PPPoE»', 'Сессии у соседей'], ans: 1, exp: 'Кривой переход на DHCP с середины → кнопка «Перевести на PPPoE» исправляет авторизацию.' },
+      { q: 'Клиент на DHCP opt.82 купил новый роутер и подключил его. Какой IP он получит до авторизации?', opts: ['Белый IP сразу', 'Серый IP вида 172.x.x.x (доступ только на страницу авторизации)', 'Никакого IP не будет'], ans: 1, exp: 'В БД записан MAC старого роутера → установится неавторизованная сессия с серым IP 172.x для обновления MAC через номер договора и пароль.' },
+      { q: 'В какой последовательности идут пакеты PPPoE?', opts: ['PADO → PADI → PADS → PADR → PADT', 'PADI → PADO → PADR → PADS → PADT', 'PADR → PADI → PADO → PADT → PADS'], ans: 1, exp: 'PADI → PADO → PADR → PADS → PADT.' },
+      { q: 'На PPPoE у всех соседей нет сессий, завершились в 10:57–10:58. Твои действия?', opts: ['Тип собственности роутера', 'СЗ на СИ', 'СЗ на ДИ (ААО)'], ans: 2, exp: 'Завершились одновременно (±1 мин) → проблема на коммутаторе → СЗ на ДИ (ААО).' },
+      { q: 'Как проверить линк на роутере, если ЕСТЬ индикаторы под LAN-порты?', opts: ['Переключить кабель WAN → LAN, проверить лампочку и вернуть в WAN', 'Смотреть только на питание', 'Сбросить до ЗУ'], ans: 0, exp: 'Переключаем WAN→LAN, смотрим загорелся ли индикатор LAN, и обязательно возвращаем кабель в WAN.' },
+      { q: 'Какой тип клиента по Шрайтеру вдумчивый, логичный и просчитывает последствия решений?', opts: ['Синий', 'Зелёный', 'Жёлтый', 'Красный'], ans: 1, exp: 'Зелёный — логичный, рациональный, практичный.' },
+      { q: 'Что такое FLR?', opts: ['Скорость порта', 'Доля вопросов, решённых в одной точке контакта (без СЗ на СИ/ААО)', 'Среднее время звонка'], ans: 1, exp: 'FLR — сколько звонков решил сам без создания СЗ на СИ/ААО.' }
+    ];
+    let quizMode = 'hw', qIdx = 0, qCorrect = 0, qAnswered = 0;
+    function activeQuiz() { return quizMode === 'hw' ? HW_CASES : EXTRA_QUIZ; }
+    function renderQuiz() {
+      const list = activeQuiz();
+      document.getElementById('quiz-score').textContent = `Счёт: ${qCorrect} / ${qAnswered}`;
+      const body = document.getElementById('quiz-body');
+      if (qIdx >= list.length) {
+        body.innerHTML = `<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 text-center space-y-2"><div class="text-lg font-bold">Готово! Результат: ${qCorrect} из ${list.length}</div><p class="text-xs text-[var(--muted-foreground)]">${qCorrect === list.length ? 'Идеально! К опросу готов на 100%.' : 'Отличная тренировка — повтори карточки и закрепи результат!'}</p><button id="q-retry" class="mt-2 px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">↺ Пройти ещё раз</button></div>`;
+        document.getElementById('q-retry').addEventListener('click', () => { qIdx = 0; qCorrect = 0; qAnswered = 0; renderQuiz(); });
+        return;
+      }
+      const item = list[qIdx];
+      const imgsHtml = item.imgs ? `<div class="grid grid-cols-1 ${item.imgs.length > 1 ? 'sm:grid-cols-2' : ''} gap-2">${item.imgs.map(im => `<figure class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2 space-y-1 cursor-pointer q-zoom" data-src="${im.src}" data-cap="${im.cap}"><img src="${im.src}" alt="${im.cap}" class="w-full rounded border border-[var(--border)]" /><figcaption class="text-xs text-[var(--muted-foreground)] flex justify-between"><span>${im.cap}</span><span class="text-[var(--primary)]">🔍</span></figcaption></figure>`).join('')}</div>` : '';
+      body.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">Вопрос ${qIdx + 1} из ${list.length}</div><div class="text-sm font-bold leading-snug">${item.q}</div>${imgsHtml}<div class="space-y-2">${item.opts.map((o, i) => `<button data-i="${i}" class="q-opt w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">${o}</button>`).join('')}</div><div id="q-feedback" class="hidden rounded-lg p-3 text-xs border"></div>`;
+      body.querySelectorAll('.q-zoom').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.src, el.dataset.cap)));
+      body.querySelectorAll('.q-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.i);
+          const ok = picked === item.ans;
+          qAnswered++; if (ok) qCorrect++;
+          document.getElementById('quiz-score').textContent = `Счёт: ${qCorrect} / ${qAnswered}`;
+          body.querySelectorAll('.q-opt').forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === item.ans) b.classList.add('border-[var(--success)]', 'font-bold');
+            else if (idx === picked && !ok) b.classList.add('border-[var(--error)]');
+          });
+          const fb = document.getElementById('q-feedback');
+          fb.classList.remove('hidden');
+          fb.className = `rounded-lg p-3 text-xs border space-y-2 ${ok ? 'border-[var(--success)] bg-[var(--content)]' : 'border-[var(--error)] bg-[var(--content)]'}`;
+          fb.innerHTML = `<div class="font-bold">${ok ? '✅ Верно!' : '❌ Не совсем так'}</div><p>${item.exp}</p><button id="q-next" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Дальше →</button>`;
+          document.getElementById('q-next').addEventListener('click', () => { qIdx++; renderQuiz(); });
+        });
+      });
+    }
+    document.getElementById('qmode-hw').addEventListener('click', () => { quizMode = 'hw'; qIdx = 0; qCorrect = 0; qAnswered = 0; document.getElementById('qmode-hw').className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'; document.getElementById('qmode-extra').className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]'; renderQuiz(); });
+    document.getElementById('qmode-extra').addEventListener('click', () => { quizMode = 'extra'; qIdx = 0; qCorrect = 0; qAnswered = 0; document.getElementById('qmode-extra').className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'; document.getElementById('qmode-hw').className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]'; renderQuiz(); });
+    document.getElementById('quiz-restart').addEventListener('click', () => { qIdx = 0; qCorrect = 0; qAnswered = 0; renderQuiz(); });
+    renderQuiz();
+  </script>
+</body>
+</html>
