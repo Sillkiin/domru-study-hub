@@ -422,12 +422,63 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">DHCP opt.82 (подвид IPoE) — белый IP vs серый 172.x</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">В роутере стоит Dynamic IP (DHCP). Логин и пароль в роутер НЕ вводятся.</p>
+            <h2 class="text-sm font-bold">DHCP opt.82 (подвид IPoE) — 4 шага установления соединения</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Да, это именно этапы подключения по DHCP opt.82 (аналог 5 шагов PPPoE). В роутере стоит Dynamic IP, логин/пароль в роутер НЕ вводятся.</p>
           </div>
           <button id="dhcp-step-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Следующий шаг →</button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2" id="dhcp-steps-grid"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="dhcp-steps-grid"></div>
+
+        <!-- Step 4: Two Explicit Outcomes -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+          <div class="font-bold text-[var(--primary)]">Шаг 4 — Результат сверки с БД (какой IP получит клиент):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--card)] p-3 space-y-1">
+              <div class="font-bold text-[var(--success)]">🟢 Вариант А: Данные в БД совпали</div>
+              <p class="leading-relaxed">Клиент получает <b>белый IP-адрес</b> и полный доступ в интернет. Ничего вводить не нужно.</p>
+            </div>
+            <div class="rounded-lg border-2 border-[var(--warning)] bg-[var(--card)] p-3 space-y-1">
+              <div class="font-bold text-[var(--warning)]">🟡 Вариант Б: Данных нет или новый роутер</div>
+              <p class="leading-relaxed">Устанавливается неавторизованная сессия с <b>серым IP <code>172.x.x.x</code> (redirect)</b> — доступ только на <code>start.dom.ru</code>, где клиент вводит <b>номер договора и пароль</b> (чтобы записать новый MAC в БД).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table: PPPoE vs DHCP opt.82 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 overflow-x-auto">
+        <h3 class="text-sm font-bold mb-2">Сводная таблица сравнения: PPPoE vs DHCP opt.82</h3>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Параметр</th>
+              <th class="py-2 pr-3">PPPoE</th>
+              <th class="py-2">DHCP opt.82 (IPoE)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Тип в роутере / ПК</td>
+              <td class="py-2 pr-3"><code>PPPoE</code> (PPPoE Россия)</td>
+              <td class="py-2"><code>Dynamic IP</code> / <code>DHCP</code></td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Куда вводят логин/пароль</td>
+              <td class="py-2 pr-3">В веб-интерфейс роутера (или в Windows при прямом кабеле)</td>
+              <td class="py-2">В роутер НЕ вводят; 1 раз на портале <code>start.dom.ru</code> (номер договора + пароль)</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Этапы подключения</td>
+              <td class="py-2 pr-3">5 пакетов: <code>PADI → PADO → PADR → PADS → PADT</code></td>
+              <td class="py-2">4 шага: MAC клиента → Коммутатор (+MAC +порт) → БД → Белый IP / Серый 172.x</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Что хранится в БД</td>
+              <td class="py-2 pr-3">Логин + пароль</td>
+              <td class="py-2">MAC устройства + MAC коммутатора + № порта + логин/пароль</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -906,10 +957,9 @@
     renderPppoe();
 
     const DHCP_STEPS = [
-      { title: '1. Устройство (Dynamic IP)', text: 'При подключении кабеля отправляет в сеть запрос со своим MAC-адресом.' },
-      { title: '2. Коммутатор (Option 82)', text: 'Перехватывает запрос и добавляет: свой MAC-адрес + номер порта клиента.' },
-      { title: '3. Сверка с БД', text: 'БД проверяет связку: ФИО + MAC устройства + порт + MAC коммутатора.' },
-      { title: '4. Белый IP или 172.x', text: 'Совпало → Белый IP (интернет). Нет/новый роутер → Серый 172.x (портал авторизации).' }
+      { title: 'Шаг 1. Устройство клиента (Dynamic IP)', text: 'При подключении интернет-кабеля роутер (или ПК) отправляет в сеть запрос со своим MAC-адресом.' },
+      { title: 'Шаг 2. Коммутатор в ДШ (Option 82)', text: 'Перехватывает запрос и добавляет к нему 2 параметра: свой MAC-адрес и номер порта клиента.' },
+      { title: 'Шаг 3. Сверка с базой данных (БД)', text: 'БД проверяет полную связку: ФИО клиента + MAC устройства + MAC коммутатора + номер порта.' }
     ];
     let dhcpIdx = 0;
     function renderDhcp() {
