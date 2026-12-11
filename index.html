@@ -484,6 +484,38 @@
 
     <!-- ==================== TAB 2: PDF FLOWCHART WIZARD + ORIGINAL PDF VIEWER ==================== -->
     <section id="panel-wizard" class="hidden space-y-4">
+
+      <!-- 4-Layer Mental Model: How to Never Get Lost in the 2 Giant PDFs -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-bold">🧠 Как не запутаться в двух PDF: «Правило 4 слоёв» (запомни логику, а не 50 стрелок)</h2>
+          <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)] font-semibold">90% обеих схем — одинаковые!</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 leading-relaxed">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">Слой 1 · Договор и Сессия (старт)</div>
+            <div>• Авария / неоплата → сразу информируем (дальше не идём).</div>
+            <div>• Сессия есть → <b>убить + ребут</b>. Нет → <b>ребут роутера</b>. Не помогло → <b>EQM</b>.</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">Слой 2 · Статус порта в EQM (чья зона?)</div>
+            <div>• Нет пинга → <b>СИ</b> · Авария ДШ → <b>РМ</b> · <code>Admin Down</code> → <b>ААО</b>.</div>
+            <div>• <code>Up / Down</code> → физика/питание (горит → кабель → <b>СИ</b>; не горит → розетка → <b>собственность</b>).</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)]">Слой 3 · Если Up / Up → MAC и «здоровье» линии</div>
+            <div>• <b>10 Мбит / Half / Дельта &gt; 0</b> → переподключить кабель → <b>СИ</b>.</div>
+            <div>• <b>Нет MAC</b> → тест <code>WAN→LAN</code> · <b>Несколько MAC</b> → кабель в WAN? · <b>Чужой MAC</b> → реакция <code>Oper</code>.</div>
+            <div>• <b>MAC клиента</b> → Лог <code>Reject due ban PPPoE</code> → Локаут → Неавторизованные IPoE.</div>
+          </div>
+          <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-[var(--warning)]">Слой 4 · Единственные отличия DHCP от PPPoE</div>
+            <div>• <b>DHCP:</b> <code>start.dom.ru</code> (45 сек + ребут) → <code>Dynamic IP</code> → стажировка. <i>(При «Нет EQM» + ban PPPoE → старый/новый роутер).</i></div>
+            <div>• <b>PPPoE:</b> настройки → <code>Неверный пароль</code> → <b>ЧС IPoE</b> → <b>Соседи</b> (упали вместе → <b>ААО</b>; иначе → <b>собственность</b>).</div>
+          </div>
+        </div>
+      </div>
+
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
           <div class="flex items-center gap-2 flex-wrap">
@@ -1006,7 +1038,7 @@
       no_eqm_indication: { title: 'Нет EQM / нет реакции: Индикация на роутере', desc: 'Горит ли индикация на роутере?', options: [{ label: 'Индикации нет', next: 'no_power' }, { label: 'Индикация есть → Схема и Линк', next: 'no_eqm_link' }] },
       no_eqm_link: { title: 'Схема подключения и Линк на роутере', desc: 'Проверяем схему (WAN) и линк (глобус / WAN→LAN).', options: [{ label: 'Нет линка', next: 'res_si' }, { label: 'Есть линк / нет возможности проверить → Лог', next: 'no_eqm_log' }] },
       no_eqm_log: { title: 'Лог ошибок: «Reject due ban PPPoE»?', desc: 'Отличие PDF-схем в ветке «Нет EQM»!', options: [{ label: 'Есть записи «Reject due ban PPPoE»', next: 'no_eqm_ban_split' }, { label: 'Нет записей → Локаут и start.dom.ru', next: 'no_eqm_portal' }] },
-      dhcp_old_router: { title: '[DHCP] Модель роутера клиента', desc: 'Старый провайдерский с кастомной прошивкой или новый/свой?', options: [{ label: 'Старый → Предлагаем новый (отказ → перевод на PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Настраиваем DHCP (не помогло → PPPoE)', next: 'res_to_pppoe' }] },
+      dhcp_old_router: { title: '[DHCP] Модель роутера клиента', desc: 'Старый провайдерский с кастомной прошивкой или новый/свой?', options: [{ label: 'Старый → Предлагаем новый (отказ → перевод на PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Настраиваем DHCP (не помогло → PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Веб-интерфейс не открывается (после чек-листа)', next: 'ownership' }] },
       no_eqm_portal: { title: 'Локаут → start.dom.ru → ребут роутера', desc: 'Не в локауте → start.dom.ru → 45 сек → перезагрузка роутера.', options: [{ label: 'MAC в локауте', next: 'res_staj' }, { label: 'Нет сессии после ребута', next: 'no_eqm_end_split' }] },
       pppoe_no_eqm_end: { title: '[PPPoE] Неавторизованные → Настройки роутера', desc: 'Поиск через неавторизованные (привязка + ребут) → не найден → проверяем настройки.', options: [{ label: 'Веб-интерфейс не открывается', next: 'ownership' }, { label: 'Настройки верны, не помогло', next: 'res_aao' }] },
       res_ok: { verdict: true, title: '✅ Вопрос решён!', desc: 'Проверяем открытие сайтов, переводим на оценку (CSAT) и пишем комментарий.' },
