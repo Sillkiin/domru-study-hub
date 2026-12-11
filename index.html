@@ -183,6 +183,93 @@
             Даже если у клиента по тарифу уже стоит <b>PPPoE</b>, на каком-то этапе мог произойти <b>сбой (кривой переход на DHCP / IPoE с середины)</b>. В результате оборудование путается, в логе ошибок сыпется <code>Reject due ban PPPoE</code>, и роутер не может поднять сессию. <b>Принудительно нажимаем «Перевести на PPPoE»</b> — это исправляет сбой, чтобы подключение всё-таки установилось!
           </p>
         </div>
+
+        <!-- Detailed "Who -> To Whom -> What" Breakdown for BOTH Protocols -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1 text-xs">
+          <!-- PPPoE Detailed -->
+          <div class="rounded-xl border border-[var(--primary)] bg-[var(--content)] p-3.5 space-y-2">
+            <div class="font-bold text-sm text-[var(--primary)]">📡 PPPoE по шагам: Кто → Кому → Что отправляет</div>
+            <div class="space-y-1.5 leading-relaxed">
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--primary)]">1. PADI</span>
+                  <span>Клиент ──▶ Всем (поиск BRAS)</span>
+                </div>
+                <div class="mt-0.5">Широковещательный пакет: клиент шлёт <b>свой MAC</b> (MAC получателя пустой), чтобы найти сервер <b>BRAS</b>.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--success)]">2. PADO</span>
+                  <span>BRAS ──▶ Клиенту</span>
+                </div>
+                <div class="mt-0.5">Адресный ответ: BRAS отдаёт клиенту <b>свой MAC-адрес</b> и <b>имя предоставляемой службы</b>.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--primary)]">3. PADR</span>
+                  <span>Клиент ──▶ BRAS</span>
+                </div>
+                <div class="mt-0.5">Клиент отправляет BRAS свои <b>логин и пароль</b> и запрашивает доступ в интернет.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--success)]">4. PADS</span>
+                  <span>BRAS ──▶ Клиенту</span>
+                </div>
+                <div class="mt-0.5">BRAS сверяет логин/пароль с БД и выдаёт клиенту <b>Session ID + сетевые параметры</b>. Интернет работает!</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--warning)]">5. PADT</span>
+                  <span>Клиент ◀──▶ BRAS</span>
+                </div>
+                <div class="mt-0.5">Любая из сторон отправляет пакет для <b>завершения сессии</b>.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DHCP opt.82 Detailed -->
+          <div class="rounded-xl border border-[var(--success)] bg-[var(--content)] p-3.5 space-y-2">
+            <div class="font-bold text-sm text-[var(--success)]">🔌 DHCP opt.82 (IPoE) по шагам: Кто → Кому → Что отправляет</div>
+            <div class="space-y-1.5 leading-relaxed">
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--primary)]">Шаг 1</span>
+                  <span>Клиент ──▶ Коммутатор (ДШ)</span>
+                </div>
+                <div class="mt-0.5">Роутер/ПК (стоит <code>Dynamic IP</code>) шлёт в сеть запрос со <b>своим MAC-адресом</b>.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--primary)]">Шаг 2 (Option 82)</span>
+                  <span>Коммутатор ──▶ БД / BRAS</span>
+                </div>
+                <div class="mt-0.5">Коммутатор перехватывает запрос и <b>добавляет к нему свой MAC-адрес + номер порта</b> клиента.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--primary)]">Шаг 3</span>
+                  <span>БД / BRAS (сверка)</span>
+                </div>
+                <div class="mt-0.5">БД проверяет связку из 3 параметров: <b>MAC клиента + MAC коммутатора + № порта</b>.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--success)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--success)]">Шаг 4А (Совпало)</span>
+                  <span>BRAS ──▶ Клиенту</span>
+                </div>
+                <div class="mt-0.5">BRAS выдаёт <b>белый IP-адрес</b> → интернет работает автоматически.</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)]">
+                <div class="flex items-center justify-between gap-2 font-bold">
+                  <span class="text-[var(--warning)]">Шаг 4Б (Нет в БД / новый роутер)</span>
+                  <span>BRAS ──▶ Клиенту</span>
+                </div>
+                <div class="mt-0.5">BRAS выдаёт <b>серый IP <code>172.x.x.x</code> (redirect)</b> → доступ только на <code>start.dom.ru</code> (вводим <b>номер договора и пароль</b>).</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Callouts: EQM & PM -->
