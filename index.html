@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Дом.ру — Интерактивный конспект и тренажёр (День 1)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Дом.ру · Конспекты и тренажёр</title>
+  <link rel="stylesheet" href="./assets/site.css">
   <style>
     :root {
       /* Telegram-like calm dark palette (no harsh pure black) */
@@ -54,6 +54,59 @@
       font-size: 0.92em;
     }
     svg text { font-family: inherit; }
+#main-tabs{display:grid;grid-template-columns:repeat(4,1fr);white-space:normal}
+#main-tabs button{font-size:14px;min-height:42px;padding:7px 3px}
+section{overflow-wrap:anywhere}
+section .text-xs{font-size:15px;line-height:1.55}
+section .text-sm{font-size:16px;line-height:1.55}
+section button.text-xs{font-size:14px}
+html:not(.light){--muted-foreground:#afc2d4;--primary:#89bdf2}
+html.light{--primary:#245f98;--muted-foreground:#4c5f70;--link:#225d97}
+.guide{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(16px,3vw,32px);line-height:1.6}
+.guide-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.guide h2,.guide h3{font-size:clamp(21px,3vw,26px);font-weight:700;line-height:1.25}
+.guide h4{font-size:18px;color:var(--primary);font-weight:650;margin:20px 0 6px}
+#lookup{width:min(100%,460px);background:var(--background);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:16px}
+#matches:empty{display:none}
+#matches{width:100%;font-size:14px;color:var(--muted-foreground)}
+#topics{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--border)}
+.guide button,.guide a,.jump{color:var(--primary);font-weight:600}
+.guide a{text-decoration:underline;text-underline-offset:3px}
+#topics button{border:1px solid var(--border);border-radius:20px;font-size:14px;padding:7px 14px;background:var(--content);color:var(--foreground)}
+#topics button:hover,#lookup:focus{border-color:var(--primary)}
+#topics [aria-pressed=true]{color:var(--primary-foreground);background:var(--primary)}
+.guide article{max-width:780px;margin:26px auto 0}
+.guide p,.guide li{margin:10px 0}
+.guide ol{list-style:decimal;padding-left:23px}
+.guide li::marker{font-weight:bold;color:var(--primary)}
+.guide dl{display:grid;grid-template-columns: minmax(150px,28%) 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.guide dt,.guide dd{background:var(--content);padding:14px}
+.guide dt{font-weight:650}
+.guide aside,.pair>div{background:var(--content);padding:16px;border-radius:10px;margin:16px 0}
+.guide aside{border-left:3px solid var(--warning)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair h4{margin:0}
+mark{background:#ffdf89;color:#17212b;border-radius:3px}
+@media(max-width:680px){
+ #main-tabs{grid-template-columns:repeat(2,1fr)}
+ .guide dl,.pair{display:block}
+ .guide dd{padding-top:0;border-bottom:1px solid var(--border)}
+ .guide dt{padding-bottom:4px}
+ #topics button{font-size:13px;padding:6px 10px}
+ #lookup{font-size:14px}
+ header>div:first-child{display:flex;flex-direction:row;align-items:center}
+ header h1{font-size:18px!important}
+ #theme-toggle{font-size:12px;padding:7px}
+}
+
+header>div:first-child>div:first-child>div:first-child{flex-wrap:wrap}
+@media(min-width:681px){#main-tabs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){#main-tabs{gap:4px} #main-tabs button{min-height:37px;font-size:13px} header{padding:10px!important}}
+
+#lookup::placeholder{color:var(--muted-foreground)}
+html.light #main-tabs button[aria-selected=false],html.light #theme-toggle{background:var(--card);color:var(--foreground)}
+html.light #main-tabs button[aria-selected=true]{background:var(--primary);color:white}
+
   </style>
 </head>
 <body class="antialiased m-0 p-0 min-h-screen">
@@ -64,311 +117,182 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Дом.ру · День 1</span>
-            <h1 class="text-base sm:text-lg font-bold tracking-tight">Интерактивный конспект и тренажёр</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Дом.ру · Техподдержка</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Конспекты и тренажёр</h1>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">
-            Инфографики Nano Banana + оригинальные PDF-схемы (PPPoE &amp; DHCP opt.82) + стенд EQM + видео + 8 кейсов ДЗ.
-          </p>
+
         </div>
         <button id="theme-toggle" class="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
           ☀️ Светлая тема
         </button>
       </div>
 
-      <!-- Quick Action Bar: Both PDFs + EQM + Rutube -->
-      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
-        <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--content)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">
-          📄 PDF: Роутер PPPoE ↗
-        </a>
-        <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--content)] hover:bg-[var(--success)] hover:text-[var(--background)] transition">
-          📄 PDF: Роутер DHCP opt.82 ↗
-        </a>
-        <a href="https://eqm.dom-stp.ru/eqm" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">
-          🖥️ Стенд EQM ↗
-        </a>
-        <a href="https://rutube.ru/video/private/f79f0fdea5e5c1ee4fe0dc5d03c4ff4c/?p=pPv0FlcqFY-0Z3a8bnJrIQ" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">
-          🎬 Видео Rutube ↗
-        </a>
-      </div>
+
+
+
     </header>
 
     <!-- Main Navigation -->
     <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 whitespace-nowrap" role="tablist" id="main-tabs">
       <button role="tab" aria-selected="true" data-tab="notes" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        📝 Главные конспекты
+Конспекты
       </button>
       <button role="tab" aria-selected="false" data-tab="mustknow" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        📌 Главное на опрос
+Словарь
       </button>
       <button role="tab" aria-selected="false" data-tab="visuals" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        🗺️ Сеть и протоколы
+Схема сети
       </button>
       <button role="tab" aria-selected="false" data-tab="wizard" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        🧭 Блок-схемы PDF
+Мастер и PDF
       </button>
       <button role="tab" aria-selected="false" data-tab="eqm" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        🖥️ Тестовый стенд EQM
+EQM и ВебАРМ
       </button>
       <button role="tab" aria-selected="false" data-tab="video" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        🎬 Видео, Шрайтер, KPI
+Общение и видео
       </button>
       <button role="tab" aria-selected="false" data-tab="cards" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        🃏 Карточки (<span id="cards-badge">0/25</span>)
+Карточки <span id="cards-badge">0/27</span>
       </button>
       <button role="tab" aria-selected="false" data-tab="quiz" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-        🎯 Кейсы ДЗ и тест
+Кейсы и тест
       </button>
     </nav>
 
     <!-- ==================== TAB -1: MAIN CONSPECTUS ==================== -->
     <section id="panel-notes" class="space-y-4">
+<div class="guide">
+  <div class="guide-head">
+    <h2>Главные конспекты</h2>
+    <input type="search" id="lookup" aria-label="Поиск по конспектам" placeholder="Поиск по темам и терминам">
+    <div id="matches" role="status"></div>
+  </div>
+  <nav id="topics" aria-label="Темы конспекта"></nav>
+  <article id="kpi" data-title="KPI">
+    <h3>Как оценивают работу</h3>
+    <p>KPI (Key Performance Indicators) — ключевые показатели эффективности. Во вводном курсе работу контактного центра оценивают по доступности, качеству и времени обработки обращения.</p>
+    <h4>Доступность</h4>
+    <dl>
+      <dt>SL · Service Level</dt><dd>Доля звонков, принятых за заданное время с момента попадания в очередь. Пример 95/40 означает, что на 95 из 100 звонков ответили за 40 секунд или быстрее. Это пример из вводного видео. На занятии 11 декабря приведён другой пример — 80/20, то есть 80% за 20 секунд. По пояснению преподавателя SL относится ко всей линии и не входит в личную премию. Опоздания увеличивают нагрузку на коллег.</dd>
+    </dl>
+    <h4>Качество консультации</h4>
+    <dl>
+      <dt>ГОК</dt><dd>Группа оценки качества. Сотрудники слушают звонки и проверяют грамотность, вежливость и соблюдение порядка действий. Это внутренняя оценка. На занятии 11 декабря разобрали пример проверки пяти звонков. Неверный выбор специалиста для выезда и пропуск шага диагностики могут снизить оценку. Спорный случай можно разобрать с руководителем группы по записи.</dd>
+      <dt>CSAT · Customer Satisfaction</dt><dd>Удовлетворённость клиента. В конце разговора предложи оценить консультацию. По оценкам смотрят, сколько клиентов довольны обслуживанием. Низкие оценки разбирают по записи звонка.</dd>
+    </dl>
+    <h4>Время обработки</h4>
+    <dl>
+      <dt>AHT · Average Handle Time</dt><dd>Среднее время на обращение вместе с постобработкой. Сложи время разговора и оформления по всем обращениям и раздели на их количество. Например, 18 минут разговоров и 6 минут оформления на 3 обращения дают AHT 8 минут.</dd>
+    </dl>
+    <h4>Что ещё могут спросить</h4>
+    <dl>
+      <dt>FCR · First Contact Resolution</dt><dd>Доля вопросов, решённых при первом обращении без повторного контакта по той же проблеме.</dd>
+      <dt>FLR · First Level Resolution</dt><dd>Доля вопросов, которые решила первая линия без передачи дальше. В исходной памятке FLR указан как дополнительный показатель. В примере сотрудник обошёлся без сервисной заявки на СИ или ААО. Для FCR важен первый контакт, для FLR — кто решил вопрос.</dd>
+    </dl>
+    <p>Пример различия. Специалист первой линии перезвонил клиенту и решил вопрос сам. Решение осталось на первой линии, но потребовало второго контакта. <a href="https://www.metricnet.com/resources/first-level-resolution-vs-first-contact-resolution-whats-the-difference" target="_blank" rel="noopener">Сравнение FCR и FLR ↗</a></p>
+    <aside>На занятии 10 декабря упомянуты оклад и премия по KPI. Продажи рассматриваются отдельно. В расшифровке FCR также связывают с соблюдением процесса. Точных правил расчёта премии и весов показателей в материалах нет.</aside>
+  </article>
+  <article id="wan" data-title="PPPoE и DHCP">
+    <h3>Как выбрать тип подключения</h3>
+    <p>Открой «Терминальные ресурсы» в ВебАРМ и посмотри «Тип подключения». Сравни его с полем «Интернет» или WAN в настройках роутера. При прямом подключении проверь настройки Windows.</p>
+    <div class="pair">
+      <div><h4>PPPoE</h4><p>Выбери PPPoE. Введи логин и пароль для доступа в интернет. Пароль от Wi-Fi здесь не подходит. При прямом подключении используется высокоскоростное соединение Windows.</p></div>
+      <div><h4>DHCP opt.82 · IPoE</h4><p>Выбери Dynamic IP, «Динамический IP» или DHCP. Адрес получается автоматически. На ПК включи автоматическое получение IPv4 и DNS. Данные договора могут понадобиться на портале.</p></div>
+    </div>
+    <h4>Как устанавливается PPPoE</h4>
+    <ol>
+      <li><b>PADI</b> · Устройство рассылает запрос на поиск концентратора доступа (BRAS).</li>
+      <li><b>PADO</b> · Концентратор отвечает и предлагает услугу.</li>
+      <li><b>PADR</b> · Устройство запрашивает выбранную услугу у конкретного концентратора.</li>
+      <li><b>PADS</b> · При успехе концентратор подтверждает сессию и присваивает ей идентификатор. Затем внутри PPP проходят проверка учётных данных и согласование сетевых параметров.</li>
+      <li><b>PADT</b> · Любая сторона может завершить уже установленную сессию. Это пакет завершения, он не нужен для входа в сеть.</li>
+    </ol>
+    <h4>Что проверяют при DHCP Option 82</h4>
+    <p>Роутер запрашивает адрес. Оборудование доступа добавляет сведения о линии. В схеме Дом.ру сверяют три поля — <b>MAC клиента, MAC коммутатора и номер порта</b>. После замены роутера первый адрес может измениться.</p>
+    <p>Если открывается только портал, проверь ограничения и профиль сессии. При необходимости открой <b>start.dom.ru</b> через этот роутер, введи номер договора и пароль. После окончания таймера подожди <b>45 секунд</b> и снова проверь сессию. Если её нет, перезагрузи роутер и повтори проверку.</p>
+    <aside>Для самопроверки сверь этапы с <a href="https://www.rfc-editor.org/rfc/rfc2516.html#section-5" target="_blank" rel="noopener">RFC 2516</a> и назначение Option 82 с <a href="https://www.rfc-editor.org/rfc/rfc3046.html" target="_blank" rel="noopener">RFC 3046</a>. Три поля выше относятся к учебной схеме оператора.</aside>
+  </article>
+  <article id="errors" data-title="Две ошибки WAN">
+    <h3>Когда настройки роутера расходятся с ВебАРМ</h3>
+    <h4>1. В ВебАРМ DHCP, на роутере PPPoE</h4>
+    <p>Роутер пытается установить PPPoE-сессию. Сервер отклоняет запрос. В «Логе ошибок» возможна запись <b>Reject due ban PPPoE</b>. Сверь время записи с попыткой подключения.</p>
+    <p>Для работы по DHCP на роутере нужен Dynamic IP. В учебной схеме дальнейшее действие зависит от результатов EQM и модели роутера.</p>
+    <h4>2. В ВебАРМ PPPoE, на роутере DHCP</h4>
+    <p>Роутер запрашивает IP автоматически и не отправляет запрос PPPoE. В настройках WAN выбери PPPoE, укажи данные подключения и сохрани. Проверь «Найти сессию» и открытие сайтов. Само по себе отсутствие сессии не доказывает ошибку в пароле.</p>
+    <aside><b>Как ответить по PDF при Reject due ban PPPoE</b><br>Если EQM показывает MAC клиента и параметры порта в норме, обе схемы ведут к действию «Перевод на PPPoE». При отсутствии данных EQM в ветке PPPoE также указан перевод. В ветке DHCP уточни модель. Для нового или своего роутера сначала настрой DHCP. Если это не помогло, схема ведёт к переводу. Для старого с прошивкой провайдера предложи замену, при отказе — перевод. Кнопка в ВебАРМ и выбор WAN на роутере выполняют разные действия.</aside>
+    <h4>Отдельная запись «Неверный пароль»</h4>
+    <p>При выбранном PPPoE проверь логин и повторный ввод пароля от услуги с учётом регистра и раскладки. Проверь результат новой попытки. Если записи нет, в ветке PPPoE проверь чёрный список IPoE, затем сессии соседей.</p>
+    <h4>Если Reject отсутствует</h4>
+    <p>В ветке с MAC клиента открой «Проверка/чистка локаута». Локаут — временное ограничение. Если его нет или проверка недоступна, ищи устройство в разделе «Не авторизованные сессии IPoE». Сверь три поля привязки. Чёрный список IPoE проверяется отдельно.</p>
+    <button data-panel="wizard">Разобрать по шагам в мастере →</button>
+  </article>
+  <article id="offline" data-title="Нет интернета">
+    <h3>Нет доступа в интернет</h3>
+    <ol>
+      <li>Уточни, затронуты ли все устройства. Проверь аварию, плановые работы и ограничения по договору. При подтверждённой аварии сообщи известные сроки.</li>
+      <li>Проверь активную сессию. Если она есть, по схеме отсутствия доступа заверши её и перезагрузи роутер. Если нет, начни с перезагрузки. Проверь результат.</li>
+      <li>Если сессия не появилась, запусти диагностику в ВебАРМ и выбери ветку EQM.</li>
+    </ol>
+    <dl>
+      <dt>Admin Down / Oper Down</dt><dd>Порт выключен программно. По схеме нужна заявка на ДИ (ААО).</dd>
+      <dt>Admin Up / Oper Down</dt><dd>Порт включён, физической связи нет. Проверь питание, индикацию, целостность кабеля и фиксацию в WAN.</dd>
+      <dt>Admin Up / Oper Up</dt><dd>Линк есть. Сравни MAC за портом с WAN MAC клиента. Различай отсутствие MAC, один свой, чужой и несколько адресов. При чужом адресе проверь, меняется ли Oper при отключении кабеля. При нескольких проверь WAN и режим маршрутизатора.</dd>
+      <dt>Нет данных EQM</dt><dd>Пустые поля требуют проверки кабеля, питания, индикации и линка. Отдельное сообщение «Не выполнен пинг коммутатора» в схеме ведёт к СЗ на СИ. «Авария на ДШ» ведёт к речевому модулю аварии.</dd>
+    </dl>
+    <aside><b>Проверка линка</b> · Если у LAN есть отдельная индикация, по учебной схеме временно переставь кабель из WAN в LAN, проверь индикатор и верни кабель в WAN. Один общий светодиод не позволяет уверенно определить линк. Назначение значка «Планета» зависит от модели.</aside>
+    <button data-panel="wizard">Открыть мастер и четыре PDF →</button>
+  </article>
+  <article id="speed" data-title="Низкая скорость">
+    <h3>Скорость ниже тарифа · DHCP opt.82</h3>
+    <ol>
+      <li>Сопоставь тарифный план с профилем и атрибутами сессии. Если они расходятся, по схеме обнови сессию, перезагрузи устройство и проверь профиль повторно.</li>
+      <li>В EQM сравни входящие и исходящие ошибки, их дельту, скорость и дуплекс. При отклонениях переподключи кабель и повтори опрос. Если отклонения сохраняются, проверь ветку СИ.</li>
+      <li>При тарифе выше 100 Мбит/с проверь всю цепочку. Согласование на 100 Full уже ограничивает такой тариф. Сравни магистральный порт, клиентский порт, WAN и LAN роутера, кабель и сетевую карту ПК. Для гигабита по витой паре нужны четыре рабочие пары.</li>
+      <li>Уточни, включены ли VPN или расширения браузера. Сравни результат по кабелю и по Wi-Fi рядом с роутером, затем на другом устройстве. Проверь фоновые загрузки.</li>
+      <li>Если по кабелю скорость нормальная, проверь уровень сигнала, расстояние и диапазон Wi-Fi. Если медленно и напрямую, сопоставь результаты замеров с потерями пакетов и условиями в PDF.</li>
+    </ol>
+    <aside>Пример. На тарифе 500 Мбит/с порт согласовался на 100 Мбит/с. Даже рядом с роутером Wi-Fi не устранит ограничение проводного участка. Сначала выясни, какой участок работает на 100.</aside>
+    <a href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener">Схема замеров и решений · PDF ↗</a>
+  </article>
+  <article id="drops" data-title="Разрывы">
+    <h3>Как читать историю сессий</h3>
+    <p>Проверь кабель и разъёмы, запусти EQM. Открой «Показать сессии за период». За последние <b>24 часа</b> сгруппируй завершения по причине. Порог для отдельного разбора в схеме — <b>3 и более с одной причиной</b>. Сверь время с жалобой и разрывами у соседей.</p>
+    <dl>
+      <dt>User-Request</dt><dd>Завершение по запросу устройства. Спроси о перезагрузках, отключении через приложение и расписании. Сопоставь с Port Flop Check.</dd>
+      <dt>Lost-Carrier / Lost-Service / NAS-Request</dt><dd>Проверь потерю связи, питание, кабель, порт и совпадение по времени с соседями. Одна строка не определяет место повреждения.</dd>
+      <dt>Session-Timeout</dt><dd>Истёк лимит сессии или не продлена аренда адреса. При интервалах около 600 секунд проверь ограничения, активацию тарифа и профиль redirect.</dd>
+      <dt>Admin-Reset</dt><dd>Сброс со стороны сервера. Сверь время с логом, включая scheduled PoD, DoS detected и Check double sessions. При необъяснённых сбросах сравни точки доступа, MAC и наложение сессий.</dd>
+      <dt>Chop-Monthly</dt><dd>Плановое завершение первого числа для обновления параметров тарифа. Учитывай отдельно от аварийных обрывов.</dd>
+      <dt>Сессия не завершалась</dt><dd>Уточни, пропадает ли Wi-Fi или доступ на всех устройствах. Сравни подключение кабелем и по воздуху. При проверке крепления кабеля следи за изменениями Oper status.</dd>
+    </dl>
+    <aside>Одна точка доступа и разные MAC могут указывать на кабель провайдера в LAN. Тогда после авторизации телефона доступ пропадает на компьютере и наоборот. Верни входящий кабель в WAN. Если главный роутер работает как точка доступа или ретранслятор, проверь переключатель на корпусе и выбери режим маршрутизатора. При двух роутерах второй может оставаться точкой доступа.</aside>
+    <a href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener">Все развилки по причинам · PDF ↗</a>
+  </article>
+</div>
 
-      <!-- 1. KPI -->
-      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
-          <h2 class="text-sm font-bold">KPI — что входит в оценку</h2>
-        </div>
-        <p class="leading-relaxed">
-          Зарплата = <b>оклад + премия, которая складывается из KPI</b>. Продажи учитываются отдельно, не в KPI.
-          KPI делится на <b>3 кита</b>; FLR — дополнительный показатель, который смотрят, но в состав KPI он не входит.
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">Доступность — SL (Service Level)</div>
-            <div>Например <b>95/40</b>: 95% звонков приняты не позже чем за 40 секунд. Планирование смен считает нагрузку по получасам, но если сотрудник опаздывает или не выходит, вызовы перераспределяются — время ожидания растёт. <b>Влияние сотрудника: дисциплина.</b></div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">Качество — ГОК + CSAT</div>
-            <div><b>ГОК</b> (группа оценки качества) прослушивает звонки: грамотность, вежливость, соблюдение бизнес-процессов. <b>CSAT</b> — оценка клиента в конце звонка, соотношение хороших и плохих оценок; низкие оценки прослушивают. <b>Влияние сотрудника:</b> знать регламенты, быть вежливым, понятно объяснять.</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">Результативность — AHT</div>
-            <div><b>Average Handle Time</b> — среднее время обработки одного обращения: разговор + постобработка (заявка, поиск информации). Чем лучше знания, тем быстрее решение без потери качества. <b>Влияние сотрудника:</b> уверенные действия по схеме без лишних уточнений.</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-dashed border-[var(--warning)] space-y-1">
-            <div class="font-bold text-[var(--warning)]">Бонус (не в KPI) — FLR</div>
-            <div><b>First Line Resolution</b> — доля вопросов, решённых в первой точке контакта без создания СЗ. Руководители смотрят этот показатель дополнительно.</div>
-          </div>
-        </div>
-        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-          <b>3 правила, влияющие на KPI:</b> 1) не опаздывай · 2) изучай информацию и регламенты · 3) будь вежлив с клиентом.
-        </div>
-      </div>
-
-      <!-- 2. PPPoE / DHCP transfer -->
-      <div class="bg-[var(--card)] border-2 border-[var(--success)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--success)] text-[var(--background)] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
-          <h2 class="text-sm font-bold">Передача PPPoE и DHCP opt.82: кто → кому → что</h2>
-        </div>
-
-        <!-- 2.0 Ключевое отличие авторизации — вынесено на первый экран -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          <div class="rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-sm">🔑 PPPoE — логин и пароль вводятся вручную</div>
-            <div>В <b>веб-интерфейсе роутера</b> (Интернет → тип <code>PPPoE / PPPoE Россия</code>) либо в Windows при прямом кабеле. В БД хранятся <b>логин + пароль</b>.</div>
-          </div>
-          <div class="rounded-xl border-2 border-[var(--success)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-sm">🌐 IPoE (DHCP opt.82) — логин в роутер НЕ вводится</div>
-            <div>Стоит <code>Dynamic IP / DHCP</code>. Авторизация один раз через <code>start.dom.ru</code>: номер договора + пароль. В БД — <b>MAC клиента + MAC коммутатора + № порта</b>.</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-[var(--primary)] bg-[var(--content)] p-3 space-y-2">
-            <div class="font-bold text-sm text-[var(--primary)]">📡 PPPoE — 5 пакетов (логин и пароль в роутере)</div>
-            <div class="space-y-1.5 leading-relaxed">
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">1. PADI «поди»</b> · <b>Клиент → всем в сети</b>: широковещательный запрос, свой MAC в пакете, MAC получателя не указан — ищем BRAS.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--success)]">2. PADO «подо»</b> · <b>BRAS → клиенту</b>: адресный ответ, в нём MAC BRAS и имя службы.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">3. PADR «падр»</b> · <b>Клиент → BRAS</b>: логин и пароль, запрос доступа в интернет.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--success)]">4. PADS «падс»</b> · <b>BRAS → клиенту</b>: проверка данных в БД, уникальный Session ID + сетевые параметры → интернет работает.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--warning)]">5. PADT «падт»</b> · <b>Клиент ↔ BRAS</b>: завершение сессии по инициативе любой из сторон.</div>
-            </div>
-            <div class="pt-1 border-t border-[var(--border)]">Мнемоника: <code>PADI → PADO → PADR → PADS → PADT</code> (найди → ответил → данные → сессия → пока).</div>
-          </div>
-          <div class="rounded-xl border border-[var(--success)] bg-[var(--content)] p-3 space-y-2">
-            <div class="font-bold text-sm text-[var(--success)]">🔌 DHCP opt.82 (IPoE) — 4 шага (логин в роутер НЕ вводится)</div>
-            <div class="space-y-1.5 leading-relaxed">
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">Шаг 1</b> · <b>Клиент → коммутатор ДШ</b>: устройство с <code>Dynamic IP / DHCP</code> отправляет запрос со своим MAC-адресом.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">Шаг 2 (Option 82)</b> · <b>Коммутатор → БД / BRAS</b>: добавляет к запросу <b>свой MAC и номер порта</b>, к которому подключён клиент.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">Шаг 3</b> · <b>БД / BRAS</b>: сверяет три поля — <b>MAC клиента + MAC коммутатора + номер порта</b>.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--success)]"><b class="text-[var(--success)]">Шаг 4А — совпало</b> · <b>BRAS → клиенту</b>: белый IP и полный доступ, вводить ничего не нужно.</div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)]"><b class="text-[var(--warning)]">Шаг 4Б — данных нет / новый роутер</b> · <b>BRAS → клиенту</b>: серый IP <code>172.x.x.x</code> и redirect только на <code>start.dom.ru</code>; клиент вводит номер договора и пароль. После окончания таймера ждём <b>45 секунд</b> и проверяем сессию, затем перезагружаем роутер.</div>
-            </div>
-            <div class="pt-1 border-t border-[var(--border)]">Проверка на опросе: <b>5 пакетов PPPoE</b> и <b>3 поля DHCP opt.82</b>.</div>
-          </div>
-        </div>
-
-        <!-- Акцент куратора: вынесен на первый экран сразу после подключения -->
-        <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3 space-y-2">
-          <div class="font-bold text-[var(--warning)]">⚠️ Акцент куратора (спросят на опросе): что означает «Reject due ban PPPoE» и что дальше делать</div>
-          <div class="leading-relaxed"><b>Что это значит:</b> роутер клиента стучится к BRAS по <b>PPPoE</b> (в нём стоит тип PPPoE и введены логин/пароль), а по технологии у клиента авторизация <b>DHCP</b> — либо наоборот, тариф PPPoE, а оборудование сбилось на DHCP. BRAS отклоняет запрос: «зачем ты стучишься по PPPoE, тут PPPoE забанен» → сессия не поднимается, в логе копиятся записи <code>Reject due ban PPPoE</code>.</div>
-          <div class="leading-relaxed"><b>Случай 1 — у клиента по тарифу PPPoE (классический акцент):</b> мог произойти сбой, «кривой переход» на DHCP/IPoE. Принудительно жмём <b>«Перевести на PPPoE»</b> — это исправляет сбой и поднимает сессию.</div>
-          <div class="leading-relaxed"><b>Случай 2 — у клиента по тарифу DHCP, а роутер лезет в PPPoE:</b> проверяем настройки и ставим <code>Dynamic IP / DHCP</code>. Если роутер старый, с кастомной прошивкой — предлагаем новый; если клиент отказывается или оборудование новое и настройка не помогает — <b>переводим на PPPoE</b> как запасной вариант.</div>
-          <div class="leading-relaxed"><b>Если записей в логе НЕТ:</b> идём дальше — проверка/чистка <b>локаута</b>, затем <b>«Неавторизованные сессии IPoE»</b> (сверяем MAC клиента, MAC коммутатора и порт), затем <code>start.dom.ru</code> (45 секунд) и настройки роутера.</div>
-        </div>
-
-        <!-- Client types by color -->
-        <div class="pt-1 border-t border-[var(--border)] space-y-2">
-          <div class="font-bold text-sm">Типы клиентов по цветам (типология Тома Шрайтера)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)]"><b>🔴 Красный — явный лидер</b>: уверен, ориентирован на результат, хочет максимально быстрого решения. <i>Цитаты:</i> «У меня не работает интернет, почините мне». <b>Как общаться:</b> чётко, уверенно, без лишней воды и оправданий.</div>
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)]"><b>🔵 Синий — открытый и эмоциональный</b>: любит общение, внимание быстро возникает и быстро угасает. <i>Цитаты:</i> «Добрый день, не переживайте, не торопитесь... Как у вас дела?». <b>Как общаться:</b> дружелюбно, но мягко возвращать к шагам диагностики (держи AHT).</div>
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)]"><b>🟢 Зелёный — логичный и рациональный</b>: вдумчивый, практичный, просчитывает последствия. <i>Цитаты:</i> «Что эта команда делает? Что за сайт вы просите открыть?». <b>Как общаться:</b> объяснять логику действий точно и аргументированно.</div>
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--warning)]"><b>🟡 Жёлтый — мягкий и учтивый</b>: ждёт внимания и эмоций; часто неуверенный, возрастной пользователь. <i>Цитаты:</i> «Здравствуйте, у меня сегодня в 10 часов интернет не работает. Вызовите, пожалуйста, техника». <b>Как общаться:</b> максимально спокойно, просто, пошагово, с заботой.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Branch from the four PDF schemes -->
-      <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[var(--background)] text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
-          <h2 class="text-sm font-bold">Ветка диагностики по 4 схемам: что, когда, на что смотреть</h2>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[720px]">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                <th class="py-2 pr-3">Жалоба — когда открывать</th>
-                <th class="py-2 pr-3">Первый шаг</th>
-                <th class="py-2 pr-3">На что смотреть</th>
-                <th class="py-2">Куда уходит</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Низкая скорость (DHCP opt.82) — <a class="text-[var(--link)] underline" href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
-                <td class="py-2 pr-3">Профиль сессии, атрибуты, свойства ТП; запуск EQM; проверить пинг коммутатора</td>
-                <td class="py-2 pr-3">Скорость согласования и Duplex порта, дельта ошибок, ICMP-потери до ya.ru, Port flop check, TCP/IP на ПК, 100+ по ТП, схема подключения, Wi-Fi 5 ГГц и уровень сигнала, VPN</td>
-                <td class="py-2">СЗ на СИ / ААО; РМ аварии; закрытое обращение; перенастройка роутера</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Нет интернета, DHCP opt.82 — <a class="text-[var(--link)] underline" href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
-                <td class="py-2 pr-3">Аварии/ограничения → ребут → диагностика в ВЕБ АРМ → Admin/Oper status</td>
-                <td class="py-2 pr-3">Индикация и линк на роутере, целостность кабеля, схема подключения, MAC за портом, скорость/Duplex/дельта, лог <code>Reject due ban PPPoE</code>, локаут, «Неавторизованные сессии IPoE», <code>start.dom.ru</code> + 45 сек, настройка <code>Dynamic IP</code></td>
-                <td class="py-2">СЗ на СИ / ДИ (ААО); РМ аварии; «Перевести на PPPoE»; основная стажировка</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Нет интернета, PPPoE — <a class="text-[var(--link)] underline" href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
-                <td class="py-2 pr-3">Аварии/ограничения → ребут → Admin/Oper status → проверка сессии (если есть — убить сессию и ребут)</td>
-                <td class="py-2 pr-3">Индикация и линк, MAC за портом, скорость/Duplex/дельта; <code>Reject due ban PPPoE</code>; локаут; неавторизованные сессии; <code>start.dom.ru</code>; лог «Неверный пароль»; ЧС IPoE; сессии соседей (одновременно или в разное время)</td>
-                <td class="py-2">СЗ на СИ / ДИ (ААО); РМ аварии; перевести на PPPoE; ввести корректный пароль; исключить из ЧС; привязка MAC</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">Частые разрывы — <a class="text-[var(--link)] underline" href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
-                <td class="py-2 pr-3">Целостность/плотность кабеля → EQM → история сессий</td>
-                <td class="py-2 pr-3">Причина завершения, количество разрывов за 24 ч (3+), Port flop check (минус ребуты), сессии соседей, Storm Control, <code>scheduled PoD</code>, <code>Dos detected</code>, <code>Check double sessions</code>, интервалы 600 сек, точка доступа, МАС-адреса, Wi-Fi-сигнал</td>
-                <td class="py-2">СЗ на СИ / ААО; платный сервис; информирование клиента (разрыв через приложение/Веб-АРМ, ДЗ, неактивированный тариф)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
-          <div class="font-semibold">📋 Памятка: причины завершения сессий (что означает каждая запись)</div>
-          <div class="overflow-x-auto mt-2">
-            <table class="w-full text-xs border-collapse min-w-[640px]">
-              <thead>
-                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]"><th class="py-2 pr-3">Причина</th><th class="py-2">Что означает</th></tr>
-              </thead>
-              <tbody class="divide-y divide-[var(--border)]">
-                <tr><td class="py-2 pr-3 font-semibold">User-Request</td><td class="py-2">Разрыв по инициативе клиента или его роутера. Клиент нажал кнопку, выключил роутер через веб-интерфейс или приложение, либо сработала ночная перезагрузка по расписанию. Роутер сам сообщает оборудованию, что выключается. Это не физическая авария. Если таких разрывов много, сверяем их с port flap-ами и спрашиваем клиента, перезагружал ли он роутер.</td></tr>
-                <tr><td class="py-2 pr-3 font-semibold">Lost-Carrier</td><td class="py-2">Потеря физического сигнала, без штатного выключения. Причины: отключили свет, выдернули или перебили кабель, скачок напряжения. Это сервисная заявка, разбирается сервисный инженер.</td></tr>
-                <tr><td class="py-2 pr-3 font-semibold">Session-Timeout</td><td class="py-2">Сессия закрыта по таймауту. Часто так бывает при ограничении доступа: долг, неактивированный тариф. Тогда клиент получает редирект и серый IP 172.х, чтобы пополнить счёт. Признак: разрывы идут через равные или закономерные интервалы (например, около 600 секунд, 3 раза за сутки). Также идёт сервисная заявка.</td></tr>
-                <tr><td class="py-2 pr-3 font-semibold">Nas-Request</td><td class="py-2">Принудительный обрыв со стороны оборудования доступа (BRAS/NAS). Удаленно исправить нельзя, поэтому вызываем технического специалиста. Точную причину в обсуждении назвали неуверенно.</td></tr>
-                <tr><td class="py-2 pr-3 font-semibold">Chop-Monthly</td><td class="py-2">Системный профилактический разрыв. Бывает каждую ночь на 1-е число, в 00:00, чтобы счётчик сессий не набирал до миллионов секунд. Это норма, в расчёт его не берём.</td></tr>
-                <tr><td class="py-2 pr-3 font-semibold">Admin-Reset</td><td class="py-2">Сессию сбросили мы: оборудование или сотрудники через веб-интерфейс (в обсуждении упомянут schedule-pod). Вместе с записью в логе это значит, что всё в порядке, и разрыв не учитываем. Если записей в логе меньше, чем разрывов, дальше проверяем точку доступа в истории сессий.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. 100% спросят: единая таблица + типы вопросов -->
-      <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[var(--background)] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>
-          <h2 class="text-sm font-bold">100% спросят на опросе: единая шпаргалка</h2>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[720px]">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                <th class="py-2 pr-3">Тема</th>
-                <th class="py-2 pr-3">Что спросить / что / ответ</th>
-                <th class="py-2">Действие</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr>
-                <td class="py-2 pr-3 font-semibold">🔒 Локаут vs Чёрный список IPoE</td>
-                <td class="py-2 pr-3">Локаут — временный «домашний арест» за частые запросы (неверный пароль, DDoS). ЧС IPoE — жёсткая блокировка, исключаем вручную.</td>
-                <td class="py-2">Проверить кнопками в ЕQM: «Проверка/чистка локаута», затем «Неавторизованные сессии IPoE».</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">💡 Проверка линка на роутере</td>
-                <td class="py-2 pr-3">Есть индикаторы LAN → кабель <code>WAN→LAN</code>, смотрим лампочку и возвращаем в WAN. Нет LAN → «глобус/планета» (зелёный/красный = линк есть). Только 1 индикатор → нет возможности проверить. <b>Кабель из подъезда должен быть в WAN:</b> если воткнут в LAN, по DHCP устройства авторизуются по очереди и предыдущее устройство отключается.</td>
-                <td class="py-2">Если линка нет → целостность кабеля и схема подключения, дальше СЗ на СИ.</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">🔌 Подключение PPPoE vs DHCP opt.82</td>
-                <td class="py-2 pr-3">PPPoE: логин/пароль в роутере, 5 пакетов. DHCP opt.82: <code>Dynamic IP</code>, 3 поля в БД, авторизация на <code>start.dom.ru</code>.</td>
-                <td class="py-2">Сбой PPPoE → «Перевести на PPPoE»; нет сессии DHCP → портал + 45 сек + ребут.</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">📊 KPI и FLR</td>
-                <td class="py-2 pr-3"><code>SL</code> 95/40 · <code>ГОК + CSAT</code> · <code>AHT</code>; FLR — решено с 1-го звонка без СЗ (не в KPI).</td>
-                <td class="py-2">Проверка IP на ПК: в Сведениях подключения есть <b>Шлюз по умолчанию IPv4</b>.</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-3 font-semibold">🔄 Когда перезагружать, а когда нет</td>
-                <td class="py-2 pr-3"><b>Перезагружаем:</b> есть сессия → убить сессию и ребут; нет сессии → ребут; веб-интерфейс не открывается; портал не поднял сессию после 45 сек; смена тарифа (сессия ещё не обновилась); клиент жалуется «сейчас пропало», остальное по EQM ок.</td>
-                <td class="py-2"><b>Не помогает / не делаем:</b> при частых разрывах перезагрузка вряд ли поможет — идём по схеме; <b>сброс ошибок НИКОГДА</b> (в схемах не делаем); перезагрузку порта делаем всегда; частая перезагрузка клиентом = проверка Port Flop Check.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
-          <div class="font-bold">3 типа вопросов на опросе:</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div><b class="text-[var(--primary)]">Открытые</b> (развёрнутый ответ): «Что именно происходит при открытии сайта?», «Какие индикаторы горят?», «После чего перестал работать интернет?»</div>
-            <div><b class="text-[var(--primary)]">Закрытые</b> (да/нет): «Вы дома?», «Есть Wi-Fi роутер?», «Не работает на всех устройствах?»</div>
-            <div><b class="text-[var(--primary)]">Альтернативные</b> (или–или): «Диагностика сейчас или обратный звонок?», «Настраиваем вместе или вызовем специалиста?», «Wi-Fi или кабель?»</div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== TAB 0: MUST KNOW FOR EXAM ==================== -->
     <section id="panel-mustknow" class="hidden space-y-4">
 
-      <!-- All base facts are consolidated on the first tab. This tab keeps only EQM/PM notes, definitions and abbreviations. -->
-      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
-        <span class="font-bold text-[var(--primary)]">📝 Базовая информация вынесена на первый лист</span>
-        <span class="block mt-1 text-[var(--muted-foreground)]">KPI, передача PPPoE/DHCP, типы клиентов, шпаргалка «100% спросят» и ветка диагностики — во вкладке «Главные конспекты». Нажми, чтобы перейти →</span>
-      </button>
+
 
       <!-- Callouts: EQM & PM -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
         <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 space-y-1.5">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">?</span>
-            <h3 class="text-sm font-bold">Сноска: что такое EQM?</h3>
+            <h3 class="text-sm font-bold">Что такое EQM?</h3>
           </div>
           <p class="leading-relaxed">
-            <b>EQM</b> (<i>Equipment Quality Monitoring</i>) — это <b>окно диагностики в ВЕБ АРМ</b>, которое в реальном времени опрашивает коммутатор в домовом шкафу (ДШ) и показывает состояние порта клиента: Admin/Oper, MAC за портом, скорость, дуплекс, дельту ошибок и сессии соседей.
+            <b>EQM</b> — это <b>окно диагностики в ВЕБ АРМ</b>, которое в реальном времени опрашивает коммутатор в домовом шкафу (ДШ) и показывает состояние порта клиента: Admin/Oper, MAC за портом, скорость, дуплекс, дельту ошибок и сессии соседей.
           </p>
         </div>
         <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-4 space-y-1.5">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">?</span>
-            <h3 class="text-sm font-bold">Сноска: что такое РМ (Речевой модуль)?</h3>
+            <h3 class="text-sm font-bold">Что такое РМ (Речевой модуль)?</h3>
           </div>
           <p class="leading-relaxed">
             <b>РМ (Речевой модуль)</b> — это <b>готовая утверждённая фраза / скрипт</b>, которую ты обязан озвучить клиенту в конкретной ситуации.
@@ -391,6 +315,11 @@
             <div class="py-2"><b class="text-[var(--primary)]">4. Скорость согласования порта</b> — максимальная физическая скорость работы, с которой согласовались устройство клиента и коммутатор. <span class="font-semibold text-[var(--success)]">Норма: 100 или 1000.</span></div>
             <div class="py-2"><b class="text-[var(--primary)]">5. Duplex порта</b> — режим работы: одновременная передача в обе стороны (<code>Full-Duplex</code>) или поочерёдная (<code>Half-Duplex</code>). <span class="font-semibold text-[var(--success)]">Норма: только Full.</span></div>
             <div class="py-2"><b class="text-[var(--primary)]">6. Дельта ошибок порта</b> — значение, показывающее наличие/отсутствие роста входящих/исходящих ошибок с клиентского порта. <span class="font-semibold text-[var(--success)]">Норма: 0.</span></div>
+          <div><b>7. Port Flop Check</b> — сколько раз пропадал линк. Сопоставь со временем перезагрузок роутера.</div>
+          <div><b>8. Storm Control</b> — число зафиксированных сетевых штормов. Проверь, нет ли петли между двумя LAN-портами.</div>
+          <div><b>9. ICMP</b> — протокол служебных сообщений. Команда ping помогает проверить доступность узла и потери пакетов. Роутер может не отвечать из-за настроек.</div>
+          <div><b>10. TCP/IP</b> — в свойствах сетевого подключения проверь IP-адрес, маску, шлюз и DNS. СК означает сетевую карту, ТП — тарифный план.</div>
+          <div><b>11. WAN и LAN</b> — вход от провайдера и порты локальной сети. MAC — аппаратный адрес сетевого интерфейса. WAN MAC роутера может отличаться от адреса Wi-Fi.</div>
           </div>
         </div>
 
@@ -475,13 +404,13 @@
               <text x="487" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">3. BRAS + БД</text>
               <text x="487" y="75" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Авторизация</text>
               <text x="487" y="96" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Локаут / ЧС / Лог</text>
-              <text x="487" y="116" text-anchor="middle" font-size="11" fill="var(--primary)">Белый IP vs 172.x</text>
+              <text x="487" y="116" text-anchor="middle" font-size="11" fill="var(--primary)">Профиль сессии</text>
             </g>
             <g class="net-node cursor-pointer" data-node="internet">
               <rect x="620" y="25" width="190" height="110" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
               <text x="715" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">4. Итог соединения</text>
-              <text x="715" y="76" text-anchor="middle" font-size="12" fill="var(--success)">Белый IP → Интернет</text>
-              <text x="715" y="98" text-anchor="middle" font-size="12" fill="var(--warning)">Серый 172.x → redirect</text>
+              <text x="715" y="76" text-anchor="middle" font-size="12" fill="var(--success)">Доступ в сеть</text>
+              <text x="715" y="98" text-anchor="middle" font-size="12" fill="var(--warning)">redirect → портал</text>
               <text x="715" y="118" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">start.dom.ru / оплата</text>
             </g>
           </svg>
@@ -489,19 +418,13 @@
         <div id="net-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs leading-relaxed"></div>
       </div>
 
-      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
-        <span class="font-bold text-[var(--primary)]">📡🔌 Передача PPPoE и DHCP opt.82 — на первом листе</span>
-        <span class="block mt-1 text-[var(--muted-foreground)]">5 пакетов, 4 шага DHCP opt.82 и результат сверки с БД вынесены в «Главные конспекты», чтобы не дублировать информацию. Нажми, чтобы перейти →</span>
-      </button>
+<button class="jump" data-panel="notes" data-topic="wan">Как устанавливается соединение →</button>
     </section>
 
     <!-- ==================== TAB 2: PDF FLOWCHART WIZARD + ORIGINAL PDF VIEWER ==================== -->
     <section id="panel-wizard" class="hidden space-y-4">
 
-      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
-        <span class="font-bold text-[var(--primary)]">🧠 Логика 4 слоёв и отличия протоколов — на первом листе</span>
-        <span class="block mt-1 text-[var(--muted-foreground)]">Диагностика по 4 схемам и правила перезагрузки вынесены в «Главные конспекты». Здесь остался пошаговый мастер по PDF-схемам. Нажми, чтобы перейти →</span>
-      </button>
+<h2 class="text-xl font-bold">Нет интернета · выбери тип подключения из ВебАРМ</h2>
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
@@ -549,6 +472,8 @@
             <div class="flex flex-wrap gap-2">
               <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Открыть PPPoE.pdf ↗</a>
               <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Открыть DHCP_opt82.pdf ↗</a>
+              <a href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Низкая скорость ↗ ↗</a>
+              <a href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Частые разрывы ↗ ↗</a>
               <button id="toggle-pdf-embed" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">👁️ Показать PDF прямо здесь</button>
             </div>
           </div>
@@ -556,8 +481,10 @@
             <div class="flex gap-2">
               <button data-pdf="./docs/router_pppoe.pdf" class="pdf-pick px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Схема PPPoE</button>
               <button data-pdf="./docs/router_dhcp_opt82.pdf" class="pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Схема DHCP opt.82</button>
+              <button data-pdf="./docs/low_speed_dhcp82.pdf" class="pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Скорость</button>
+              <button data-pdf="./docs/frequent_disconnects.pdf" class="pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Разрывы</button>
             </div>
-            <iframe id="pdf-iframe" src="./docs/router_pppoe.pdf" class="w-full h-[540px] rounded-lg border border-[var(--border)] bg-white"></iframe>
+            <iframe title="Учебная схема PDF" id="pdf-iframe" src="./docs/router_pppoe.pdf" class="w-full h-[540px] rounded-lg border border-[var(--border)] bg-white"></iframe>
           </div>
         </div>
 
@@ -569,7 +496,7 @@
               <li>Проверить схему: нет ли петли <code>LAN ↔ LAN</code>.</li>
               <li>Открыть с другого устройства.</li>
               <li>Проверить выдачу IP (есть ли <b>Шлюз по умолчанию IPv4</b>).</li>
-              <li>Сбросить роутер до <b>ЗУ (Reset)</b> → открыть повторно.</li>
+<li>Сброс к заводским настройкам удаляет конфигурацию. Перед сбросом согласуй его с клиентом и убедись, что есть данные для повторной настройки.</li>
               <li>Не открылся → <b>Тип собственности роутера</b>.</li>
             </ol>
           </details>
@@ -585,6 +512,7 @@
             <button data-eqmtab="main" aria-selected="true" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">Главное окно (FTTH/Ethernet)</button>
             <button data-eqmtab="session" aria-selected="false" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Проверка сессии</button>
             <button data-eqmtab="neighbors" aria-selected="false" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Сессии соседей</button>
+            <button data-eqmtab="breaks" aria-selected="false" class="subtab-btn px-3 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">Разрывы соединений</button>
           </div>
           <a href="https://eqm.dom-stp.ru/eqm" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--link)] underline">Открыть оригинал eqm.dom-stp.ru ↗</a>
         </div>
@@ -678,8 +606,125 @@
           </div>
           <div id="eqm-neighbors-view" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 leading-relaxed"></div>
         </div>
+        <div id="eqm-sub-breaks" class="hidden space-y-3">
+          <h3 class="font-bold">Сколько разрывов учитывать?</h3>
+          <p>До конца выбранных суток осталось 10 минут. Ниже показаны события за последние 24 часа на одной точке доступа. Выбери причину, которая достигла порога из схемы.</p>
+          <div class="p-3 rounded-xl bg-[var(--content)]">08:10 · Lost-Carrier<br>09:30 · User-Request<br>11:50 · Lost-Carrier<br>14:35 · Admin-Reset<br>19:20 · Lost-Carrier</div>
+          <div class="flex flex-wrap gap-3">
+            <button class="jump" data-reason="Lost-Carrier">Lost-Carrier</button>
+            <button class="jump" data-reason="User-Request">User-Request</button>
+            <button class="jump" data-reason="Admin-Reset">Admin-Reset</button>
+          </div>
+          <p id="reason-result" role="status"></p>
+          <button class="jump" data-panel="notes" data-topic="drops">Как проверить причину разрыва →</button>
+        </div>
       </div>
-    </section>
+      <!-- Interface reference from the three WebARM screenshots -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
+        <div>
+          <h2 class="text-sm font-bold">🗂️ Справочник интерфейса ВебАРМ (по рабочим скриншотам)</h2>
+<p>Сверяй поля тренажёра с примерами из ВебАРМ. Нажми на изображение для увеличения.</p>
+        </div>
+        <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3 space-y-1">
+<button class="jump" data-panel="notes" data-topic="offline">Пустой экран EQM, индикация и проверка линка →</button>
+        </div>
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">1. История сессий — «Поиск сессий за период»</summary>
+          <div class="space-y-3 mt-3">
+            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable max-w-2xl" data-src="./assets/webarm_sessions_history.png" data-cap="Поиск сессий: фильтры и история">
+              <img src="./assets/webarm_sessions_history.png" alt="История сессий" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
+            </figure>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Фильтры слева (причина завершения)</div>
+                <div>Все нормально · User-Request · Lost-Carrier · Session-Timeout · Nas-Request · Chop-Monthly · Admin Reset</div>
+<div>Разные точки доступа и разные MAC · Одна точка доступа и разные MAC · Одна точка доступа и одинаковые MAC · Сессии накладываются</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Колонки таблицы</div>
+                <div><b>Начало</b> · <b>Завершение</b> · <b>Время сессии</b> (секунды) · <b>IP</b> · <b>MAC</b> · <b>Точка доступа</b> · <b>Причина завершения</b> · <b>Профиль</b> · <b>IPv6</b></div>
+                <div class="text-[var(--muted-foreground)]">Сверху: «Дата с / Дата по» и кнопка «Загрузить»; заголовок показывает логин и период.</div>
+              </div>
+            </div>
+            <div class="rounded-xl border-2 border-[var(--error)] p-3 space-y-1">
+<div>На примере в истории есть Lost-Carrier, Admin-Reset и User-Request. Сначала ограничь выборку сутками, затем считай одинаковые причины. Несколько строк за разные даты не дают порог за сутки.</div>
+            </div>
+            <div class="rounded-xl border border-[var(--warning)] p-3 space-y-1">
+              <div class="font-bold text-[var(--warning)]">Как читать историю</div>
+<button class="jump" data-panel="notes" data-topic="drops">Причины разрывов, интервалы и разные MAC →</button>
+            </div>
+          </div>
+        </details>
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">2. EQM — состояние порта и линии (все поля)</summary>
+          <div class="space-y-3 mt-3">
+            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable max-w-2xl" data-src="./assets/webarm_eqm_params.png" data-cap="Параметры EQM: левая и правая таблицы">
+              <img src="./assets/webarm_eqm_params.png" alt="Параметры EQM" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
+            </figure>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Левая таблица</div>
+                <div><b>Опрос коммутатора</b> (OK / не выполнен пинг)</div>
+                <div><b>Опрос вручную:</b> Адрес · Кол-во · Размер · «Опрос» · «Информация об объекте»</div>
+                <div><b>Admin / Oper статус</b> · <b>Производитель</b> · <b>MAC коммутатора</b> · <b>IP коммутатора</b></div>
+                <div><b>MAC за портом</b> · <b>Устройство клиента</b> · <b>Номер порта</b> · <b>Коммутатор</b> (управляемый)</div>
+                <div><b>CPU load</b> · <b>Uptime (min)</b> · <b>stp состояние / stp role</b></div>
+                <div><b>Скорость порта</b> · <b>duplex порта</b> · кнопки «Перезапуск порта» и «Сброс ошибок»</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Правая таблица</div>
+                <div><b>Port Flop Check</b> · <b>Storm Control</b> · <b>STP статус</b> · <b>Длина линии</b></div>
+                <div><b>Исходящие / Входящие ошибки</b> (с дельтой)</div>
+                <div><b>Обнаружение петель на коммутаторе</b></div>
+                <div><b>Магистральный порт</b> · его скорость и duplex · <b>вх./исх. ошибки магистрали</b></div>
+                <div><b>Моментальная / недельная нагрузка на порт ДШ</b></div>
+                <div><b>Наличие MAC у соседей</b> · <b>Сессии у соседей</b> · <b>Разрывы сессий у соседей</b></div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--warning)] p-3 space-y-1">
+              <div class="font-bold text-[var(--warning)]">Что реально смотрим на 1-й день</div>
+              <div>• <b>Постоянно:</b> Admin/Oper, MAC за портом, скорость и duplex, дельту входящих/исходящих ошибок, Port Flop Check, Storm Control.</div>
+              <div>• <b>Иногда:</b> магистральный порт, его скорость/duplex и ошибки.</div>
+              <div>• <b>Не смотрим по схемам:</b> STP статус, длину линии, обнаружение петель, CPU load, uptime, нагрузку на порт ДШ, MAC и сессии у соседей в этой таблице (для соседей есть отдельная вкладка).</div>
+<div>В примере оба статуса Up, порт 100 Full-Duplex и дельты равны нулю. Port Flop Check равен 3, Storm Control равен 4. Сверь события со временем жалобы и историей у соседей. Перезапуск порта выполняют по ветке схемы. Сброс ошибок в ней не требуется.</div>
+              <div>• <b>Storm Control</b> растёт при петле LAN↔LAN — просим клиента убрать перемычку.</div>
+            </div>
+          </div>
+        </details>
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">3. Терминальные ресурсы и кнопки верхней панели</summary>
+          <div class="space-y-3 mt-3">
+            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable" data-src="./assets/webarm_terminal_resources.png" data-cap="Терминальные ресурсы и поиск сессий">
+              <img src="./assets/webarm_terminal_resources.png" alt="Терминальные ресурсы" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
+            </figure>
+            <div class="rounded-xl border border-[var(--border)] p-3 space-y-2">
+              <div class="font-bold text-[var(--primary)]">Верхняя панель кнопок</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<div>Сессии — «Найти сессию», «Показать сессии за период», «Отключить сессию».</div>
+<div>IPoE — «Не авторизованные сессии IPoE», «Поиск привязок IPoE», «Проверка черного списка IPOE DHCP».</div>
+<div>Диагностика — «Лог ошибок», «Проверка/чистка локаута», «Перевод на PPPoE».</div>
+<div>Параметры — «Установить MAC/VLAN», «Параметры VLAN», «Перепривязка DHCP клиентов».</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">«Терминальные ресурсы»</div>
+                <div><b>ID · Имя логина · IPv4 · IPv6 · Тип подключения · Активен с · Активен до</b></div>
+                <div class="text-[var(--muted-foreground)]">В примере тип подключения — «DHCP опция 82»; строка «Найти сессию (terminal_resource_id=...)».</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">«Поиск сессий среди подключенных для логина»</div>
+                <div><b>Терм.ресурс · IP · Тип трафика · Начало сессии · Конец сессии · MAC адрес · Точка доступа · Профиль · IPv6 префикс · BSR ip · Тип</b></div>
+<div>В примере DHCP опция 82 показано три строки трафика с одинаковыми MAC и точкой доступа. Сравни тип трафика и время начала, прежде чем считать их разными подключениями.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+</section>
 
     <!-- ==================== TAB 4: VIDEO, COMPANY, SHREITER, KPI ==================== -->
     <section id="panel-video" class="hidden space-y-4">
@@ -688,7 +733,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Rutube · 16:44</span>
-              <h2 class="text-sm font-bold">Добро пожаловать в Дом.Ru! (Полная выжимка)</h2>
+              <h2 class="text-sm font-bold">Добро пожаловать в Дом.Ru! · по материалам вводного видео</h2>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ЭР-Телеком (май 2001, Пермь: «Элсвязь» + «Рейтелеком»). Принцип: «Изменение мира к лучшему».</p>
           </div>
@@ -747,159 +792,38 @@
 
       </div>
 
-      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
-        <span class="font-bold text-[var(--primary)]">📊 KPI и типы клиентов — на первом листе</span>
-        <span class="block mt-1 text-[var(--muted-foreground)]">Полный разбор KPI и типологии Шрайтера вынесен в «Главные конспекты». Ниже остался чек-лист домашнего задания. Нажми, чтобы перейти →</span>
-      </button>
-
-        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
-          <div class="font-bold">3 правила успеха в КЦ: 1) Не опаздывай · 2) Изучай регламенты · 3) Будь вежлив.</div>
-          <div class="pt-1 border-t border-[var(--border)] font-semibold">Чек-лист ДЗ:</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw1" /> 1. Блок-схемы PPPoE / DHCP</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw2" /> 2. Термины EQM и аббревиатуры</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw3" /> 3. Локаут, ЧС IPoE, Проверка линка</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw4" /> 4. Видео от РГ («Добро пожаловать»)</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw5" /> 5. KPI (SL, AHT, ГОК, CSAT) + FLR + 8 кейсов</label>
+<div class="p-4 rounded-xl bg-[var(--card)] text-sm space-y-4">        <div class="pt-1 border-t border-[var(--border)] space-y-2">
+          <div class="font-bold text-sm">Типы клиентов по цветам (типология Тома Шрайтера)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)]"><b>🔴 Красный — явный лидер</b>: уверен, ориентирован на результат, хочет максимально быстрого решения. <i>Цитаты:</i> «У меня не работает интернет, почините мне». <b>Как общаться:</b> чётко, уверенно, без лишней воды и оправданий.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)]"><b>🔵 Синий — открытый и эмоциональный</b>: любит общение, внимание быстро возникает и быстро угасает. <i>Цитаты:</i> «Добрый день, не переживайте, не торопитесь... Как у вас дела?». <b>Как общаться:</b> дружелюбно, но мягко возвращать к шагам диагностики (держи AHT).</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)]"><b>🟢 Зелёный — логичный и рациональный</b>: вдумчивый, практичный, просчитывает последствия. <i>Цитаты:</i> «Что эта команда делает? Что за сайт вы просите открыть?». <b>Как общаться:</b> объяснять логику действий точно и аргументированно.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--warning)]"><b>🟡 Жёлтый — мягкий и учтивый</b>: ждёт внимания и эмоций; часто неуверенный, возрастной пользователь. <i>Цитаты:</i> «Здравствуйте, у меня сегодня в 10 часов интернет не работает. Вызовите, пожалуйста, техника». <b>Как общаться:</b> максимально спокойно, просто, пошагово, с заботой.</div>
           </div>
-        </div>
-      </div>
-      <!-- Interface reference from the three WebARM screenshots -->
-      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
-        <div>
-          <h2 class="text-sm font-bold">🗂️ Справочник интерфейса ВебАРМ (по рабочим скриншотам)</h2>
-          <p class="text-[var(--muted-foreground)] mt-1">Где что находится в программе. Логика действий и когда что проверять — на первом листе, здесь только «карта» экранов и полей. Нажми на скриншот, чтобы открыть на весь экран.</p>
-        </div>
-
-        <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3 space-y-1">
-          <div class="font-bold text-[var(--warning)]">⚠️ EQM — белый лист: все поля пустые (вопрос куратора)</div>
-          <div>Это <b>не авария</b>: если авария — сразу говорим «РМ аварии». Здесь же нет данных по какой-то причине: не видно Admin/Oper, MAC, ошибки, скорости. Мы «ослепли» — ориентируемся на слова клиента и проверяем <b>физический линк</b>.</div>
-          <div><b>Проверка линка:</b> просим отключить кабель интернета и подключить его до щелчка в соседний LAN-разъём — если индикация реагирует, линк есть, можно пробовать настраивать роутер. Если индикации нет вообще — <b>СЗ на СИ</b>, настраивать бесполезно (обрыв/неплотное подключение).</div>
-          <div><b>Нюанс:</b> на Keenetic/Xiaomi кнопка «Планета» показывает работу WAN, а не линк — ориентироваться на неё бесполезно. Быстро пробуем настройку; если IP не приходят — СЗ на СИ.</div>
-          <div><b>Дальше по схеме «Нет информации EQM»:</b> кабель → индикация → схема подключения → линк → лог <code>Reject due ban PPPoE</code> → локаут → <code>start.dom.ru</code> и настройки роутера. Скорости, duplex и ошибки на этом этапе не смотрим.</div>
-        </div>
-
-        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
-          <summary class="font-semibold cursor-pointer select-none">1. История сессий — «Поиск сессий за период»</summary>
-          <div class="space-y-3 mt-3">
-            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable max-w-2xl" data-src="./assets/webarm_sessions_history.png" data-cap="Поиск сессий: фильтры и история">
-              <img src="./assets/webarm_sessions_history.png" alt="История сессий" class="w-full h-auto" />
-              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
-            </figure>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
-                <div class="font-bold text-[var(--primary)]">Фильтры слева (причина завершения)</div>
-                <div>Все нормально · User-Request · Lost-Carrier · Session-Timeout · Nas-Request · Chop-Monthly · Admin Reset</div>
-                <div>Разрывы доступа, разные MAC / разные IP · Локаут · Одна точка доступа, разные точки доступа · Сессии накладываются</div>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
-                <div class="font-bold text-[var(--primary)]">Колонки таблицы</div>
-                <div><b>Начало</b> · <b>Завершение</b> · <b>Время сессии</b> (секунды) · <b>IP</b> · <b>MAC</b> · <b>Точка доступа</b> · <b>Причина завершения</b> · <b>Профиль</b> · <b>IPv6</b></div>
-                <div class="text-[var(--muted-foreground)]">Сверху: «Дата с / Дата по» и кнопка «Загрузить»; заголовок показывает логин и период.</div>
-              </div>
-            </div>
-            <div class="rounded-xl border-2 border-[var(--error)] p-3 space-y-1">
-              <div class="font-bold text-[var(--error)]">⚠️ Типичная ошибка: кабель провайдера в LAN вместо WAN (DHCP)</div>
-              <div>В истории сессий это выглядит как <b>одна точка доступа, но разные MAC-адреса</b> (фильтр «Разрывы доступа, разные MAC/IP»). Роутер не маршрутизирует трафик, а работает как переходник: наше оборудование видит MAC каждого устройства и не понимает, какому из них дать сессию.</div>
-              <div><b>Что видит клиент:</b> зашёл с телефона на <code>start.dom.ru</code>, авторизовался — интернет остался только на этом телефоне, на остальных устройствах пропал. Потом авторизовался с компьютера — интернет ушёл на компьютер и отключился у телефона. Так по кругу: клиент думает, что нужно авторизоваться на каждом устройстве.</div>
-              <div><b>Что делать:</b> переключить кабель из подъезда в порт <b>WAN</b> роутера; проверить, что режим работы — <b>«маршрутизатор»</b>, а не «точка доступа» / ретранслятор / EasyMesh. Если роутеров два, главный у входа — маршрутизатор, а второй (на балконе) — точка доступа. На некоторых моделях переключатель режима находится на корпусе.</div>
-            </div>
-
-            <div class="rounded-xl border border-[var(--warning)] p-3 space-y-1">
-              <div class="font-bold text-[var(--warning)]">Как читать историю</div>
-              <div>• Смотрим <b>3 и более разрывов за 24 часа с одинаковой причиной</b> — старые записи за сутки не считаем.</div>
-              <div>• <b>Точка доступа</b> — имя коммутатора в подъезде; сравниваем точки доступа и MAC-адреса.</div>
-              <div>• <b>Профиль</b> — тариф и скорость (например <code>SLA_P5L0N14</code>); если в профиле <code>redirect</code> — неактивированный тариф/долг, это не наша зона.</div>
-              <div>• Равные интервалы (~600 сек) + Session Timeout → ограничение доступа; сессии накладываются по времени → "<code>Check double sessions</code>" и СЗ на ААО.</div>
-            </div>
+        </div>        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">3 типа вопросов на опросе:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div><b class="text-[var(--primary)]">Открытые</b> (развёрнутый ответ): «Что именно происходит при открытии сайта?», «Какие индикаторы горят?», «После чего перестал работать интернет?»</div>
+            <div><b class="text-[var(--primary)]">Закрытые</b> (да/нет): «Вы дома?», «Есть Wi-Fi роутер?», «Не работает на всех устройствах?»</div>
+            <div><b class="text-[var(--primary)]">Альтернативные</b> (или–или): «Диагностика сейчас или обратный звонок?», «Настраиваем вместе или вызовем специалиста?», «Wi-Fi или кабель?»</div>
           </div>
-        </details>
-
-        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
-          <summary class="font-semibold cursor-pointer select-none">2. EQM — состояние порта и линии (все поля)</summary>
-          <div class="space-y-3 mt-3">
-            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable max-w-2xl" data-src="./assets/webarm_eqm_params.png" data-cap="Параметры EQM: левая и правая таблицы">
-              <img src="./assets/webarm_eqm_params.png" alt="Параметры EQM" class="w-full h-auto" />
-              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
-            </figure>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
-                <div class="font-bold text-[var(--primary)]">Левая таблица</div>
-                <div><b>Опрос коммутатора</b> (OK / не выполнен пинг)</div>
-                <div><b>Опрос вручную:</b> Адрес · Кол-во · Размер · «Опрос» · «Информация об объекте»</div>
-                <div><b>Admin / Oper статус</b> · <b>Производитель</b> · <b>MAC коммутатора</b> · <b>IP коммутатора</b></div>
-                <div><b>MAC за портом</b> · <b>Устройство клиента</b> · <b>Номер порта</b> · <b>Коммутатор</b> (управляемый)</div>
-                <div><b>CPU load</b> · <b>Uptime (min)</b> · <b>stp состояние / stp role</b></div>
-                <div><b>Скорость порта</b> · <b>duplex порта</b> · кнопки «Перезапуск порта» и «Сброс ошибок»</div>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
-                <div class="font-bold text-[var(--primary)]">Правая таблица</div>
-                <div><b>Port Flop Check</b> · <b>Storm Control</b> · <b>STP статус</b> · <b>Длина линии</b></div>
-                <div><b>Исходящие / Входящие ошибки</b> (с дельтой)</div>
-                <div><b>Обнаружение петель на коммутаторе</b></div>
-                <div><b>Магистральный порт</b> · его скорость и duplex · <b>вх./исх. ошибки магистрали</b></div>
-                <div><b>Моментальная / недельная нагрузка на порт ДШ</b></div>
-                <div><b>Наличие MAC у соседей</b> · <b>Сессии у соседей</b> · <b>Разрывы сессий у соседей</b></div>
-              </div>
-            </div>
-            <div class="rounded-xl border border-[var(--warning)] p-3 space-y-1">
-              <div class="font-bold text-[var(--warning)]">Что реально смотрим на 1-й день</div>
-              <div>• <b>Постоянно:</b> Admin/Oper, MAC за портом, скорость и duplex, дельту входящих/исходящих ошибок, Port Flop Check, Storm Control.</div>
-              <div>• <b>Иногда:</b> магистральный порт, его скорость/duplex и ошибки.</div>
-              <div>• <b>Не смотрим по схемам:</b> STP статус, длину линии, обнаружение петель, CPU load, uptime, нагрузку на порт ДШ, MAC и сессии у соседей в этой таблице (для соседей есть отдельная вкладка).</div>
-              <div>• <b>Сброс ошибок не делаем никогда.</b> Перезапуск порта делаем при любом статусе MAC — это безопасное действие.</div>
-              <div>• <b>Storm Control</b> растёт при петле LAN↔LAN — просим клиента убрать перемычку.</div>
-            </div>
-          </div>
-        </details>
-
-        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
-          <summary class="font-semibold cursor-pointer select-none">3. Терминальные ресурсы и кнопки верхней панели</summary>
-          <div class="space-y-3 mt-3">
-            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable" data-src="./assets/webarm_terminal_resources.png" data-cap="Терминальные ресурсы и поиск сессий">
-              <img src="./assets/webarm_terminal_resources.png" alt="Терминальные ресурсы" class="w-full h-auto" />
-              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
-            </figure>
-            <div class="rounded-xl border border-[var(--border)] p-3 space-y-2">
-              <div class="font-bold text-[var(--primary)]">Верхняя панель кнопок</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div><b>По сессиям:</b> Найти сессию · Показать сессии за период · Отключить сессию · Проверка · Причины разрешение · Закрыть ресурс</div>
-                <div><b>Авторизация:</b> Неавторизованные сессии IPoE · Поиск PPPoE · Проверка черного списка IPOE DHCP · Переход на PPPoE · Изменить логин и пароль</div>
-                <div><b>Сеть и IP:</b> Параметры VLAN · Доступность IPv6 · Привязать IP · Отвязать IP · Показать пароли · Установить MACLAN · Связанные IP</div>
-                <div><b>Инструменты:</b> Лог ошибок · Проверка ARP локаута · Удаленная настройка · Перезапуск DHCP клиента · Расширенный порт 80\8080</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
-                <div class="font-bold text-[var(--primary)]">«Терминальные ресурсы»</div>
-                <div><b>ID · Имя логина · IPv4 · IPv6 · Тип подключения · Активен с · Активен до</b></div>
-                <div class="text-[var(--muted-foreground)]">В примере тип подключения — «DHCP опция 82»; строка «Найти сессию (terminal_resource_id=...)».</div>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
-                <div class="font-bold text-[var(--primary)]">«Поиск сессий среди подключенных для логина»</div>
-                <div><b>Терм.ресурс · IP · Тип трафика · Начало сессии · Конец сессии · MAC адрес · Точка доступа · Профиль · IPv6 префикс · BSR ip · Тип</b></div>
-                <div class="text-[var(--muted-foreground)]">Тип трафика: входящий / исходящий / внешний IP / MultiMedia; у DHCP-сессий в типе указано «DHCP opt82».</div>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
+        </div></div>
 
     </section>
 
-    <!-- ==================== TAB 5: FLASHCARDS (25) ==================== -->
+    <!-- ==================== TAB 5: FLASHCARDS (27) ==================== -->
     <section id="panel-cards" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" id="card-filters">
-            <button data-cat="all" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Все (25)</button>
+            <button data-cat="all" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Все (27)</button>
             <button data-cat="abbr" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">Аббревиатуры</button>
             <button data-cat="eqm" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">EQM и Сеть</button>
             <button data-cat="trick" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">С подвохом</button>
             <button data-cat="video" class="card-cat-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">Видео и KPI</button>
           </div>
           <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-            <span id="card-counter">1 / 25</span>
+            <span id="card-counter">1 / 27</span>
             <button id="card-reset-progress" class="underline hover:text-[var(--foreground)] cursor-pointer">Сбросить</button>
           </div>
         </div>
@@ -929,13 +853,22 @@
 
     <!-- ==================== TAB 6: QUIZ ==================== -->
     <section id="panel-quiz" class="hidden space-y-4">
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">          <div class="pt-1 border-t border-[var(--border)] font-semibold">Чек-лист ДЗ:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw1" /> 1. Блок-схемы PPPoE / DHCP</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw2" /> 2. Термины EQM и аббревиатуры</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw3" /> 3. Локаут, ЧС IPoE, Проверка линка</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw4" /> 4. Видео от РГ («Добро пожаловать»)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw5" /> 5. KPI (SL, AHT, ГОК, CSAT) + FCR и FLR + 8 кейсов</label>
+          </div>
+        </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-sm font-bold">Кейсы и тест</h2>
             <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]">
               <button id="qmode-hw" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📋 8 кейсов ДЗ (со скринами)</button>
-              <button id="qmode-extra" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]">🧠 Видео, протоколы и подвохи (10)</button>
+              <button id="qmode-extra" class="px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]">🧠 Видео, протоколы и подвохи (13)</button>
             </div>
           </div>
           <div class="flex items-center gap-2 text-xs">
@@ -988,7 +921,9 @@
 
     // ==================== PDF INLINE PREVIEW ====================
     document.getElementById('toggle-pdf-embed').addEventListener('click', () => {
-      document.getElementById('pdf-embed-wrap').classList.toggle('hidden');
+
+      const closed = document.getElementById('pdf-embed-wrap').classList.toggle('hidden');
+      document.getElementById('toggle-pdf-embed').textContent = closed ? 'Показать PDF' : 'Скрыть PDF';
     });
     document.querySelectorAll('.pdf-pick').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1021,15 +956,67 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
-    document.getElementById('goto-protocol-conspect').addEventListener('click', () => activateTab('notes'));
-    document.querySelectorAll('.goto-notes').forEach(b => b.addEventListener('click', () => activateTab('notes')));
+    const topics = [...document.querySelectorAll('.guide article')];
+    const lookup = document.getElementById('lookup');
+    const topicButtons = topics.map(topic => {
+      const button = document.createElement('button');
+      button.textContent = topic.dataset.title;
+      button.setAttribute('aria-controls', topic.id);
+      button.onclick = () => selectTopic(topic.id);
+      document.getElementById('topics').append(button);
+      return button;
+    });
+    function clearMarks() {
+      document.querySelectorAll('.guide mark').forEach(mark => mark.replaceWith(mark.textContent));
+      topics.forEach(topic => topic.normalize());
+    }
+    function selectTopic(id) {
+      clearMarks();
+      lookup.value = '';
+      document.getElementById('matches').textContent = '';
+      topics.forEach((topic,i) => {
+        topic.hidden = topic.id !== id;
+        topicButtons[i].setAttribute('aria-pressed', String(!topic.hidden));
+      });
+    }
+    selectTopic('kpi');
+    lookup.oninput = () => {
+      const query = lookup.value.trim().toLowerCase();
+      if (!query) { selectTopic('kpi'); return; }
+      clearMarks();
+      let count = 0;
+      topics.forEach((topic,i) => {
+        const walker = document.createTreeWalker(topic, NodeFilter.SHOW_TEXT);
+        const hits = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.data.toLowerCase().includes(query)) hits.push(walker.currentNode);
+        }
+        topic.hidden = !hits.length;
+        topicButtons[i].setAttribute('aria-pressed', String(!topic.hidden));
+        if (hits.length) count++;
+        for (const node of hits) {
+          const start = node.data.toLowerCase().indexOf(query);
+          const part = node.splitText(start);
+          part.splitText(query.length);
+          const mark = document.createElement('mark');
+          mark.textContent = part.data;
+          part.replaceWith(mark);
+        }
+      });
+      document.getElementById('matches').textContent = count ? 'Найдено тем — ' + count : 'Совпадений нет. Попробуй другое слово или выбери тему.';
+    };
+    document.querySelectorAll('[data-panel]').forEach(button => button.onclick = () => {
+      activateTab(button.dataset.panel);
+      if (button.dataset.topic) selectTopic(button.dataset.topic);
+    });
+
 
     // ==================== TAB 1: SVG NETWORK + PROTOCOLS ====================
     const NET_INFO = {
       client: '<b>1. Квартира (Роутер / ПК):</b> кабель провайдера должен быть в <b>WAN</b> (не в LAN!). Проверяем питание, индикацию, линк (глобус или тест WAN→LAN), отсутствие петли <code>LAN↔LAN</code> и правильный тип подключения (PPPoE или Dynamic IP).',
       switch: '<b>2. Домовой шкаф — ДШ (Коммутатор):</b> именно его мы видим в <b>EQM</b>. Здесь смотрим Admin/Oper status, MAC за портом, скорость (100/1000) и Full-Duplex, дельту ошибок (0). В DHCP opt.82 коммутатор дописывает к запросу <b>свой MAC и № порта</b>.',
       bras: '<b>3. BRAS (Access Concentrator) + БД:</b> сервер доступа, который сверяет логин/пароль (PPPoE) или связку <code>MAC клиента + MAC коммутатора + порт</code> (DHCP opt.82). Здесь же живут <b>Локаут</b>, <b>ЧС IPoE</b> и <b>Лог ошибок</b>.',
-      internet: '<b>4. Итог соединения:</b> если всё совпало → выдаётся <b>белый IP-адрес</b> и полный доступ в интернет. Если данных нет, сменился роутер или не оплачено → выдаётся <b>серый IP 172.x.x.x (redirect)</b> с доступом только на <code>start.dom.ru</code>.'
+      internet: '<b>4. Доступ в сеть.</b> Проверь профиль сессии, ограничения и открытие сайтов. При redirect выясни, нужна ли авторизация на портале или оплата. По одному IP причину не определить.'
     };
     function selectNetNode(key) {
       document.querySelectorAll('.net-node rect').forEach(r => r.setAttribute('stroke', 'var(--border)'));
@@ -1063,25 +1050,26 @@
       log_ban: { title: 'Лог ошибок: «Reject due ban PPPoE»?', desc: 'Проверяем наличие записей в логе ошибок.', options: [{ label: 'Есть записи', next: 'res_to_pppoe' }, { label: 'Нет записей → Локаут', next: 'lockout' }] },
       lockout: { title: 'Проверка MAC в локауте', desc: 'Кнопка «Проверка/чистка локаута».', options: [{ label: 'MAC в локауте', next: 'res_staj' }, { label: 'Нет / не удалось проверить', next: 'unauth_ipoe' }] },
       unauth_ipoe: { title: 'Неавторизованные сессии IPoE', desc: 'Сверяем MAC клиента, MAC коммутатора и № порта → привязываем опцию 82.', options: [{ label: 'Привязали, заработало!', next: 'res_ok' }, { label: 'Не найден / не помогло', next: 'branch_split' }] },
-      dhcp_portal: { title: '[DHCP] Портал start.dom.ru', desc: 'Подключаемся к Wi-Fi/кабелю роутера → start.dom.ru → авторизация → ждём 45 сек → ребут роутера.', options: [{ label: 'Портал открылся, но сессии нет после ребута', next: 'dhcp_dyn_ip' }, { label: 'Портал не открылся', next: 'dhcp_dyn_ip' }] },
+      dhcp_portal: { title: '[DHCP] Портал start.dom.ru', desc: 'Подключаемся к Wi-Fi/кабелю роутера → start.dom.ru → авторизация → после таймера ждём 45 секунд и проверяем сессию. Перезагрузка нужна, если сессии нет.', options: [{ label: 'Доступ восстановлен', next: 'res_ok' }, { label: 'Портал открылся, но сессии нет после ребута', next: 'dhcp_dyn_ip' }, { label: 'Портал не открылся', next: 'dhcp_dyn_ip' }] },
       dhcp_dyn_ip: { title: '[DHCP] Настройки роутера: Dynamic IP', desc: 'Выставляем Dynamic IP / DHCP. Если веб-интерфейс не открывается — чек-лист → Тип собственности.', options: [{ label: 'Заработало!', next: 'res_ok' }, { label: 'Веб-интерфейс не открылся', next: 'ownership' }, { label: 'Настройки верны, не помогло', next: 'res_staj' }] },
       pppoe_settings: { title: '[PPPoE] Настройки роутера (PPPoE)', desc: 'Проверяем PPPoE и логин/пароль. Если веб-интерфейс не открывается — чек-лист → Тип собственности.', options: [{ label: 'Заработало!', next: 'res_ok' }, { label: 'Веб-интерфейс не открылся', next: 'ownership' }, { label: 'Не помогло → Лог «Неверный пароль»', next: 'pppoe_wrong_pass' }] },
-      pppoe_wrong_pass: { title: '[PPPoE] Лог ошибок: «Неверный пароль»?', desc: 'Проверяем лог на неверный пароль.', options: [{ label: 'Есть записи → Вводим пароль по буквам', next: 'res_ok' }, { label: 'Нет записей → ЧС IPoE и Соседи', next: 'pppoe_blacklist' }] },
+      pppoe_wrong_pass: { title: '[PPPoE] Лог ошибок: «Неверный пароль»?', desc: 'Проверяем лог на неверный пароль.', options: [{ label: 'Есть запись → Проверить данные', next: 'retry_password' }, { label: 'Нет записей → ЧС IPoE и Соседи', next: 'pppoe_blacklist' }] },
+      retry_password: { title: 'Проверка после ввода пароля', desc: 'Сверь логин и пароль от услуги, сохрани настройки PPPoE. Проверь новую сессию и открытие сайтов.', options: [{label:'Доступ появился', next:'res_ok'}, {label:'Ошибка осталась', next:'res_staj'}] },
       pppoe_blacklist: { title: '[PPPoE] Чёрный список IPoE → Сессии у соседей', desc: 'Исключаем из ЧС IPoE (если там). Не помогло → запускаем «Сессии у соседей».', options: [{ label: 'У соседей ЕСТЬ сессии', next: 'ownership' }, { label: 'У соседей НЕТ сессий — в РАЗНОЕ время', next: 'ownership' }, { label: 'У соседей НЕТ сессий — в ОДНО время (±1 мин)', next: 'res_aao' }] },
       no_eqm_cable: { title: 'Нет EQM: Целостность кабеля и плотность', desc: 'Проверяем кабель в квартире и плотность подключения.', options: [{ label: 'Помогло', next: 'res_ok' }, { label: 'Не помогло → Индикация', next: 'no_eqm_indication' }] },
       no_eqm_indication: { title: 'Нет EQM / нет реакции: Индикация на роутере', desc: 'Горит ли индикация на роутере?', options: [{ label: 'Индикации нет', next: 'no_power' }, { label: 'Индикация есть → Схема и Линк', next: 'no_eqm_link' }] },
       no_eqm_link: { title: 'Схема подключения и Линк на роутере', desc: 'Проверяем схему (WAN) и линк (глобус / WAN→LAN).', options: [{ label: 'Нет линка', next: 'res_si' }, { label: 'Есть линк / нет возможности проверить → Лог', next: 'no_eqm_log' }] },
       no_eqm_log: { title: 'Лог ошибок: «Reject due ban PPPoE»?', desc: 'Отличие PDF-схем в ветке «Нет EQM»!', options: [{ label: 'Есть записи «Reject due ban PPPoE»', next: 'no_eqm_ban_split' }, { label: 'Нет записей → Локаут и start.dom.ru', next: 'no_eqm_portal' }] },
-      dhcp_old_router: { title: '[DHCP] Модель роутера клиента', desc: 'Старый провайдерский с кастомной прошивкой или новый/свой?', options: [{ label: 'Старый → Предлагаем новый (отказ → перевод на PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Настраиваем DHCP (не помогло → PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Веб-интерфейс не открывается (после чек-листа)', next: 'ownership' }] },
-      no_eqm_portal: { title: 'Локаут → start.dom.ru → ребут роутера', desc: 'Не в локауте → start.dom.ru → 45 сек → перезагрузка роутера.', options: [{ label: 'MAC в локауте', next: 'res_staj' }, { label: 'Нет сессии после ребута', next: 'no_eqm_end_split' }] },
+      dhcp_old_router: { title: '[DHCP] Модель роутера клиента', desc: 'Старый провайдерский с кастомной прошивкой или новый/свой?', options: [{label:'Настроили DHCP, доступ появился', next:'res_ok'}, { label: 'Старый → Предлагаем новый (отказ → перевод на PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Настраиваем DHCP (не помогло → PPPoE)', next: 'res_to_pppoe' }, { label: 'Новый/свой → Веб-интерфейс не открывается (после чек-листа)', next: 'ownership' }] },
+      no_eqm_portal: { title: 'Локаут → start.dom.ru → ребут роутера', desc: 'Не в локауте → start.dom.ru → 45 сек → перезагрузка роутера.', options: [{ label: 'Доступ восстановлен', next: 'res_ok' }, { label: 'MAC в локауте', next: 'res_staj' }, { label: 'Нет сессии после ребута', next: 'no_eqm_end_split' }] },
       pppoe_no_eqm_end: { title: '[PPPoE] Неавторизованные → Настройки роутера', desc: 'Поиск через неавторизованные (привязка + ребут) → не найден → проверяем настройки.', options: [{ label: 'Веб-интерфейс не открывается', next: 'ownership' }, { label: 'Настройки верны, не помогло', next: 'res_aao' }] },
       res_ok: { verdict: true, title: '✅ Вопрос решён!', desc: 'Проверяем открытие сайтов, переводим на оценку (CSAT) и пишем комментарий.' },
       res_si: { verdict: true, title: '🔧 Создать СЗ на СИ', desc: 'Сервисная заявка на выездного сервисного инженера.' },
       res_aao: { verdict: true, title: '🖥️ Создать СЗ на ДИ (ААО)', desc: 'Заявка на администраторов активного оборудования (порт/коммутатор).' },
       res_rm: { verdict: true, title: '📢 РМ аварии / информирование', desc: 'Озвучиваем аварию и сроки решения (или необходимость внесения платежа при задолженности).' },
       res_sell: { verdict: true, title: '🛒 Роутер неисправен — предлагаем НАШ', desc: 'Роутер клиента / гарантия закончилась → информируем и предлагаем наш роутер.' },
-      res_to_pppoe: { verdict: true, title: '🔄 Переводим на PPPoE', desc: 'Нажимаем кнопку «Перевести на PPPoE».' },
-      res_staj: { verdict: true, title: '📚 Далее разбирается на основной стажировке', desc: 'Эта ветка разбирается на основной стажировке.' }
+      res_to_pppoe: { verdict: true, title: '🔄 Переводим на PPPoE', desc: 'По этой ветке PDF выбери «Перевод на PPPoE» в ВебАРМ. Сверь настройки WAN, наличие новой сессии и доступ к сайтам.' },
+      res_staj: { verdict: true, title: 'Граница учебной схемы', desc: 'Зафиксируй тип подключения, статус порта, MAC, лог и результат последней проверки. Дальнейшее решение по этой ветке в PDF отнесено к основной стажировке.' }
     };
     function resolveNext(id) {
       if (id === 'branch_split') return wizProto === 'dhcp' ? 'dhcp_portal' : 'pppoe_settings';
@@ -1116,12 +1104,17 @@
 
     // ==================== TAB 3: FULL EQM TEST STAND ====================
     const eqmSubBtns = document.querySelectorAll('[data-eqmtab]');
-    const eqmSubs = { main: document.getElementById('eqm-sub-main'), session: document.getElementById('eqm-sub-session'), neighbors: document.getElementById('eqm-sub-neighbors') };
+    const eqmSubs = { breaks: document.getElementById('eqm-sub-breaks'), main: document.getElementById('eqm-sub-main'), session: document.getElementById('eqm-sub-session'), neighbors: document.getElementById('eqm-sub-neighbors') };
     eqmSubBtns.forEach(btn => btn.addEventListener('click', () => {
       const t = btn.dataset.eqmtab;
       eqmSubBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
       Object.entries(eqmSubs).forEach(([k, el]) => el.classList.toggle('hidden', k !== t));
     }));
+    document.querySelectorAll('[data-reason]').forEach(button => button.onclick = () => {
+      document.getElementById('reason-result').textContent = button.dataset.reason === 'Lost-Carrier'
+        ? 'Верно. Три потери связи за сутки. Сравни время с разрывами соседей, проверь питание, кабель и Port Flop Check.'
+        : 'Эта причина встретилась один раз. Найди три завершения с одной причиной.';
+    });
     function renderEqmMain() {
       const proto = document.getElementById('eqm-proto').value;
       const status = document.getElementById('eqm-status').value;
@@ -1151,8 +1144,9 @@
         ['Сессии у соседей', 'OK', false]
       ];
       const fmt = rows => rows.map(([k, v, bad]) => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="text-[var(--muted-foreground)]">${k}</span><span class="font-mono font-semibold text-right ${bad ? 'text-[var(--error)]' : ''}">${v}</span></div>`).join('');
-      document.getElementById('eqm-table-left').innerHTML = fmt(leftRows);
-      document.getElementById('eqm-table-right').innerHTML = fmt(rightRows);
+      const unavailable = status === 'no_eqm' || status === 'no_ping';
+      document.getElementById('eqm-table-left').innerHTML = fmt(unavailable ? leftRows.slice(0,1) : leftRows);
+      document.getElementById('eqm-table-right').innerHTML = unavailable ? 'Показания недоступны' : fmt(rightRows);
       let t = '', d = '';
       if (status === 'no_ping') { t = '🔧 СЗ на СИ'; d = 'Не выполнен пинг коммутатора → сразу оформляем СЗ на СИ.'; }
       else if (status === 'down_down') { t = '🖥️ СЗ на ДИ (ААО)'; d = 'Admin Down / Oper Down → порт выключен программно → СЗ на ААО.'; }
@@ -1162,19 +1156,23 @@
       else if (mac === 'foreign') { t = '🕵️ Чужой MAC за портом'; d = 'Отключаем кабель из WAN и смотрим реакцию Oper status. Есть → ветка MAC клиента. Нет → ветка Нет EQM.'; }
       else if (badSpeed || delta === 'grow') { t = '⚠️ Отклонение по порту!'; d = 'Перезапускаем порт → переподключаем кабель → если осталось (как в Кейсе 8), создаём СЗ на СИ.'; }
       else if (mac === 'none') { t = '❓ Нет MAC за портом'; d = 'Перезапуск порта → схема → кабель → тест WAN→LAN (нет MAC → СЗ на СИ; есть → перенастройка роутера).'; }
-      else { t = '✅ Порт в норме → идём во вкладку «Проверка сессии»'; d = proto === 'dhcp' ? 'Лог Reject due ban PPPoE → Локаут → Неавторизованные IPoE (сверяем MAC коммута и порт 9) → start.dom.ru → Dynamic IP.' : 'Лог Reject due ban PPPoE → Локаут → Неавторизованные IPoE → Настройки PPPoE → «Неверный пароль» → ЧС IPoE → Сессии у соседей.'; }
+      else {
+        t = 'Параметры порта в норме. Проверь лог ошибок';
+        d = 'При Reject due ban PPPoE в этой ветке предусмотрен перевод на PPPoE. Если записи нет, проверь локаут и неавторизованные сессии IPoE. Сравни MAC клиента, MAC коммутатора и порт. ' +
+          (proto === 'dhcp' ? 'Затем проверь портал и Dynamic IP.' : 'Затем проверь настройки PPPoE, запись «Неверный пароль», чёрный список IPoE и сессии соседей.');
+      }
       document.getElementById('eqm-verdict').innerHTML = `<div class="text-xs font-bold uppercase text-[var(--primary)]">Подсказка по блок-схеме (${proto.toUpperCase()})</div><div class="text-sm font-bold">${t}</div><p class="text-xs text-[var(--muted-foreground)]">${d}</p>`;
     }
     ['eqm-proto', 'eqm-status', 'eqm-mac', 'eqm-speed', 'eqm-delta'].forEach(id => document.getElementById(id).addEventListener('change', renderEqmMain));
     document.getElementById('eqm-btn-reboot').addEventListener('click', () => { document.getElementById('eqm-action-toast').textContent = '✓ Порт 9 перезапущен. Проверь, появилась ли сессия и ушли ли отклонения.'; });
-    document.getElementById('eqm-btn-reseterr').addEventListener('click', () => { document.getElementById('eqm-delta').value = '0'; document.getElementById('eqm-action-toast').textContent = '✓ Счётчики ошибок сброшены.'; renderEqmMain(); });
+    document.getElementById('eqm-btn-reseterr').addEventListener('click', () => { document.getElementById('eqm-action-toast').textContent = 'По учебной схеме счётчики не сбрасываем. Сравни дельту при повторном опросе.'; });
     renderEqmMain();
 
     const SESS_DATA = {
       active: '<b>Активная сессия:</b> Логин <code>w9512345</code> · IP <code>95.79.42.118</code> (белый) · MAC <code>50-C7-BF-BB-24-56</code> · Профиль <code>Standard</code>.<br/><b>Действие:</b> нажимаем «Отключить сессию» (убийство сессии) → ждём 1–2 мин → перезагружаем роутер.',
       none: '<b>Нет активной сессии.</b><br/><b>Действие:</b> перезагружаем роутер по питанию → если сессия не поднялась, запускаем диагностику EQM.',
       redirect: '<b>Сессия с закрытым доступом:</b> IP <code>172.16.45.12</code> (серый!) · Профиль <code>redirect</code>.<br/><b>Причина:</b> чаще всего <b>неоплата</b> или <b>новое устройство / первое подключение</b> (авторизация на <code>start.dom.ru</code>).',
-      ban: '<b>Лог ошибок:</b> <code>Reject due ban PPPoE</code>.<br/><b>Действие:</b> нажимаем <b>«Перевести на PPPoE»</b> (даже если клиент уже на PPPoE — чинит кривой переход на DHCP!).',
+      ban: '<b>Reject due ban PPPoE</b> — отклонена попытка PPPoE. Сравни тип в ВебАРМ с WAN. При MAC клиента и исправном порте в PDF указан перевод на PPPoE. Если данных EQM нет и в ВебАРМ DHCP, сначала уточни модель роутера.',
       unauth: '<b>Неавторизованные сессии IPoE:</b> MAC <code>50-C7-BF-BB-24-56</code> · MAC коммутатора <code>34:08:04:9E:69:C5</code> · Порт <code>9</code>.<br/><b>Действие:</b> сверяем с EQM → нажимаем <b>«Привязать опцию 82»</b>.'
     };
     function renderSess(k) {
@@ -1203,21 +1201,21 @@
       } catch (_) {}
     });
 
-    // ==================== TAB 5: FLASHCARDS (25) ====================
+    // ==================== TAB 5: FLASHCARDS (27) ====================
     const CARDS = [
       { id: 1, cat: 'abbr', tag: 'Аббревиатура', q: 'ААО (ДИ)', a: 'Администраторы активного оборудования (Дежурные инженеры) — коммутаторы и вышестоящее оборудование (клиенту говорим «админы»).' },
       { id: 2, cat: 'abbr', tag: 'Аббревиатура', q: 'СЗ и СИ', a: 'СЗ — Сервисная заявка. СИ — Сервисный инженер (выездной техник).' },
       { id: 3, cat: 'abbr', tag: 'Аббревиатура', q: 'РМ, ДШ, ЗУ', a: 'РМ — Речевой модуль (готовая утверждённая фраза/скрипт ответа клиенту, напр. при аварии). ДШ — Домовой шкаф. ЗУ — Заводские установки (Reset).' },
-      { id: 25, cat: 'abbr', tag: 'Аббревиатура', q: 'Что такое EQM?', a: 'Equipment Quality Monitoring — окно диагностики в ВЕБ АРМ, которое опрашивает коммутатор в ДШ и показывает статусы порта, MAC, скорость, дуплекс, дельту ошибок и соседей.' },
+      { id: 25, cat: 'abbr', tag: 'Аббревиатура', q: 'Что такое EQM?', a: 'Окно диагностики в ВЕБ АРМ, которое опрашивает коммутатор в ДШ и показывает статусы порта, MAC, скорость, дуплекс, дельту ошибок и соседей.' },
       { id: 4, cat: 'eqm', tag: 'EQM', q: 'Admin status', a: 'Программное состояние порта: UP (включён) или Down (выключен → СЗ на ААО).' },
       { id: 5, cat: 'eqm', tag: 'EQM', q: 'Oper status и Линк', a: 'Oper status — физическое состояние порта (UP = есть линк, Down = нет линка). Линк — наличие физической связи («горит индикатор / глобус»).' },
       { id: 6, cat: 'eqm', tag: 'EQM', q: 'Норма скорости и Duplex', a: 'ТОЛЬКО 100 или 1000 Full-Duplex. 10 Мбит/с или Half-Duplex (даже при 100) — отклонение → переподключение кабеля → СЗ на СИ.' },
       { id: 7, cat: 'eqm', tag: 'EQM', q: 'Дельта ошибок порта', a: 'Рост входящих/исходящих ошибок. В норме дельта = 0. Если растёт — отклонение.' },
-      { id: 8, cat: 'eqm', tag: 'Сеть', q: 'Белый IP vs Серый 172.x.x.x (redirect)', a: 'Белый IP = полный доступ в интернет. Серый 172.x.x.x + redirect = ограниченный доступ (неоплата, первое подключение или новый роутер → start.dom.ru).' },
-      { id: 9, cat: 'eqm', tag: 'Сеть', q: '5 пакетов PPPoE', a: 'PADI (поиск BRAS) → PADO (ответ BRAS) → PADR (логин/пароль) → PADS (Session ID) → PADT (завершение).' },
+      { id: 8, cat: 'eqm', tag: 'Сеть', q: 'Как распознать ограниченный доступ?', a: 'Проверь профиль redirect, открытие сайтов, ограничения и необходимость авторизации. Одного адреса IP недостаточно.' },
+      { id: 9, cat: 'eqm', tag: 'Сеть', q: '5 пакетов PPPoE', a: 'PADI (поиск BRAS) → PADO (ответ BRAS) → PADR (запрос услуги) → PADS (Session ID) → PADT (завершение).' },
       { id: 10, cat: 'eqm', tag: 'Сеть', q: 'Что такое Option 82 (DHCP opt.82)?', a: 'Коммутатор добавляет к запросу устройства свой MAC-адрес и номер порта. В БД сверяется: MAC клиента + MAC коммутатора + № порта.' },
-      { id: 11, cat: 'trick', tag: 'С подвохом!', q: 'Почему на PPPoE при «Reject due ban PPPoE» жмём «Перевести на PPPoE»?', a: 'Произошёл кривой переход на DHCP (с середины). Оборудование путается и отклоняет PPPoE; кнопка принудительно исправляет авторизацию.' },
-      { id: 12, cat: 'trick', tag: 'С подвохом!', q: 'Локаут vs Чёрный список IPoE', a: 'Локаут — временный «домашний арест» за частые запросы к коммутатору. Если запросы продолжаются — попадает в ЧС IPoE («тюрьма», исключать вручную).' },
+      { id: 11, cat: 'trick', tag: 'С подвохом!', q: 'Почему на PPPoE при «Reject due ban PPPoE» жмём «Перевести на PPPoE»?', a: 'Это действие схемы для восстановления авторизации при возможном сбое перехода. После перевода проверь сессию и доступ' },
+      { id: 12, cat: 'trick', tag: 'Авторизация', q: 'Локаут и чёрный список IPoE', a: 'Локаут — временное ограничение по MAC. Чёрный список IPoE проверяют отдельно в соответствующей ветке PPPoE.' },
       { id: 13, cat: 'trick', tag: 'С подвохом!', q: 'Как проверить линк на роутере?', a: 'С индикаторами LAN: кабель WAN→LAN, проверить лампочку, вернуть в WAN. Без LAN-индикаторов: смотрим «глобус». 1 общий индикатор: нет возможности проверить.' },
       { id: 14, cat: 'trick', tag: 'С подвохом!', q: 'Как проверить корректность выдачи IP на ПК?', a: 'Панель управления → Сеть и интернет → Сведения: должен прилетать «Шлюз по умолчанию IPv4». Нет шлюза = ПК не общается с роутером.' },
       { id: 15, cat: 'trick', tag: 'С подвохом!', q: 'Сессии у соседей (ветка PPPoE)', a: 'Упали в ОДНО время (±1 мин) → СЗ на ДИ (ААО). В разное время или сессии есть → проверяем тип собственности роутера.' },
@@ -1228,11 +1226,17 @@
       { id: 20, cat: 'video', tag: 'Видео', q: 'Из каких 2 частей состоит эффективная речевая конструкция?', a: '1) Что видит/делает специалист. 2) Что нужно сделать клиенту. (Обе части обязательны, чтобы клиент понял с 1-го раза).' },
       { id: 21, cat: 'video', tag: 'Видео', q: 'Типология Тома Шрайтера (4 цвета)', a: 'Красный (лидер/цель), Синий (эмоциональный/неустойчивое внимание), Зелёный (логичный/рациональный), Жёлтый (мягкий/учтивый, ценит внимание).' },
       { id: 22, cat: 'video', tag: 'KPI', q: 'Что такое SL (Service Level) 95/40?', a: 'Показатель доступности: 95% входящих звонков должны быть приняты не более чем за 40 секунд. Напрямую зависит от дисциплины (без опозданий!).' },
-      { id: 23, cat: 'video', tag: 'KPI', q: 'AHT, ГОК, CSAT', a: 'AHT — время обработки контакта (разговор + постобработка). ГОК — соблюдение БП/вежливости. CSAT — соотношение хороших оценок к плохим.' },
-      { id: 24, cat: 'video', tag: 'Метрика', q: 'Что такое FLR?', a: 'Доля вопросов, решённых в одной точке контакта (без создания СЗ на СИ/ААО). Не входит в KPI, но руководители посматривают.' }
+      { id: 23, cat: 'video', tag: 'KPI', q: 'AHT, ГОК, CSAT', a: 'AHT — время обработки контакта (разговор + постобработка). ГОК — группа оценки качества. CSAT — соотношение хороших оценок к плохим.' },
+
+      { id: 24, cat: 'video', tag: 'Метрика', q: 'Что такое FLR?', a: 'Доля вопросов, решённых силами первой линии без передачи дальше.' },
+      { id: 26, cat: 'video', tag: 'Метрика', q: 'Что измеряет FCR?', a: 'Долю вопросов, решённых при первом обращении без повторного контакта по той же проблеме.' },
+      { id: 27, cat: 'trick', tag: 'WAN', q: 'В ВебАРМ PPPoE, на роутере Dynamic IP. Что проверить?', a: 'Выбрать PPPoE, проверить логин и пароль услуги. После сохранения проверить сессию и доступ.' }
     ];
     let cardCat = 'all', cardIdx = 0, knownSet = new Set();
-    try { knownSet = new Set(JSON.parse(localStorage.getItem('domru_known_cards_v2') || '[]')); } catch (_) {}
+    try {
+      const saved = JSON.parse(localStorage.getItem('domru_known_cards_v2') || '[]');
+      knownSet = new Set(CARDS.filter(card => Array.isArray(saved) && saved.includes(card.id)).map(card => card.id));
+    } catch { knownSet = new Set(); }
     function saveKnown() {
       try { localStorage.setItem('domru_known_cards_v2', JSON.stringify([...knownSet])); } catch (_) {}
       document.getElementById('cards-badge').textContent = `${knownSet.size}/${CARDS.length}`;
@@ -1289,13 +1293,17 @@
       { q: 'За сколько секунд разговора у клиента складывается первое впечатление о специалисте?', opts: ['За 30–60 секунд', 'За 7–10 секунд', 'В конце звонка'], ans: 1, exp: 'В первые 7–10 секунд, и клиент переносит это впечатление на всю компанию.' },
       { q: 'Из каких двух частей состоит эффективная речевая конструкция?', opts: ['Приветствие и прощание', 'Что делает специалист + что нужно делать клиенту', 'Открытый и закрытый вопрос'], ans: 1, exp: 'Часть 1: что видит/делает специалист. Часть 2: что делать клиенту.' },
       { q: 'Что означает норматив SL (Service Level) 95/40?', opts: ['95 звонков за 40 минут', '95% звонков приняты не более чем за 40 секунд', '95% положительных оценок'], ans: 1, exp: 'SL — показатель доступности КЦ. Опоздания и прогулы напрямую бьют по SL.' },
-      { q: 'У клиента тариф PPPoE, MAC есть, отклонений нет, в логе «Reject due ban PPPoE». Что делаем?', opts: ['СЗ на СИ', 'Нажимаем «Перевести на PPPoE»', 'Сессии у соседей'], ans: 1, exp: 'Кривой переход на DHCP с середины → кнопка «Перевести на PPPoE» исправляет авторизацию.' },
-      { q: 'Клиент на DHCP opt.82 купил новый роутер и подключил его. Какой IP он получит до авторизации?', opts: ['Белый IP сразу', 'Серый IP вида 172.x.x.x (доступ только на страницу авторизации)', 'Никакого IP не будет'], ans: 1, exp: 'В БД записан MAC старого роутера → установится неавторизованная сессия с серым IP 172.x для обновления MAC через номер договора и пароль.' },
+      { q: 'У клиента тариф PPPoE, MAC есть, отклонений нет, в логе «Reject due ban PPPoE». Что делаем?', opts: ['СЗ на СИ', 'Нажимаем «Перевести на PPPoE»', 'Сессии у соседей'], ans: 1, exp: 'В ветке с MAC клиента и нормальными параметрами порта это действие указано в PDF. После него проверяют результат.' },
+      { q: 'После замены роутера на DHCP доступен только портал. Что проверить?', opts: ['Только адаптер питания', 'Профиль, ограничения и привязку нового MAC', 'Пароль от Wi-Fi соседа'], ans: 1, exp: 'Если нужна авторизация, открой start.dom.ru и проверь сессию через 45 секунд после таймера.' },
       { q: 'В какой последовательности идут пакеты PPPoE?', opts: ['PADO → PADI → PADS → PADR → PADT', 'PADI → PADO → PADR → PADS → PADT', 'PADR → PADI → PADO → PADT → PADS'], ans: 1, exp: 'PADI → PADO → PADR → PADS → PADT.' },
       { q: 'На PPPoE у всех соседей нет сессий, завершились в 10:57–10:58. Твои действия?', opts: ['Тип собственности роутера', 'СЗ на СИ', 'СЗ на ДИ (ААО)'], ans: 2, exp: 'Завершились одновременно (±1 мин) → проблема на коммутаторе → СЗ на ДИ (ААО).' },
       { q: 'Как проверить линк на роутере, если ЕСТЬ индикаторы под LAN-порты?', opts: ['Переключить кабель WAN → LAN, проверить лампочку и вернуть в WAN', 'Смотреть только на питание', 'Сбросить до ЗУ'], ans: 0, exp: 'Переключаем WAN→LAN, смотрим загорелся ли индикатор LAN, и обязательно возвращаем кабель в WAN.' },
       { q: 'Какой тип клиента по Шрайтеру вдумчивый, логичный и просчитывает последствия решений?', opts: ['Синий', 'Зелёный', 'Жёлтый', 'Красный'], ans: 1, exp: 'Зелёный — логичный, рациональный, практичный.' },
-      { q: 'Что такое FLR?', opts: ['Скорость порта', 'Доля вопросов, решённых в одной точке контакта (без СЗ на СИ/ААО)', 'Среднее время звонка'], ans: 1, exp: 'FLR — сколько звонков решил сам без создания СЗ на СИ/ААО.' }
+
+      { q: 'Что измеряет FLR?', opts: ['Скорость порта', 'Долю вопросов, решённых на первой линии', 'Время разговора'], ans: 1, exp: 'В рамках курса примером служит решение без СЗ на СИ или ААО.' },
+      { q: 'В ВебАРМ PPPoE. В WAN выбран DHCP. Как восстановить настройки?', opts: ['Выбрать PPPoE и указать данные услуги', 'Заменить пароль Wi-Fi', 'Оставить DHCP'], ans: 0, exp: 'Нужна попытка PPPoE. После сохранения проверь сессию.' },
+      { q: 'В ВебАРМ DHCP, нет данных EQM, в логе Reject due ban PPPoE. Роутер новый, выбран PPPoE. Что сделать в настройках?', opts: ['Переподключить LAN к LAN', 'Заменить роутер', 'Выбрать Dynamic IP'], ans: 2, exp: 'По ветке нового роутера сначала настраивают DHCP и проверяют результат.' },
+      { q: 'Сколько разрывов с одинаковой причиной выделяет схема за 24 часа?', opts: ['Любой один', 'Три и более', 'Десять за месяц'], ans: 1, exp: 'Разделяй причины завершения и сверяй время событий.' }
     ];
     let quizMode = 'hw', qIdx = 0, qCorrect = 0, qAnswered = 0;
     function activeQuiz() { return quizMode === 'hw' ? HW_CASES : EXTRA_QUIZ; }
