@@ -165,6 +165,19 @@
           <span class="w-6 h-6 rounded-full bg-[var(--success)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
           <h2 class="text-sm font-bold">Передача PPPoE и DHCP opt.82: кто → кому → что</h2>
         </div>
+
+        <!-- 2.0 Ключевое отличие авторизации — вынесено на первый экран -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div class="rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-sm">🔑 PPPoE — логин и пароль вводятся вручную</div>
+            <div>В <b>веб-интерфейсе роутера</b> (Интернет → тип <code>PPPoE / PPPoE Россия</code>) либо в Windows при прямом кабеле. В БД хранятся <b>логин + пароль</b>.</div>
+          </div>
+          <div class="rounded-xl border-2 border-[var(--success)] bg-[var(--content)] p-3 space-y-1">
+            <div class="font-bold text-sm">🌐 IPoE (DHCP opt.82) — логин в роутер НЕ вводится</div>
+            <div>Стоит <code>Dynamic IP / DHCP</code>. Авторизация один раз через <code>start.dom.ru</code>: номер договора + пароль. В БД — <b>MAC клиента + MAC коммутатора + № порта</b>.</div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div class="rounded-xl border border-[var(--primary)] bg-[var(--content)] p-3 space-y-2">
             <div class="font-bold text-sm text-[var(--primary)]">📡 PPPoE — 5 пакетов (логин и пароль в роутере)</div>
@@ -188,6 +201,12 @@
             </div>
             <div class="pt-1 border-t border-[var(--border)]">Проверка на опросе: <b>5 пакетов PPPoE</b> и <b>3 поля DHCP opt.82</b>.</div>
           </div>
+        </div>
+
+        <!-- Акцент куратора: вынесен на первый экран сразу после подключения -->
+        <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3 space-y-1">
+          <div class="font-bold text-[var(--warning)]">⚠️ Акцент куратора (спросят на опросе): зачем на PPPoE жать «Перевести на PPPoE»?</div>
+          <div class="leading-relaxed">Даже если по тарифу стоит <b>PPPoE</b>, мог произойти сбой — «кривой переход» на DHCP/IPoE. Оборудование путается, в логе сыпется <code>Reject due ban PPPoE</code>, сессия не поднимается. <b>Принудительно жмём «Перевести на PPPoE»</b> — это исправляет сбой.</div>
         </div>
 
         <!-- Client types by color -->
@@ -265,78 +284,70 @@
           </div>
         </details>
       </div>
+
+      <!-- 4. 100% спросят: единая таблица + типы вопросов -->
+      <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>
+          <h2 class="text-sm font-bold">100% спросят на опросе: единая шпаргалка</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[720px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Тема</th>
+                <th class="py-2 pr-3">Что спросить / что / ответ</th>
+                <th class="py-2">Действие</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold">🔒 Локаут vs Чёрный список IPoE</td>
+                <td class="py-2 pr-3">Локаут — временный «домашний арест» за частые запросы (неверный пароль, DDoS). ЧС IPoE — жёсткая блокировка, исключаем вручную.</td>
+                <td class="py-2">Проверить кнопками в ЕQM: «Проверка/чистка локаута», затем «Неавторизованные сессии IPoE».</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">💡 Проверка линка на роутере</td>
+                <td class="py-2 pr-3">Есть индикаторы LAN → кабель <code>WAN→LAN</code>, смотрим лампочку и возвращаем в WAN. Нет LAN → «глобус/планета» (зелёный/красный = линк есть). Только 1 индикатор → нет возможности проверить.</td>
+                <td class="py-2">Если линка нет → целостность кабеля и схема подключения, дальше СЗ на СИ.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">🔌 Подключение PPPoE vs DHCP opt.82</td>
+                <td class="py-2 pr-3">PPPoE: логин/пароль в роутере, 5 пакетов. DHCP opt.82: <code>Dynamic IP</code>, 3 поля в БД, авторизация на <code>start.dom.ru</code>.</td>
+                <td class="py-2">Сбой PPPoE → «Перевести на PPPoE»; нет сессии DHCP → портал + 45 сек + ребут.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">📊 KPI и FLR</td>
+                <td class="py-2 pr-3"><code>SL</code> 95/40 · <code>ГОК + CSAT</code> · <code>AHT</code>; FLR — решено с 1-го звонка без СЗ (не в KPI).</td>
+                <td class="py-2">Проверка IP на ПК: в Сведениях подключения есть <b>Шлюз по умолчанию IPv4</b>.</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">🔄 Когда перезагружать, а когда нет</td>
+                <td class="py-2 pr-3"><b>Перезагружаем:</b> есть сессия → убить сессию и ребут; нет сессии → ребут; веб-интерфейс не открывается; портал не поднял сессию после 45 сек; смена тарифа (сессия ещё не обновилась); клиент жалуется «сейчас пропало», остальное по EQM ок.</td>
+                <td class="py-2"><b>Не помогает / не делаем:</b> при частых разрывах перезагрузка вряд ли поможет — идём по схеме; <b>сброс ошибок NEVER</b> (в схемах не делаем); перезагрузку порта делаем всегда; частая перезагрузка клиентом = проверка Port Flop Check.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <div class="font-bold">3 типа вопросов на опросе:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div><b class="text-[var(--primary)]">Открытые</b> (развёрнутый ответ): «Что именно происходит при открытии сайта?», «Какие индикаторы горят?», «После чего перестал работать интернет?»</div>
+            <div><b class="text-[var(--primary)]">Закрытые</b> (да/нет): «Вы дома?», «Есть Wi-Fi роутер?», «Не работает на всех устройствах?»</div>
+            <div><b class="text-[var(--primary)]">Альтернативные</b> (или–или): «Диагностика сейчас или обратный звонок?», «Настраиваем вместе или вызовем специалиста?», «Wi-Fi или кабель?»</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 0: MUST KNOW FOR EXAM ==================== -->
     <section id="panel-mustknow" class="hidden space-y-4">
 
-      <!-- Nano Banana Infographics Showcase -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 class="text-sm font-bold">🎨 Визуальные шпаргалки (нажми на картинку, чтобы открыть на весь экран)</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">Удобно повторять с телефона</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <figure class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)] cursor-pointer group zoomable" data-src="./assets/infographic_protocols.jpg" data-cap="PPPoE vs DHCP opt.82 (IPoE)">
-            <img src="./assets/infographic_protocols.jpg" alt="PPPoE vs DHCP opt.82" class="w-full h-auto group-hover:opacity-95 transition" />
-            <figcaption class="px-3 py-2 text-xs font-medium flex justify-between items-center">
-              <span>PPPoE vs DHCP opt.82 (IPoE)</span>
-              <span class="text-[var(--primary)]">🔍 Увеличить</span>
-            </figcaption>
-          </figure>
-          <figure class="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)] cursor-pointer group zoomable" data-src="./assets/infographic_eqm.jpg" data-cap="Шпаргалка диагностики EQM — День 1">
-            <img src="./assets/infographic_eqm.jpg" alt="Шпаргалка диагностики EQM" class="w-full h-auto group-hover:opacity-95 transition" />
-            <figcaption class="px-3 py-2 text-xs font-medium flex justify-between items-center">
-              <span>Шпаргалка диагностики EQM — День 1</span>
-              <span class="text-[var(--primary)]">🔍 Увеличить</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Circled Core Comparison: PPPoE vs IPoE -->
-      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
-          <h2 class="text-sm font-bold">Главное отличие PPPoE и IPoE (DHCP opt.82) — куда вводятся логин и пароль</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-3.5 space-y-1.5">
-            <div class="font-bold text-sm">🔑 PPPoE</div>
-            <p class="leading-relaxed">
-              Подключение, при котором <b class="underline">логин и пароль от провайдера вводятся вручную</b>:
-            </p>
-            <ul class="list-disc pl-4 space-y-1">
-              <li>в <b>веб-интерфейсе роутера</b> (раздел Интернет → тип <code>PPPoE</code> / <code>PPPoE Россия</code>);</li>
-              <li>либо <b>прямо в Windows</b>, если компьютер подключён кабелем напрямую к коммутатору провайдера без роутера.</li>
-            </ul>
-          </div>
-          <div class="rounded-xl border-2 border-[var(--success)] bg-[var(--content)] p-3.5 space-y-1.5">
-            <div class="font-bold text-sm">🌐 IPoE (DHCP Option 82)</div>
-            <p class="leading-relaxed">
-              В интерфейс роутера или Windows <b class="underline">логин и пароль вводить НЕ нужно</b> (там просто стоит <code>Dynamic IP / DHCP</code>).
-            </p>
-            <ul class="list-disc pl-4 space-y-1">
-              <li>Авторизация проходит <b>самостоятельно через страницу <code>start.dom.ru</code></b> с любого устройства (телефон по Wi-Fi или ПК по кабелю), подключённого к роутеру/коммутатору.</li>
-              <li>На портале клиент вводит <b>номер договора и пароль</b> (при первом подключении или замене роутера).</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Curator's #1 Trick Highlight -->
-        <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3.5 text-xs space-y-1">
-          <div class="font-bold text-[var(--warning)]">⚠️ АКЦЕНТ КУРАТОРА (спросят на опросе!): Зачем на PPPoE жать «Перевести на PPPoE»?</div>
-          <p class="leading-relaxed">
-            Даже если у клиента по тарифу уже стоит <b>PPPoE</b>, на каком-то этапе мог произойти <b>сбой (кривой переход на DHCP / IPoE с середины)</b>. В результате оборудование путается, в логе ошибок сыпется <code>Reject due ban PPPoE</code>, и роутер не может поднять сессию. <b>Принудительно нажимаем «Перевести на PPPoE»</b> — это исправляет сбой, чтобы подключение всё-таки установилось!
-          </p>
-        </div>
-
-        <!-- Compact pointer: the full step-by-step breakdown lives in "Главные конспекты" (single source of truth) -->
-        <button id="goto-protocol-conspect" class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer">
-          <span class="font-bold text-[var(--primary)]">📡🔌 PPPoE и DHCP opt.82 по шагам: кто → кому → что отправляет</span>
-          <span class="block mt-1 text-[var(--muted-foreground)]">Полный разбор (5 пакетов <code>PADI→PADO→PADR→PADS→PADT</code> + 4 шага DHCP opt.82) вынесен во вкладку <b>«Главные конспекты»</b>, чтобы не дублировать одну и ту же информацию. Нажми, чтобы перейти →</span>
-        </button>
-      </div>
+      <!-- All base facts are consolidated on the first tab. This tab keeps only EQM/PM notes, definitions and abbreviations. -->
+      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
+        <span class="font-bold text-[var(--primary)]">📝 Базовая информация вынесена на первый лист</span>
+        <span class="block mt-1 text-[var(--muted-foreground)]">KPI, передача PPPoE/DHCP, типы клиентов, шпаргалка «100% спросят» и ветка диагностики — во вкладке «Главные конспекты». Нажми, чтобы перейти →</span>
+      </button>
 
       <!-- Callouts: EQM & PM -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -416,69 +427,6 @@
         </div>
       </div>
 
-      <!-- Must-Know Exam Checklist -->
-      <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>
-          <h3 class="text-sm font-bold">Что ещё 100% спросят на опросе (акценты куратора + ДЗ)</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 leading-relaxed">
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">🔒 Локаут vs Чёрный список IPoE</div>
-            <div><b>Локаут</b> — временный «домашний арест» за частые запросы роутера к коммутатору (неверный пароль, DDoS).</div>
-            <div><b>ЧС IPoE</b> — «тюрьма»: если запросы не прекратились, коммутатор блокирует жёстче (исключаем вручную).</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">💡 Как проверить линк на роутере</div>
-            <div>• <b>Есть индикаторы LAN:</b> кабель <code>WAN → LAN</code>, проверяем лампочку LAN, <b>обязательно возвращаем в WAN</b>.</div>
-            <div>• <b>Нет индикаторов LAN:</b> смотрим «глобус / планету» (зелёный или красный = линк есть).</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">📦 5 пакетов PPPoE + 3 поля DHCP opt.82</div>
-            <div>• <b>PPPoE (без подглядок!):</b> <code>PADI</code> (поиск BRAS) → <code>PADO</code> (ответ BRAS) → <code>PADR</code> (логин/пароль) → <code>PADS</code> (Session ID) → <code>PADT</code> (завершение).</div>
-            <div>• <b>DHCP opt.82 (в БД):</b> MAC устройства + MAC коммутатора + № порта (+ логин/пароль).</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">📊 KPI + FLR + Проверка IP на ПК</div>
-            <div>• <b>KPI:</b> <code>SL</code> (доступность 95/40), <code>ГОК + CSAT</code> (качество), <code>AHT</code> (время). Полный разбор — во вкладке «Главные конспекты». <b>FLR</b> — решено с 1-го звонка без СЗ.</div>
-            <div>• <b>Выдача IP на ПК:</b> в Сведениях подключения должен быть <b>Шлюз по умолчанию IPv4</b>.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Types of Questions -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">4</span>
-          <h3 class="text-sm font-bold">3 типа вопросов — живые примеры для опроса</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
-            <div class="font-bold text-[var(--primary)]">Открытые (развёрнутый ответ)</div>
-            <ul class="list-disc pl-4 space-y-1">
-              <li><i>«Что именно происходит при попытке открыть сайт?»</i></li>
-              <li><i>«Какие индикаторы сейчас горят на роутере?»</i></li>
-              <li><i>«После чего перестал работать интернет?»</i></li>
-            </ul>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
-            <div class="font-bold text-[var(--primary)]">Закрытые (ответ «Да / Нет»)</div>
-            <ul class="list-disc pl-4 space-y-1">
-              <li><i>«Вы сейчас находитесь дома?»</i></li>
-              <li><i>«У вас установлен Wi-Fi роутер?»</i></li>
-              <li><i>«Интернет не работает на всех устройствах?»</i></li>
-            </ul>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5">
-            <div class="font-bold text-[var(--primary)]">Альтернативные («или–или»)</div>
-            <ul class="list-disc pl-4 space-y-1">
-              <li><i>«Вам удобно провести диагностику сейчас или заказать обратный звонок?»</i></li>
-              <li><i>«Будем настраивать роутер вместе сейчас или вызвать специалиста на дом?»</i></li>
-              <li><i>«Вы выходите в интернет по Wi-Fi или по кабелю?»</i></li>
-            </ul>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== TAB 1: VISUAL NETWORK MAP & PROTOCOLS ==================== -->
@@ -536,138 +484,19 @@
         <div id="net-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs leading-relaxed"></div>
       </div>
 
-      <!-- PPPoE Interactive 5 Steps -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold">PPPoE — 5 шагов установления соединения</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Кликай шаги, чтобы запомнить порядок пакетов по мнемонике.</p>
-          </div>
-          <div class="flex gap-2">
-            <button id="pppoe-prev" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer">←</button>
-            <button id="pppoe-next" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Следующий шаг →</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-5 gap-1.5" id="pppoe-pills"></div>
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4">
-          <div class="grid grid-cols-3 items-center gap-2 text-center">
-            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
-              <div class="text-base">💻 / 📡</div>
-              <div class="text-xs font-bold">Клиент</div>
-              <div class="text-xs text-[var(--muted-foreground)]">MAC отправителя</div>
-            </div>
-            <div class="space-y-1">
-              <div id="pppoe-packet-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">PADI</div>
-              <div id="pppoe-arrow" class="text-base font-mono font-bold text-[var(--primary)]">───────▶</div>
-              <div id="pppoe-mnemonic" class="text-xs font-medium text-[var(--muted-foreground)]"></div>
-            </div>
-            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
-              <div class="text-base">🏢</div>
-              <div class="text-xs font-bold">BRAS</div>
-              <div class="text-xs text-[var(--muted-foreground)]">Access Concentrator</div>
-            </div>
-          </div>
-          <p id="pppoe-desc" class="text-xs mt-3 pt-3 border-t border-[var(--border)] leading-relaxed"></p>
-        </div>
-      </div>
-
-      <!-- DHCP opt.82 Interactive -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold">DHCP opt.82 (подвид IPoE) — 4 шага установления соединения</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Да, это именно этапы подключения по DHCP opt.82 (аналог 5 шагов PPPoE). В роутере стоит Dynamic IP, логин/пароль в роутер НЕ вводятся.</p>
-          </div>
-          <button id="dhcp-step-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Следующий шаг →</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="dhcp-steps-grid"></div>
-
-        <!-- Step 4: Two Explicit Outcomes -->
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
-          <div class="font-bold text-[var(--primary)]">Шаг 4 — Результат сверки с БД (какой IP получит клиент):</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="rounded-lg border-2 border-[var(--success)] bg-[var(--card)] p-3 space-y-1">
-              <div class="font-bold text-[var(--success)]">🟢 Вариант А: Данные в БД совпали</div>
-              <p class="leading-relaxed">Клиент получает <b>белый IP-адрес</b> и полный доступ в интернет. Ничего вводить не нужно.</p>
-            </div>
-            <div class="rounded-lg border-2 border-[var(--warning)] bg-[var(--card)] p-3 space-y-1">
-              <div class="font-bold text-[var(--warning)]">🟡 Вариант Б: Данных нет или новый роутер</div>
-              <p class="leading-relaxed">Устанавливается неавторизованная сессия с <b>серым IP <code>172.x.x.x</code> (redirect)</b> — доступ только на <code>start.dom.ru</code>, где клиент вводит <b>номер договора и пароль</b> (чтобы записать новый MAC в БД).</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Comparison Table: PPPoE vs DHCP opt.82 -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 overflow-x-auto">
-        <h3 class="text-sm font-bold mb-2">Сводная таблица сравнения: PPPoE vs DHCP opt.82</h3>
-        <table class="w-full text-xs border-collapse">
-          <thead>
-            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-              <th class="py-2 pr-3">Параметр</th>
-              <th class="py-2 pr-3">PPPoE</th>
-              <th class="py-2">DHCP opt.82 (IPoE)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border)]">
-            <tr>
-              <td class="py-2 pr-3 font-semibold">Тип в роутере / ПК</td>
-              <td class="py-2 pr-3"><code>PPPoE</code> (PPPoE Россия)</td>
-              <td class="py-2"><code>Dynamic IP</code> / <code>DHCP</code></td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-3 font-semibold">Куда вводят логин/пароль</td>
-              <td class="py-2 pr-3">В веб-интерфейс роутера (или в Windows при прямом кабеле)</td>
-              <td class="py-2">В роутер НЕ вводят; 1 раз на портале <code>start.dom.ru</code> (номер договора + пароль)</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-3 font-semibold">Этапы подключения</td>
-              <td class="py-2 pr-3">5 пакетов: <code>PADI → PADO → PADR → PADS → PADT</code></td>
-              <td class="py-2">4 шага: MAC клиента → Коммутатор (+MAC +порт) → БД → Белый IP / Серый 172.x</td>
-            </tr>
-            <tr>
-              <td class="py-2 pr-3 font-semibold">Что хранится в БД</td>
-              <td class="py-2 pr-3">Логин + пароль</td>
-              <td class="py-2">MAC устройства + MAC коммутатора + № порта + логин/пароль</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
+        <span class="font-bold text-[var(--primary)]">📡🔌 Передача PPPoE и DHCP opt.82 — на первом листе</span>
+        <span class="block mt-1 text-[var(--muted-foreground)]">5 пакетов, 4 шага DHCP opt.82 и результат сверки с БД вынесены в «Главные конспекты», чтобы не дублировать информацию. Нажми, чтобы перейти →</span>
+      </button>
     </section>
 
     <!-- ==================== TAB 2: PDF FLOWCHART WIZARD + ORIGINAL PDF VIEWER ==================== -->
     <section id="panel-wizard" class="hidden space-y-4">
 
-      <!-- 4-Layer Mental Model: How to Never Get Lost in the 2 Giant PDFs -->
-      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 class="text-sm font-bold">🧠 Как не запутаться в двух PDF: «Правило 4 слоёв» (запомни логику, а не 50 стрелок)</h2>
-          <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)] font-semibold">90% обеих схем — одинаковые!</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 leading-relaxed">
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">Слой 1 · Договор и Сессия (старт)</div>
-            <div>• Авария / неоплата → сразу информируем (дальше не идём).</div>
-            <div>• Сессия есть → <b>убить + ребут</b>. Нет → <b>ребут роутера</b>. Не помогло → <b>EQM</b>.</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">Слой 2 · Статус порта в EQM (чья зона?)</div>
-            <div>• Нет пинга → <b>СИ</b> · Авария ДШ → <b>РМ</b> · <code>Admin Down</code> → <b>ААО</b>.</div>
-            <div>• <code>Up / Down</code> → физика/питание (горит → кабель → <b>СИ</b>; не горит → розетка → <b>собственность</b>).</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--primary)]">Слой 3 · Если Up / Up → MAC и «здоровье» линии</div>
-            <div>• <b>10 Мбит / Half / Дельта &gt; 0</b> → переподключить кабель → <b>СИ</b>.</div>
-            <div>• <b>Нет MAC</b> → тест <code>WAN→LAN</code> · <b>Несколько MAC</b> → кабель в WAN? · <b>Чужой MAC</b> → реакция <code>Oper</code>.</div>
-            <div>• <b>MAC клиента</b> → Лог <code>Reject due ban PPPoE</code> → Локаут → Неавторизованные IPoE.</div>
-          </div>
-          <div class="rounded-xl border-2 border-[var(--warning)] bg-[var(--content)] p-3 space-y-1">
-            <div class="font-bold text-[var(--warning)]">Слой 4 · Единственные отличия DHCP от PPPoE</div>
-            <div>• <b>DHCP:</b> <code>start.dom.ru</code> (45 сек + ребут) → <code>Dynamic IP</code> → стажировка. <i>(При «Нет EQM» + ban PPPoE → старый/новый роутер).</i></div>
-            <div>• <b>PPPoE:</b> настройки → <code>Неверный пароль</code> → <b>ЧС IPoE</b> → <b>Соседи</b> (упали вместе → <b>ААО</b>; иначе → <b>собственность</b>).</div>
-          </div>
-        </div>
-      </div>
+      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
+        <span class="font-bold text-[var(--primary)]">🧠 Логика 4 слоёв и отличия протоколов — на первом листе</span>
+        <span class="block mt-1 text-[var(--muted-foreground)]">Диагностика по 4 схемам и правила перезагрузки вынесены в «Главные конспекты». Здесь остался пошаговый мастер по PDF-схемам. Нажми, чтобы перейти →</span>
+      </button>
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
@@ -738,21 +567,6 @@
               <li>Сбросить роутер до <b>ЗУ (Reset)</b> → открыть повторно.</li>
               <li>Не открылся → <b>Тип собственности роутера</b>.</li>
             </ol>
-          </details>
-          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
-            <summary class="font-semibold cursor-pointer select-none">💡 Проверка линка на роутере</summary>
-            <ul class="list-disc pl-4 mt-2 space-y-1">
-              <li><b>Есть индикаторы LAN:</b> кабель <code>WAN → LAN</code>, проверить лампочку, <b>вернуть в WAN</b>.</li>
-              <li><b>Нет индикаторов LAN:</b> смотрим на «глобус / планету» (зелёный или красный = линк есть).</li>
-              <li><b>Только 1 общий индикатор</b> (Huawei, Xiaomi, DIR-830M): «нет возможности проверить».</li>
-            </ul>
-          </details>
-          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
-            <summary class="font-semibold cursor-pointer select-none">⚖️ Главные отличия PPPoE vs DHCP</summary>
-            <ul class="list-disc pl-4 mt-2 space-y-1">
-              <li><b>MAC есть → после неавторизованных:</b><br/>DHCP: <code>start.dom.ru</code> → Dynamic IP → основная стажировка.<br/>PPPoE: настройки → «Неверный пароль» → ЧС IPoE → <b>Сессии у соседей</b>.</li>
-              <li><b>Нет EQM + Reject due ban PPPoE:</b><br/>DHCP: модель роутера (старый → продажа → отказ → PPPoE).<br/>PPPoE: сразу <b>Перевести на PPPoE</b>.</li>
-            </ul>
           </details>
         </div>
       </div>
@@ -926,33 +740,13 @@
           </div>
         </div>
 
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
-          <h3 class="text-sm font-bold">Типология Тома Шрайтера (нажми на тип)</h3>
-          <div class="grid grid-cols-2 gap-1.5" id="shreiter-btns"></div>
-          <div id="shreiter-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5"></div>
-        </div>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
-        <h3 class="text-sm font-bold">3 кита оценки КЦ (KPI), FLR и Домашнее задание</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">1. Доступность — SL</div>
-            <div><b>Service Level</b> (напр. <b>95/40</b> = 95% звонков за ≤40 сек). Критична <b>дисциплина</b> (без опозданий!).</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">2. Качество — ГОК + CSAT</div>
-            <div><b>ГОК</b> — соблюдение БП/вежливости. <b>CSAT</b> — оценки клиентов (хорошие к плохим).</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--primary)]">3. Результативность — AHT</div>
-            <div><b>Average Handle Time</b> = разговор + постобработка (заявка, поиск инфы).</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-[var(--warning)]">Бонус — FLR</div>
-            <div>Не в KPI, но смотрят: доля вопросов, решённых <b>в 1 точке контакта</b> без создания СЗ.</div>
-          </div>
-        </div>
+      <button class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer goto-notes">
+        <span class="font-bold text-[var(--primary)]">📊 KPI и типы клиентов — на первом листе</span>
+        <span class="block mt-1 text-[var(--muted-foreground)]">Полный разбор KPI и типологии Шрайтера вынесен в «Главные конспекты». Ниже остался чек-лист домашнего задания. Нажми, чтобы перейти →</span>
+      </button>
+
         <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
           <div class="font-bold">3 правила успеха в КЦ: 1) Не опаздывай · 2) Изучай регламенты · 3) Будь вежлив.</div>
           <div class="pt-1 border-t border-[var(--border)] font-semibold">Чек-лист ДЗ:</div>
@@ -1102,6 +896,7 @@
     }
     tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
     document.getElementById('goto-protocol-conspect').addEventListener('click', () => activateTab('notes'));
+    document.querySelectorAll('.goto-notes').forEach(b => b.addEventListener('click', () => activateTab('notes')));
 
     // ==================== TAB 1: SVG NETWORK + PROTOCOLS ====================
     const NET_INFO = {
@@ -1118,49 +913,6 @@
     }
     document.querySelectorAll('.net-node').forEach(g => g.addEventListener('click', () => selectNetNode(g.dataset.node)));
     selectNetNode('client');
-
-    const PPPOE_STEPS = [
-      { code: 'PADI', dir: '───────▶', mnem: '«Поди найди BRAS»', desc: 'Шаг 1 (Initiation): широковещательный пакет всем в сети. Содержит MAC отправителя (клиента), MAC получателя не указан — ищем сервер BRAS.' },
-      { code: 'PADO', dir: '◀───────', mnem: '«Подо-ответ от BRAS»', desc: 'Шаг 2 (Offer): BRAS отвечает адресно нашему устройству — указывает свой MAC-адрес и имя предоставляемой службы.' },
-      { code: 'PADR', dir: '───────▶', mnem: '«Падр — дай доступ (логин/пароль)»', desc: 'Шаг 3 (Request): устройство передаёт BRAS учётные данные (логин и пароль) для сверки с базой.' },
-      { code: 'PADS', dir: '◀───────', mnem: '«Падс — сессия одобрена!»', desc: 'Шаг 4 (Session-confirmation): BRAS одобряет запрос, выдаёт уникальный Session ID и сетевые параметры. Интернет работает!' },
-      { code: 'PADT', dir: '◀─────▶', mnem: '«Падт — завершение (пока!)»', desc: 'Шаг 5 (Terminate): завершение сессии по запросу со стороны BRAS или компьютера/роутера.' }
-    ];
-    let pppoeIdx = 0;
-    function renderPppoe() {
-      const pills = document.getElementById('pppoe-pills');
-      pills.innerHTML = PPPOE_STEPS.map((s, i) => `
-        <button data-i="${i}" class="pppoe-pill py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${i === pppoeIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">
-          ${i + 1}. ${s.code}
-        </button>`).join('');
-      pills.querySelectorAll('.pppoe-pill').forEach(b => b.addEventListener('click', () => { pppoeIdx = Number(b.dataset.i); renderPppoe(); }));
-      const cur = PPPOE_STEPS[pppoeIdx];
-      document.getElementById('pppoe-packet-badge').textContent = cur.code;
-      document.getElementById('pppoe-arrow').textContent = cur.dir;
-      document.getElementById('pppoe-mnemonic').textContent = cur.mnem;
-      document.getElementById('pppoe-desc').textContent = cur.desc;
-    }
-    document.getElementById('pppoe-next').addEventListener('click', () => { pppoeIdx = (pppoeIdx + 1) % PPPOE_STEPS.length; renderPppoe(); });
-    document.getElementById('pppoe-prev').addEventListener('click', () => { pppoeIdx = (pppoeIdx - 1 + PPPOE_STEPS.length) % PPPOE_STEPS.length; renderPppoe(); });
-    renderPppoe();
-
-    const DHCP_STEPS = [
-      { title: 'Шаг 1. Устройство клиента (Dynamic IP)', text: 'При подключении интернет-кабеля роутер (или ПК) отправляет в сеть запрос со своим MAC-адресом.' },
-      { title: 'Шаг 2. Коммутатор в ДШ (Option 82)', text: 'Перехватывает запрос и добавляет к нему 2 параметра: свой MAC-адрес и номер порта клиента.' },
-      { title: 'Шаг 3. Сверка с базой данных (БД)', text: 'БД проверяет полную связку: ФИО клиента + MAC устройства + MAC коммутатора + номер порта.' }
-    ];
-    let dhcpIdx = 0;
-    function renderDhcp() {
-      const grid = document.getElementById('dhcp-steps-grid');
-      grid.innerHTML = DHCP_STEPS.map((s, i) => `
-        <div data-i="${i}" class="dhcp-card p-3 rounded-lg border transition cursor-pointer ${i === dhcpIdx ? 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)] bg-[var(--content)] opacity-75'}">
-          <div class="text-xs font-bold">${s.title}</div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1">${s.text}</p>
-        </div>`).join('');
-      grid.querySelectorAll('.dhcp-card').forEach(c => c.addEventListener('click', () => { dhcpIdx = Number(c.dataset.i); renderDhcp(); }));
-    }
-    document.getElementById('dhcp-step-btn').addEventListener('click', () => { dhcpIdx = (dhcpIdx + 1) % DHCP_STEPS.length; renderDhcp(); });
-    renderDhcp();
 
     // ==================== TAB 2: PDF WIZARD ====================
     let wizProto = 'dhcp', wizHistory = ['start'];
@@ -1317,23 +1069,6 @@
     }
     document.querySelectorAll('.nb-btn').forEach(b => b.addEventListener('click', () => renderNb(b.dataset.nb)));
     renderNb('ok');
-
-    // ==================== TAB 4: SHREITER & HOMEWORK ====================
-    const SHREITER = [
-      { id: 'red', label: '🔴 Красный', title: 'Красный — Явный лидер', desc: 'Уверенное поведение, ориентация на цель. Главное — получить желаемое любой ценой и как можно скорее.', tip: 'Чётко, уверенно, без лишней воды и оправданий.' },
-      { id: 'blue', label: '🔵 Синий', title: 'Синий — Открытый и эмоциональный', desc: 'Живой, любит общение; внимание неустойчиво — интерес быстро возникает и быстро угасает.', tip: 'Дружелюбно, но мягко возвращай к шагам диагностики (держи AHT).' },
-      { id: 'green', label: '🟢 Зелёный', title: 'Зелёный — Логичный и рациональный', desc: 'Вдумчивый, практичный, заранее просчитывает последствия решений.', tip: 'Объясняй логику действий точно и аргументированно.' },
-      { id: 'yellow', label: '🟡 Жёлтый', title: 'Жёлтый — Мягкий и учтивый', desc: 'Ждёт такого же отношения к себе; оценивает внимание и эмоции. Часто неуверенные/возрастные пользователи.', tip: 'Максимально спокойно, просто, пошагово и с заботой.' }
-    ];
-    let shrId = 'red';
-    function renderShreiter() {
-      const btns = document.getElementById('shreiter-btns');
-      btns.innerHTML = SHREITER.map(s => `<button data-id="${s.id}" class="shr-btn py-1.5 px-2 rounded-lg text-xs font-semibold border transition cursor-pointer ${s.id === shrId ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)]'}">${s.label}</button>`).join('');
-      btns.querySelectorAll('.shr-btn').forEach(b => b.addEventListener('click', () => { shrId = b.dataset.id; renderShreiter(); }));
-      const cur = SHREITER.find(s => s.id === shrId);
-      document.getElementById('shreiter-detail').innerHTML = `<div class="font-bold">${cur.title}</div><div>${cur.desc}</div><div><b>Как общаться:</b> ${cur.tip}</div>`;
-    }
-    renderShreiter();
 
     document.querySelectorAll('.hw-check').forEach(cb => {
       try {
