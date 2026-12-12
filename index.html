@@ -82,14 +82,12 @@ html.light{--primary:#245f98;--muted-foreground:#4c5f70;--link:#225d97}
 .guide dl{display:grid;grid-template-columns: minmax(150px,28%) 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .guide dt,.guide dd{background:var(--content);padding:14px}
 .guide dt{font-weight:650}
-.guide aside,.pair>div{background:var(--content);padding:16px;border-radius:10px;margin:16px 0}
+.guide aside{background:var(--content);padding:16px;border-radius:10px;margin:16px 0}
 .guide aside{border-left:3px solid var(--warning)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pair h4{margin:0}
 mark{background:#ffdf89;color:#17212b;border-radius:3px}
 @media(max-width:680px){
  #main-tabs{grid-template-columns:repeat(2,1fr)}
- .guide dl,.pair{display:block}
+ .guide dl{display:block}
  .guide dd{padding-top:0;border-bottom:1px solid var(--border)}
  .guide dt{padding-bottom:4px}
  #topics button{font-size:13px;padding:6px 10px}
@@ -107,6 +105,45 @@ header>div:first-child>div:first-child>div:first-child{flex-wrap:wrap}
 html.light #main-tabs button[aria-selected=false],html.light #theme-toggle{background:var(--card);color:var(--foreground)}
 html.light #main-tabs button[aria-selected=true]{background:var(--primary);color:white}
 
+#connection{--dh:#73dabf;--pp:#95c4ff;--accent:var(--dh);padding:clamp(12px,2vw,22px);background:var(--card);border:1px solid var(--border);border-radius:16px;line-height:1.5}
+html.light #connection{--dh:#12654f;--pp:#225697}
+#connection[data-protocol=pppoe]{--accent:var(--pp)}
+#wan #connection{border:none;padding:0}
+#connection h3{font-size:21px;font-weight:700}
+#connection p{margin:10px 0}
+.route-heading,.route-actions,.wire{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+#connection button,#connection a,#connection summary{font-weight:650;cursor:pointer;color:var(--primary)}
+.wire{background:var(--background);border-radius:10px;margin-top:14px;padding:14px;font-size:15px;justify-content:center}
+.wire span{font-size:13px;color:var(--muted-foreground)}
+.wire span:before{content:'→ '}
+.wire span:after{content:' →'}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin:16px 0 0}
+.paths>*{--lane:var(--dh);position:relative;background:var(--content);border:1px solid var(--border);padding:10px 14px;border-radius:10px;font-size:15px}
+.paths>:nth-child(even){--lane:var(--pp)}
+.paths b{display:block;color:var(--lane);margin-bottom:3px}
+#connection .paths button{font-size:17px;border-color:var(--lane);color:var(--lane)}
+#connection .paths [aria-pressed=true]{background:var(--lane);color:var(--background)}
+#connection[data-protocol=dhcp] .paths div:nth-child(odd),#connection[data-protocol=pppoe] .paths div:nth-child(even){border-color:var(--lane)}
+.paths div:before{content:'↓';position:absolute;top:-20px;left:48%;color:var(--lane);font: bold 17px/18px sans-serif}
+.finish{text-align:center;background:var(--background);padding:11px;margin:12px 0;border-radius:10px;font-weight:600}
+#route-detail{padding:14px;background:var(--content);border-left:4px solid var(--accent);border-radius:8px}
+#route-detail strong{color:var(--accent)}
+#connection details{padding:12px 0;border-bottom:1px solid var(--border)}
+#connection ol{padding-left:22px;list-style:decimal}
+.route-actions{margin-top:16px}
+#connection #practice-branch{color:var(--background);background:var(--accent);border-radius:8px;padding:10px 14px}
+#diagnose{scroll-margin:12px}
+#pdf-embed-wrap>div{flex-wrap:wrap}
+@media(max-width:680px){
+ .wire{display:grid;grid-template-columns:1fr;text-align:center;gap:1px;padding:7px}
+ .wire span:before{content:'↓ '}
+ .wire span:after{content:''}
+ .paths{column-gap:6px}
+ .paths>*{padding:8px;font-size:14px}
+ #connection .paths button{font-size:15px}
+ #connection{font-size:15px}
+ #panel-notes:has(#wan:not([hidden])) .guide{padding:10px}
+}
   </style>
 </head>
 <body class="antialiased m-0 p-0 min-h-screen">
@@ -144,7 +181,7 @@ html.light #main-tabs button[aria-selected=true]{background:var(--primary);color
 Схема сети
       </button>
       <button role="tab" aria-selected="false" data-tab="wizard" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
-Мастер и PDF
+Подключение · Мастер и PDF
       </button>
       <button role="tab" aria-selected="false" data-tab="eqm" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
 EQM и ВебАРМ
@@ -194,12 +231,47 @@ EQM и ВебАРМ
     <aside>На занятии 10 декабря упомянуты оклад и премия по KPI. Продажи рассматриваются отдельно. В расшифровке FCR также связывают с соблюдением процесса. Точных правил расчёта премии и весов показателей в материалах нет.</aside>
   </article>
   <article id="wan" data-title="PPPoE и DHCP">
-    <h3>Как выбрать тип подключения</h3>
-    <p>Открой «Терминальные ресурсы» в ВебАРМ и посмотри «Тип подключения». Сравни его с полем «Интернет» или WAN в настройках роутера. При прямом подключении проверь настройки Windows.</p>
-    <div class="pair">
-      <div><h4>PPPoE</h4><p>Выбери PPPoE. Введи логин и пароль для доступа в интернет. Пароль от Wi-Fi здесь не подходит. При прямом подключении используется высокоскоростное соединение Windows.</p></div>
-      <div><h4>DHCP opt.82 · IPoE</h4><p>Выбери Dynamic IP, «Динамический IP» или DHCP. Адрес получается автоматически. На ПК включи автоматическое получение IPv4 и DNS. Данные договора могут понадобиться на портале.</p></div>
+    <div id="route-notes"><div id="connection" data-protocol="dhcp">
+  <div class="route-heading">
+    <h3>Как подключается роутер</h3>
+    <button id="to-practice">К диагностике ↓</button>
+  </div>
+  <div class="wire"><b>Телефон или ПК</b><span>Wi-Fi / LAN</span><b>Роутер</b><span>WAN</span><b>Коммутатор в доме</b><span>Сеть Дом.ру</span><b>Сервер доступа</b></div>
+  <p>Кабель из подъезда подключи в <b>WAN</b>. В ВебАРМ открой «Терминальные ресурсы» → «Тип подключения». Выбери этот тип для разбора.</p>
+  <div class="paths">
+    <button id="proto-dhcp" aria-pressed="true">DHCP opt.82 · IPoE</button>
+    <button id="proto-pppoe" aria-pressed="false">PPPoE</button>
+    <div><b>WAN · Динамический IP</b>Роутер получает адрес автоматически. Поля логина и пароля оставь пустыми.</div>
+    <div><b>WAN · PPPoE</b>Введи на роутере логин и пароль от услуги интернета. Пароль Wi-Fi сюда не подходит.</div>
+    <div><b>Запрос адреса</b>Роутер отправляет DHCP-запрос. Коммутатор добавляет данные линии в Option 82.</div>
+    <div><b>Поиск сервера BRAS</b>Роутер ищет сервер (PADI), получает ответ (PADO), запрашивает услугу (PADR) и получает подтверждение (PADS).</div>
+    <div><b>Проверка привязки</b>В схеме Дом.ру сверяются MAC клиента, MAC коммутатора и номер порта.</div>
+    <div><b>Проверка учётной записи</b>После установки сессии проверяются логин и пароль в PPP, затем согласуются сетевые параметры.</div>
+    <div><b>Если роутер заменили</b>При переходе на start.dom.ru проверь ограничения. Если нужна авторизация, введи данные договора на портале.</div>
+    <div><b>Если роутер заменили</b>На новом роутере снова выбери PPPoE и введи данные услуги. При отказе проверь лог ошибок.</div>
+  </div>
+  <div class="finish">ВебАРМ → «Найти сессию» → проверить открытие сайтов</div>
+  <div id="route-detail" aria-live="polite">
+    <div data-route="dhcp">
+      <strong>DHCP в ВебАРМ, а в WAN выбран PPPoE</strong>
+      <p>Роутер пытается войти по логину. В логе возможен Reject due ban PPPoE. Для работы по DHCP нужен Dynamic IP. На ПК без роутера включи автоматическое получение IPv4 и DNS.</p>
+      <p><b>Если привязка не найдена</b> → проверь портал → после таймера подожди 45 секунд → проверь сессию → если её нет, перезагрузи роутер и повтори проверку.</p>
     </div>
+    <div data-route="pppoe" hidden>
+      <strong>PPPoE в ВебАРМ, а в WAN выбран DHCP</strong>
+      <p>Роутер запрашивает адрес и не начинает PPPoE-соединение. Выбери PPPoE, введи данные услуги и сохрани настройки. Без роутера создай высокоскоростное соединение Windows.</p>
+      <p><b>Если сессии нет</b> → проверь настройки и лог «Неверный пароль» → при наличии записи повтори ввод данных → проверь новую сессию. Если записи нет, по схеме проверь чёрный список IPoE и сессии соседей.</p>
+    </div>
+  </div>
+  <details id="forks">
+    <summary>Где расходятся схемы диагностики из PDF</summary>
+    <p><b>Общее начало.</b> Проверь аварию и ограничения, активную сессию, затем результат перезагрузки. Если доступа нет, проверь EQM, Admin/Oper, MAC, скорость, дуплекс и дельту ошибок.</p>
+    <p><b>MAC клиента виден, порт в норме.</b> Если в логе есть Reject due ban PPPoE, обе схемы ведут к «Перевод на PPPoE» в ВебАРМ. Это отдельное действие со стороны оператора. При отсутствии записи проверь локаут и неавторизованные сессии IPoE.</p>
+    <p><b>Привязку не нашли.</b> Для DHCP проверь start.dom.ru и Dynamic IP. Для PPPoE перейди к настройкам роутера и проверке пароля.</p>
+    <p><b>Нет данных EQM, в логе Reject due ban PPPoE.</b> В ветке PPPoE предусмотрен перевод на PPPoE. Для DHCP уточни модель. На новом или своём роутере сначала настрой DHCP, при неудаче перейди к переводу. Для старого с прошивкой провайдера предложи замену, при отказе — перевод.</p>
+  </details>
+  <details id="packets">
+    <summary>Пакеты PPPoE и назначение Option 82</summary>
     <h4>Как устанавливается PPPoE</h4>
     <ol>
       <li><b>PADI</b> · Устройство рассылает запрос на поиск концентратора доступа (BRAS).</li>
@@ -208,10 +280,15 @@ EQM и ВебАРМ
       <li><b>PADS</b> · При успехе концентратор подтверждает сессию и присваивает ей идентификатор. Затем внутри PPP проходят проверка учётных данных и согласование сетевых параметров.</li>
       <li><b>PADT</b> · Любая сторона может завершить уже установленную сессию. Это пакет завершения, он не нужен для входа в сеть.</li>
     </ol>
-    <h4>Что проверяют при DHCP Option 82</h4>
-    <p>Роутер запрашивает адрес. Оборудование доступа добавляет сведения о линии. В схеме Дом.ру сверяют три поля — <b>MAC клиента, MAC коммутатора и номер порта</b>. После замены роутера первый адрес может измениться.</p>
-    <p>Если открывается только портал, проверь ограничения и профиль сессии. При необходимости открой <b>start.dom.ru</b> через этот роутер, введи номер договора и пароль. После окончания таймера подожди <b>45 секунд</b> и снова проверь сессию. Если её нет, перезагрузи роутер и повтори проверку.</p>
     <aside>Для самопроверки сверь этапы с <a href="https://www.rfc-editor.org/rfc/rfc2516.html#section-5" target="_blank" rel="noopener">RFC 2516</a> и назначение Option 82 с <a href="https://www.rfc-editor.org/rfc/rfc3046.html" target="_blank" rel="noopener">RFC 3046</a>. Три поля выше относятся к учебной схеме оператора.</aside>
+
+  </details>
+  <div class="route-actions">
+    <button id="practice-branch">Проверить портал DHCP →</button>
+    <a id="route-file" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+</div>
   </article>
   <article id="errors" data-title="Две ошибки WAN">
     <h3>Когда настройки роутера расходятся с ВебАРМ</h3>
@@ -418,23 +495,17 @@ EQM и ВебАРМ
         <div id="net-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs leading-relaxed"></div>
       </div>
 
-<button class="jump" data-panel="notes" data-topic="wan">Как устанавливается соединение →</button>
+<div id="route-visuals"></div>
     </section>
 
     <!-- ==================== TAB 2: PDF FLOWCHART WIZARD + ORIGINAL PDF VIEWER ==================== -->
     <section id="panel-wizard" class="hidden space-y-4">
 
-<h2 class="text-xl font-bold">Нет интернета · выбери тип подключения из ВебАРМ</h2>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+      <div id="route-wizard"></div>
+      <div id="diagnose" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <h2 class="text-xl font-bold">Нет интернета · пошаговая диагностика</h2>
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs text-[var(--muted-foreground)] font-medium">PDF-схема:</span>
-            <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]">
-              <button id="proto-dhcp" class="px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">DHCP opt.82</button>
-              <button id="proto-pppoe" class="px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]">PPPoE</button>
-            </div>
-          </div>
+          <div><b id="active-route"></b><br><button class="jump" id="back-to-route">↑ Сравнить и сменить протокол</button></div>
           <div class="flex items-center gap-2 flex-wrap">
             <button id="wiz-back" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer" disabled>← Назад</button>
             <button id="wiz-reset" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">↺ С начала</button>
@@ -472,8 +543,8 @@ EQM и ВебАРМ
             <div class="flex flex-wrap gap-2">
               <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Открыть PPPoE.pdf ↗</a>
               <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Открыть DHCP_opt82.pdf ↗</a>
-              <a href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Низкая скорость ↗ ↗</a>
-              <a href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Частые разрывы ↗ ↗</a>
+              <a href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Низкая скорость ↗</a>
+              <a href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Частые разрывы ↗</a>
               <button id="toggle-pdf-embed" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">👁️ Показать PDF прямо здесь</button>
             </div>
           </div>
@@ -484,7 +555,7 @@ EQM и ВебАРМ
               <button data-pdf="./docs/low_speed_dhcp82.pdf" class="pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Скорость</button>
               <button data-pdf="./docs/frequent_disconnects.pdf" class="pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Разрывы</button>
             </div>
-            <iframe title="Учебная схема PDF" id="pdf-iframe" src="./docs/router_pppoe.pdf" class="w-full h-[540px] rounded-lg border border-[var(--border)] bg-white"></iframe>
+            <iframe title="Учебная схема PDF" id="pdf-iframe" src="./docs/router_dhcp_opt82.pdf" class="w-full h-[540px] rounded-lg border border-[var(--border)] bg-white"></iframe>
           </div>
         </div>
 
@@ -925,15 +996,20 @@ EQM и ВебАРМ
       const closed = document.getElementById('pdf-embed-wrap').classList.toggle('hidden');
       document.getElementById('toggle-pdf-embed').textContent = closed ? 'Показать PDF' : 'Скрыть PDF';
     });
-    document.querySelectorAll('.pdf-pick').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById('pdf-iframe').src = btn.dataset.pdf;
-        document.querySelectorAll('.pdf-pick').forEach(b => {
-          b.className = b === btn
-            ? 'pdf-pick px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer'
-            : 'pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer';
-        });
+    function selectPdf(btn) {
+      const frame = document.getElementById('pdf-iframe');
+      if (frame.getAttribute('src') !== btn.dataset.pdf) frame.src = btn.dataset.pdf;
+      document.querySelectorAll('.pdf-pick').forEach(b => {
+        b.setAttribute('aria-pressed',String(b === btn));
+        b.className = b === btn
+          ? 'pdf-pick px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer'
+          : 'pdf-pick px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer';
       });
+    }
+    document.querySelectorAll('.pdf-pick').forEach(btn => btn.onclick = () => {
+      const key = Object.keys(routes).find(key => routes[key].file === btn.dataset.pdf);
+      if (key) chooseProtocol(key);
+      else selectPdf(btn);
     });
 
     // ==================== MAIN TABS ====================
@@ -948,7 +1024,17 @@ EQM и ВебАРМ
       cards: document.getElementById('panel-cards'),
       quiz: document.getElementById('panel-quiz')
     };
+    const connection = document.getElementById('connection');
+    document.getElementById('back-to-route').onclick = () => connection.scrollIntoView();
     function activateTab(target) {
+      if (target !== 'wizard' && ['#pppoe','#dhcp'].includes(location.hash)) {
+        history.replaceState(null, '', location.href.split('#')[0]);
+      }
+      const host = document.getElementById('route-' + target);
+      if (host && connection.parentElement !== host) {
+        if (lookup.value) selectTopic('wan');
+        host.append(connection);
+      }
       const btn = document.querySelector(`#main-tabs [data-tab="${target}"]`);
       if (!btn) return;
       tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
@@ -967,7 +1053,7 @@ EQM и ВебАРМ
       return button;
     });
     function clearMarks() {
-      document.querySelectorAll('.guide mark').forEach(mark => mark.replaceWith(mark.textContent));
+      document.querySelectorAll('.guide mark, #connection mark').forEach(mark => mark.replaceWith(mark.textContent));
       topics.forEach(topic => topic.normalize());
     }
     function selectTopic(id) {
@@ -1001,6 +1087,10 @@ EQM и ВебАРМ
           const mark = document.createElement('mark');
           mark.textContent = part.data;
           part.replaceWith(mark);
+          const details = mark.closest('details');
+          if (details) details.open = true;
+          const route = mark.closest('[data-route]');
+          if (route && route.hidden && !connection.querySelector('[data-route]:not([hidden]) mark')) chooseProtocol(route.dataset.route);
         }
       });
       document.getElementById('matches').textContent = count ? 'Найдено тем — ' + count : 'Совпадений нет. Попробуй другое слово или выбери тему.';
@@ -1096,11 +1186,59 @@ EQM и ВебАРМ
       }
     }
     document.querySelectorAll('.wiz-quick').forEach(b => b.addEventListener('click', () => { wizHistory = ['start', 'diag', b.dataset.jump]; renderWizard(); }));
-    document.getElementById('proto-dhcp').addEventListener('click', () => { wizProto = 'dhcp'; document.getElementById('proto-dhcp').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'; document.getElementById('proto-pppoe').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]'; wizHistory = ['start']; renderWizard(); });
-    document.getElementById('proto-pppoe').addEventListener('click', () => { wizProto = 'pppoe'; document.getElementById('proto-pppoe').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'; document.getElementById('proto-dhcp').className = 'px-3 py-1 rounded-md text-xs font-semibold transition cursor-pointer text-[var(--muted-foreground)]'; wizHistory = ['start']; renderWizard(); });
+    const routes = {
+      dhcp: { title: 'DHCP opt.82', file: './docs/router_dhcp_opt82.pdf', branch: 'dhcp_portal', action: 'Проверить портал DHCP', hint: 'WAN — Dynamic IP. Проверь привязку по двум MAC и порту.' },
+      pppoe: { title: 'PPPoE', file: './docs/router_pppoe.pdf', branch: 'pppoe_settings', action: 'Проверить настройки PPPoE', hint: 'WAN — PPPoE. Проверь логин и пароль от услуги.' }
+    };
+    function chooseProtocol(key) {
+      if (wizProto !== key) wizHistory = ['start'];
+      wizProto = key;
+      if (location.hash && Object.hasOwn(routes,location.hash.slice(1)) && location.hash !== '#' + key) {
+        history.replaceState(null, '', '#' + key);
+      }
+      const route = routes[key];
+      connection.dataset.protocol = key;
+      for (const name of Object.keys(routes)) {
+        document.getElementById('proto-' + name).setAttribute('aria-pressed',String(name === key));
+        connection.querySelector('[data-route="' + name + '"]').hidden = name !== key;
+      }
+      const file = document.getElementById('route-file');
+      file.href = route.file;
+      file.textContent = 'Схема ' + route.title + ' · PDF ↗';
+      document.getElementById('practice-branch').textContent = route.action + ' →';
+      document.getElementById('active-route').textContent = route.title + ' · ' + route.hint;
+      selectPdf(document.querySelector('.pdf-pick[data-pdf="' + route.file + '"]'));
+      renderWizard();
+    }
+    function openPractice(branch) {
+      activateTab('wizard');
+      if (branch) {
+        wizHistory = ['start',routes[wizProto].branch];
+        renderWizard();
+      }
+      document.getElementById('diagnose').scrollIntoView({behavior:'instant'});
+    }
+    for (const key of Object.keys(routes)) {
+      document.getElementById('proto-' + key).onclick = () => {
+        chooseProtocol(key);
+        if (!panels.wizard.classList.contains('hidden')) history.replaceState(null, '', '#' + key);
+      };
+    }
+    document.getElementById('practice-branch').onclick = () => openPractice(true);
+    document.getElementById('to-practice').onclick = () => openPractice(false);
+    if (!Object.hasOwn(routes, location.hash.slice(1))) chooseProtocol(wizProto);
+    function openLinkedProtocol() {
+      const key = location.hash.slice(1);
+      if (!Object.hasOwn(routes, key)) return;
+      activateTab('wizard');
+      chooseProtocol(key);
+      connection.scrollIntoView({behavior: 'instant', block: 'start'});
+    }
+    window.addEventListener('hashchange', openLinkedProtocol);
+    openLinkedProtocol();
+
     document.getElementById('wiz-back').addEventListener('click', () => { if (wizHistory.length > 1) { wizHistory.pop(); renderWizard(); } });
     document.getElementById('wiz-reset').addEventListener('click', () => { wizHistory = ['start']; renderWizard(); });
-    renderWizard();
 
     // ==================== TAB 3: FULL EQM TEST STAND ====================
     const eqmSubBtns = document.querySelectorAll('[data-eqmtab]');
