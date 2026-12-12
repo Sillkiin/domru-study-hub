@@ -7,32 +7,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #0b1220;
-      --card: #131d31;
-      --content: #0f172a;
-      --border: #24324c;
-      --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --primary: #38bdf8;
-      --primary-foreground: #082f49;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --error: #f87171;
-      --link: #38bdf8;
+      /* Telegram-like calm dark palette (no harsh pure black) */
+      --background: #0e1621;
+      --card: #17212b;
+      --content: #1b2733;
+      --border: #2b3a49;
+      --foreground: #e6edf3;
+      --muted-foreground: #8fa3b5;
+      --primary: #6a9fd4;
+      --primary-foreground: #0e1621;
+      --success: #62b392;
+      --warning: #d2a45c;
+      --error: #d98080;
+      --link: #7ab0e0;
     }
     html.light {
-      --background: #f1f5f9;
-      --card: #ffffff;
-      --content: #f8fafc;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #0284c7;
+      /* Neutral light palette, close to desktop grey */
+      --background: #e6e8ea;
+      --card: #f5f6f7;
+      --content: #eef0f2;
+      --border: #c9ced3;
+      --foreground: #1f2933;
+      --muted-foreground: #5f6d7a;
+      --primary: #3f7cb5;
       --primary-foreground: #ffffff;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #dc2626;
-      --link: #0284c7;
+      --success: #2f8f6b;
+      --warning: #b07c2e;
+      --error: #b85151;
+      --link: #2f6fa8;
     }
     body {
       background-color: var(--background);
@@ -81,7 +83,7 @@
           📄 PDF: Роутер PPPoE ↗
         </a>
         <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--content)] hover:bg-[var(--success)] hover:text-[#082f49] transition">
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--success)] bg-[var(--content)] hover:bg-[var(--success)] hover:text-[var(--background)] transition">
           📄 PDF: Роутер DHCP opt.82 ↗
         </a>
         <a href="https://eqm.dom-stp.ru/eqm" target="_blank" rel="noopener noreferrer"
@@ -162,7 +164,7 @@
       <!-- 2. PPPoE / DHCP transfer -->
       <div class="bg-[var(--card)] border-2 border-[var(--success)] rounded-2xl p-4 space-y-3 text-xs">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--success)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
+          <span class="w-6 h-6 rounded-full bg-[var(--success)] text-[var(--background)] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
           <h2 class="text-sm font-bold">Передача PPPoE и DHCP opt.82: кто → кому → что</h2>
         </div>
 
@@ -213,10 +215,10 @@
         <div class="pt-1 border-t border-[var(--border)] space-y-2">
           <div class="font-bold text-sm">Типы клиентов по цветам (типология Тома Шрайтера)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-red-500"><b>🔴 Красный — явный лидер</b>: уверен, ориентирован на результат, хочет fastest решения. <i>Цитаты:</i> «У меня не работает интернет, почините мне». <b>Как общаться:</b> чётко, уверенно, без лишней воды и оправданий.</div>
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-blue-500"><b>🔵 Синий — открытый и эмоциональный</b>: любит общение, внимание быстро возникает и быстро угасает. <i>Цитаты:</i> «Добрый день, не переживайте, не торопитесь... Как у вас дела?». <b>Как общаться:</b> дружелюбно, но мягко возвращать к шагам диагностики (держи AHT).</div>
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-green-500"><b>🟢 Зелёный — логичный и рациональный</b>: вдумчивый, практичный, просчитывает последствия. <i>Цитаты:</i> «Что эта команда делает? Что за сайт вы просите открыть?». <b>Как общаться:</b> объяснять логику действий точно и аргументированно.</div>
-            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-yellow-500"><b>🟡 Жёлтый — мягкий и учтивый</b>: ждёт внимания и эмоций; часто неуверенный, возрастной пользователь. <i>Цитаты:</i> «Здравствуйте, у меня сегодня в 10 часов интернет не работает. Вызовите, пожалуйста, техника». <b>Как общаться:</b> максимально спокойно, просто, пошагово, с заботой.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)]"><b>🔴 Красный — явный лидер</b>: уверен, ориентирован на результат, хочет fastest решения. <i>Цитаты:</i> «У меня не работает интернет, почините мне». <b>Как общаться:</b> чётко, уверенно, без лишней воды и оправданий.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)]"><b>🔵 Синий — открытый и эмоциональный</b>: любит общение, внимание быстро возникает и быстро угасает. <i>Цитаты:</i> «Добрый день, не переживайте, не торопитесь... Как у вас дела?». <b>Как общаться:</b> дружелюбно, но мягко возвращать к шагам диагностики (держи AHT).</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)]"><b>🟢 Зелёный — логичный и рациональный</b>: вдумчивый, практичный, просчитывает последствия. <i>Цитаты:</i> «Что эта команда делает? Что за сайт вы просите открыть?». <b>Как общаться:</b> объяснять логику действий точно и аргументированно.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--warning)]"><b>🟡 Жёлтый — мягкий и учтивый</b>: ждёт внимания и эмоций; часто неуверенный, возрастной пользователь. <i>Цитаты:</i> «Здравствуйте, у меня сегодня в 10 часов интернет не работает. Вызовите, пожалуйста, техника». <b>Как общаться:</b> максимально спокойно, просто, пошагово, с заботой.</div>
           </div>
         </div>
       </div>
@@ -224,7 +226,7 @@
       <!-- 3. Branch from the four PDF schemes -->
       <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
+          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[var(--background)] text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
           <h2 class="text-sm font-bold">Ветка диагностики по 4 схемам: что, когда, на что смотреть</h2>
         </div>
         <div class="overflow-x-auto">
@@ -288,7 +290,7 @@
       <!-- 4. 100% спросят: единая таблица + типы вопросов -->
       <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>
+          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[var(--background)] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>
           <h2 class="text-sm font-bold">100% спросят на опросе: единая шпаргалка</h2>
         </div>
         <div class="overflow-x-auto">
@@ -543,7 +545,7 @@
             <div class="font-bold">📄 Оригинальные PDF блок-схемы (всегда под рукой)</div>
             <div class="flex flex-wrap gap-2">
               <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Открыть PPPoE.pdf ↗</a>
-              <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[#082f49] transition">Открыть DHCP_opt82.pdf ↗</a>
+              <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--success)] font-semibold hover:bg-[var(--success)] hover:text-[var(--background)] transition">Открыть DHCP_opt82.pdf ↗</a>
               <button id="toggle-pdf-embed" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">👁️ Показать PDF прямо здесь</button>
             </div>
           </div>
