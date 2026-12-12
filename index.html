@@ -761,6 +761,112 @@
           </div>
         </div>
       </div>
+      <!-- Interface reference from the three WebARM screenshots -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
+        <div>
+          <h2 class="text-sm font-bold">🗂️ Справочник интерфейса ВебАРМ (по рабочим скриншотам)</h2>
+          <p class="text-[var(--muted-foreground)] mt-1">Где что находится в программе. Логика действий и когда что проверять — на первом листе, здесь только «карта» экранов и полей. Нажми на скриншот, чтобы открыть на весь экран.</p>
+        </div>
+
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">1. История сессий — «Поиск сессий за период»</summary>
+          <div class="space-y-3 mt-3">
+            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable max-w-2xl" data-src="./assets/webarm_sessions_history.png" data-cap="Поиск сессий: фильтры и история">
+              <img src="./assets/webarm_sessions_history.png" alt="История сессий" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
+            </figure>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Фильтры слева (причина завершения)</div>
+                <div>Все нормально · User-Request · Lost-Carrier · Session-Timeout · Nas-Request · Chop-Monthly · Admin Reset</div>
+                <div>Разрывы доступа, разные MAC / разные IP · Локаут · Одна точка доступа, разные точки доступа · Сессии накладываются</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Колонки таблицы</div>
+                <div><b>Начало</b> · <b>Завершение</b> · <b>Время сессии</b> (секунды) · <b>IP</b> · <b>MAC</b> · <b>Точка доступа</b> · <b>Причина завершения</b> · <b>Профиль</b> · <b>IPv6</b></div>
+                <div class="text-[var(--muted-foreground)]">Сверху: «Дата с / Дата по» и кнопка «Загрузить»; заголовок показывает логин и период.</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--warning)] p-3 space-y-1">
+              <div class="font-bold text-[var(--warning)]">Как читать историю</div>
+              <div>• Смотрим <b>3 и более разрывов за 24 часа с одинаковой причиной</b> — старые записи за сутки не считаем.</div>
+              <div>• <b>Точка доступа</b> — имя коммутатора в подъезде; сравниваем точки доступа и MAC-адреса.</div>
+              <div>• <b>Профиль</b> — тариф и скорость (например <code>SLA_P5L0N14</code>); если в профиле <code>redirect</code> — неактивированный тариф/долг, это не наша зона.</div>
+              <div>• Равные интервалы (~600 сек) + Session Timeout → ограничение доступа; сессии накладываются по времени → "<code>Check double sessions</code>" и СЗ на ААО.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">2. EQM — состояние порта и линии (все поля)</summary>
+          <div class="space-y-3 mt-3">
+            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable max-w-2xl" data-src="./assets/webarm_eqm_params.png" data-cap="Параметры EQM: левая и правая таблицы">
+              <img src="./assets/webarm_eqm_params.png" alt="Параметры EQM" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
+            </figure>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Левая таблица</div>
+                <div><b>Опрос коммутатора</b> (OK / не выполнен пинг)</div>
+                <div><b>Опрос вручную:</b> Адрес · Кол-во · Размер · «Опрос» · «Информация об объекте»</div>
+                <div><b>Admin / Oper статус</b> · <b>Производитель</b> · <b>MAC коммутатора</b> · <b>IP коммутатора</b></div>
+                <div><b>MAC за портом</b> · <b>Устройство клиента</b> · <b>Номер порта</b> · <b>Коммутатор</b> (управляемый)</div>
+                <div><b>CPU load</b> · <b>Uptime (min)</b> · <b>stp состояние / stp role</b></div>
+                <div><b>Скорость порта</b> · <b>duplex порта</b> · кнопки «Перезапуск порта» и «Сброс ошибок»</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">Правая таблица</div>
+                <div><b>Port Flop Check</b> · <b>Storm Control</b> · <b>STP статус</b> · <b>Длина линии</b></div>
+                <div><b>Исходящие / Входящие ошибки</b> (с дельтой)</div>
+                <div><b>Обнаружение петель на коммутаторе</b></div>
+                <div><b>Магистральный порт</b> · его скорость и duplex · <b>вх./исх. ошибки магистрали</b></div>
+                <div><b>Моментальная / недельная нагрузка на порт ДШ</b></div>
+                <div><b>Наличие MAC у соседей</b> · <b>Сессии у соседей</b> · <b>Разрывы сессий у соседей</b></div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--warning)] p-3 space-y-1">
+              <div class="font-bold text-[var(--warning)]">Что реально смотрим на 1-й день</div>
+              <div>• <b>Постоянно:</b> Admin/Oper, MAC за портом, скорость и duplex, дельту входящих/исходящих ошибок, Port Flop Check, Storm Control.</div>
+              <div>• <b>Иногда:</b> магистральный порт, его скорость/duplex и ошибки.</div>
+              <div>• <b>Не смотрим по схемам:</b> STP статус, длину линии, обнаружение петель, CPU load, uptime, нагрузку на порт ДШ, MAC и сессии у соседей в этой таблице (для соседей есть отдельная вкладка).</div>
+              <div>• <b>Сброс ошибок не делаем никогда.</b> Перезапуск порта делаем при любом статусе MAC — это безопасное действие.</div>
+              <div>• <b>Storm Control</b> растёт при петле LAN↔LAN — просим клиента убрать перемычку.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">3. Терминальные ресурсы и кнопки верхней панели</summary>
+          <div class="space-y-3 mt-3">
+            <figure class="rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer zoomable" data-src="./assets/webarm_terminal_resources.png" data-cap="Терминальные ресурсы и поиск сессий">
+              <img src="./assets/webarm_terminal_resources.png" alt="Терминальные ресурсы" class="w-full h-auto" />
+              <figcaption class="px-3 py-2 text-[var(--primary)]">🔍 Увеличить скриншот</figcaption>
+            </figure>
+            <div class="rounded-xl border border-[var(--border)] p-3 space-y-2">
+              <div class="font-bold text-[var(--primary)]">Верхняя панель кнопок</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div><b>По сессиям:</b> Найти сессию · Показать сессии за период · Отключить сессию · Проверка · Причины разрешение · Закрыть ресурс</div>
+                <div><b>Авторизация:</b> Неавторизованные сессии IPoE · Поиск PPPoE · Проверка черного списка IPOE DHCP · Переход на PPPoE · Изменить логин и пароль</div>
+                <div><b>Сеть и IP:</b> Параметры VLAN · Доступность IPv6 · Привязать IP · Отвязать IP · Показать пароли · Установить MACLAN · Связанные IP</div>
+                <div><b>Инструменты:</b> Лог ошибок · Проверка ARP локаута · Удаленная настройка · Перезапуск DHCP клиента · Расширенный порт 80\8080</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">«Терминальные ресурсы»</div>
+                <div><b>ID · Имя логина · IPv4 · IPv6 · Тип подключения · Активен с · Активен до</b></div>
+                <div class="text-[var(--muted-foreground)]">В примере тип подключения — «DHCP опция 82»; строка «Найти сессию (terminal_resource_id=...)».</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">«Поиск сессий среди подключенных для логина»</div>
+                <div><b>Терм.ресурс · IP · Тип трафика · Начало сессии · Конец сессии · MAC адрес · Точка доступа · Профиль · IPv6 префикс · BSR ip · Тип</b></div>
+                <div class="text-[var(--muted-foreground)]">Тип трафика: входящий / исходящий / внешний IP / MultiMedia; у DHCP-сессий в типе указано «DHCP opt82».</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
     </section>
 
     <!-- ==================== TAB 5: FLASHCARDS (25) ==================== -->
