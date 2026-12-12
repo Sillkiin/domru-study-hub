@@ -97,7 +97,10 @@
 
     <!-- Main Navigation -->
     <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 whitespace-nowrap" role="tablist" id="main-tabs">
-      <button role="tab" aria-selected="true" data-tab="mustknow" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+      <button role="tab" aria-selected="true" data-tab="notes" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
+        📝 Главные конспекты
+      </button>
+      <button role="tab" aria-selected="false" data-tab="mustknow" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
         📌 Главное на опрос
       </button>
       <button role="tab" aria-selected="false" data-tab="visuals" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] transition cursor-pointer">
@@ -120,8 +123,152 @@
       </button>
     </nav>
 
+    <!-- ==================== TAB -1: MAIN CONSPECTUS ==================== -->
+    <section id="panel-notes" class="space-y-4">
+
+      <!-- 1. KPI -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
+          <h2 class="text-sm font-bold">KPI — что входит в оценку</h2>
+        </div>
+        <p class="leading-relaxed">
+          Зарплата = <b>оклад + премия, которая складывается из KPI</b>. Продажи учитываются отдельно, не в KPI.
+          KPI делится на <b>3 кита</b>; FLR — дополнительный показатель, который смотрят, но в состав KPI он не входит.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">Доступность — SL (Service Level)</div>
+            <div>Например <b>95/40</b>: 95% звонков приняты не позже чем за 40 секунд. Планирование смен считает нагрузку по получасам, но если сотрудник опаздывает или не выходит, вызовы перераспределяются — время ожидания растёт. <b>Влияние сотрудника: дисциплина.</b></div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">Качество — ГОК + CSAT</div>
+            <div><b>ГОК</b> (группа оценки качества) прослушивает звонки: грамотность, вежливость, соблюдение бизнес-процессов. <b>CSAT</b> — оценка клиента в конце звонка, соотношение хороших и плохих оценок; низкие оценки прослушивают. <b>Влияние сотрудника:</b> знать регламенты, быть вежливым, понятно объяснять.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">Результативность — AHT</div>
+            <div><b>Average Handle Time</b> — среднее время обработки одного обращения: разговор + постобработка (заявка, поиск информации). Чем лучше знания, тем быстрее решение без потери качества. <b>Влияние сотрудника:</b> уверенные действия по схеме без лишних уточнений.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-dashed border-[var(--warning)] space-y-1">
+            <div class="font-bold text-[var(--warning)]">Бонус (не в KPI) — FLR</div>
+            <div><b>First Line Resolution</b> — доля вопросов, решённых в первой точке контакта без создания СЗ. Руководители смотрят этот показатель дополнительно.</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <b>3 правила, влияющие на KPI:</b> 1) не опаздывай · 2) изучай информацию и регламенты · 3) будь вежлив с клиентом.
+        </div>
+      </div>
+
+      <!-- 2. PPPoE / DHCP transfer -->
+      <div class="bg-[var(--card)] border-2 border-[var(--success)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--success)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
+          <h2 class="text-sm font-bold">Передача PPPoE и DHCP opt.82: кто → кому → что</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-[var(--primary)] bg-[var(--content)] p-3 space-y-2">
+            <div class="font-bold text-sm text-[var(--primary)]">📡 PPPoE — 5 пакетов (логин и пароль в роутере)</div>
+            <div class="space-y-1.5 leading-relaxed">
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">1. PADI «поди»</b> · <b>Клиент → всем в сети</b>: широковещательный запрос, свой MAC в пакете, MAC получателя не указан — ищем BRAS.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--success)]">2. PADO «подо»</b> · <b>BRAS → клиенту</b>: адресный ответ, в нём MAC BRAS и имя службы.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">3. PADR «падр»</b> · <b>Клиент → BRAS</b>: логин и пароль, запрос доступа в интернет.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--success)]">4. PADS «падс»</b> · <b>BRAS → клиенту</b>: проверка данных в БД, уникальный Session ID + сетевые параметры → интернет работает.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--warning)]">5. PADT «падт»</b> · <b>Клиент ↔ BRAS</b>: завершение сессии по инициативе любой из сторон.</div>
+            </div>
+            <div class="pt-1 border-t border-[var(--border)]">Мнемоника: <code>PADI → PADO → PADR → PADS → PADT</code> (найди → ответил → данные → сессия → пока).</div>
+          </div>
+          <div class="rounded-xl border border-[var(--success)] bg-[var(--content)] p-3 space-y-2">
+            <div class="font-bold text-sm text-[var(--success)]">🔌 DHCP opt.82 (IPoE) — 4 шага (логин в роутер НЕ вводится)</div>
+            <div class="space-y-1.5 leading-relaxed">
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">Шаг 1</b> · <b>Клиент → коммутатор ДШ</b>: устройство с <code>Dynamic IP / DHCP</code> отправляет запрос со своим MAC-адресом.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">Шаг 2 (Option 82)</b> · <b>Коммутатор → БД / BRAS</b>: добавляет к запросу <b>свой MAC и номер порта</b>, к которому подключён клиент.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><b class="text-[var(--primary)]">Шаг 3</b> · <b>БД / BRAS</b>: сверяет три поля — <b>MAC клиента + MAC коммутатора + номер порта</b>.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--success)]"><b class="text-[var(--success)]">Шаг 4А — совпало</b> · <b>BRAS → клиенту</b>: белый IP и полный доступ, вводить ничего не нужно.</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)]"><b class="text-[var(--warning)]">Шаг 4Б — данных нет / новый роутер</b> · <b>BRAS → клиенту</b>: серый IP <code>172.x.x.x</code> и redirect только на <code>start.dom.ru</code>; клиент вводит номер договора и пароль. После окончания таймера ждём <b>45 секунд</b> и проверяем сессию, затем перезагружаем роутер.</div>
+            </div>
+            <div class="pt-1 border-t border-[var(--border)]">Проверка на опросе: <b>5 пакетов PPPoE</b> и <b>3 поля DHCP opt.82</b>.</div>
+          </div>
+        </div>
+
+        <!-- Client types by color -->
+        <div class="pt-1 border-t border-[var(--border)] space-y-2">
+          <div class="font-bold text-sm">Типы клиентов по цветам (типология Тома Шрайтера)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-red-500"><b>🔴 Красный — явный лидер</b>: уверен, ориентирован на результат, хочет fastest решения. <i>Цитаты:</i> «У меня не работает интернет, почините мне». <b>Как общаться:</b> чётко, уверенно, без лишней воды и оправданий.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-blue-500"><b>🔵 Синий — открытый и эмоциональный</b>: любит общение, внимание быстро возникает и быстро угасает. <i>Цитаты:</i> «Добрый день, не переживайте, не торопитесь... Как у вас дела?». <b>Как общаться:</b> дружелюбно, но мягко возвращать к шагам диагностики (держи AHT).</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-green-500"><b>🟢 Зелёный — логичный и рациональный</b>: вдумчивый, практичный, просчитывает последствия. <i>Цитаты:</i> «Что эта команда делает? Что за сайт вы просите открыть?». <b>Как общаться:</b> объяснять логику действий точно и аргументированно.</div>
+            <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-yellow-500"><b>🟡 Жёлтый — мягкий и учтивый</b>: ждёт внимания и эмоций; часто неуверенный, возрастной пользователь. <i>Цитаты:</i> «Здравствуйте, у меня сегодня в 10 часов интернет не работает. Вызовите, пожалуйста, техника». <b>Как общаться:</b> максимально спокойно, просто, пошагово, с заботой.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Branch from the four PDF schemes -->
+      <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[var(--warning)] text-[#082f49] text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
+          <h2 class="text-sm font-bold">Ветка диагностики по 4 схемам: что, когда, на что смотреть</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[720px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Жалоба — когда открывать</th>
+                <th class="py-2 pr-3">Первый шаг</th>
+                <th class="py-2 pr-3">На что смотреть</th>
+                <th class="py-2">Куда уходит</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Низкая скорость (DHCP opt.82) — <a class="text-[var(--link)] underline" href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
+                <td class="py-2 pr-3">Профиль сессии, атрибуты, свойства ТП; запуск EQM; проверить пинг коммутатора</td>
+                <td class="py-2 pr-3">Скорость согласования и Duplex порта, дельта ошибок, ICMP-потери до ya.ru, Port flop check, TCP/IP на ПК, 100+ по ТП, схема подключения, Wi-Fi 5 ГГц и уровень сигнала, VPN</td>
+                <td class="py-2">СЗ на СИ / ААО; РМ аварии; закрытое обращение; перенастройка роутера</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Нет интернета, DHCP opt.82 — <a class="text-[var(--link)] underline" href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
+                <td class="py-2 pr-3">Аварии/ограничения → ребут → диагностика в ВЕБ АРМ → Admin/Oper status</td>
+                <td class="py-2 pr-3">Индикация и линк на роутере, целостность кабеля, схема подключения, MAC за портом, скорость/Duplex/дельта, лог <code>Reject due ban PPPoE</code>, локаут, «Неавторизованные сессии IPoE», <code>start.dom.ru</code> + 45 сек, настройка <code>Dynamic IP</code></td>
+                <td class="py-2">СЗ на СИ / ДИ (ААО); РМ аварии; «Перевести на PPPoE»; основная стажировка</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Нет интернета, PPPoE — <a class="text-[var(--link)] underline" href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
+                <td class="py-2 pr-3">Аварии/ограничения → ребут → Admin/Oper status → проверка сессии (если есть — убить сессию и ребут)</td>
+                <td class="py-2 pr-3">Indication и линк, MAC за портом, скорость/Duplex/дельта; <code>Reject due ban PPPoE</code>; локаут; неавторизованные сессии; <code>start.dom.ru</code>; лог «Неверный пароль»; ЧС IPoE; сессии соседей (одновременно или в разное время)</td>
+                <td class="py-2">СЗ на СИ / ДИ (ААО); РМ аварии; перевести на PPPoE; ввести корректный пароль; исключить из ЧС; привязка MAC</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Частые разрывы — <a class="text-[var(--link)] underline" href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a></td>
+                <td class="py-2 pr-3">Целостность/плотность кабеля → EQM → история сессий</td>
+                <td class="py-2 pr-3">Причина завершения, количество разрывов за 24 ч (3+), Port flop check (минус ребуты), сессии соседей, Storm Control, <code>scheduled PoD</code>, <code>Dos detected</code>, <code>Check double sessions</code>, интервалы 600 сек, точка доступа, МАС-адреса, Wi-Fi-сигнал</td>
+                <td class="py-2">СЗ на СИ / ААО; платный сервис; информирование клиента (разрыв через приложение/Веб-АРМ, ДЗ, неактивированный тариф)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
+          <summary class="font-semibold cursor-pointer select-none">📋 Памятка: причины завершения сессий (что означает каждая запись)</summary>
+          <div class="overflow-x-auto mt-2">
+            <table class="w-full text-xs border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]"><th class="py-2 pr-3">Причина</th><th class="py-2">Что означает</th></tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr><td class="py-2 pr-3 font-semibold">User-Request</td><td class="py-2">Разрыв по инициативе клиента или его роутера. Клиент нажал кнопку, выключил роутер через веб-интерфейс или приложение, либо сработала ночная перезагрузка по расписанию. Роутер сам сообщает оборудованию, что выключается. Это не физическая авария. Если таких разрывов много, сверяем их с port flap-ами и спрашиваем клиента, перезагружал ли он роутер.</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">Lost-Carrier</td><td class="py-2">Потеря физического сигнала, без штатного выключения. Причины: отключили свет, выдернули или перебили кабель, скачок напряжения. Это сервисная заявка, разбирается сервисный инженер.</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">Session-Timeout</td><td class="py-2">Сессия закрыта по таймауту. Часто так бывает при ограничении доступа: долг, неактивированный тариф. Тогда клиент получает редирект и серый IP 172.х, чтобы пополнить счёт. Признак: разрывы идут через равные или закономерные интервалы (например, около 600 секунд, 3 раза за сутки). Также идёт сервисная заявка.</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">Nas-Request</td><td class="py-2">Принудительный обрыв со стороны оборудования доступа (BRAS/NAS). Удаленно исправить нельзя, поэтому вызываем технического специалиста. Точную причину в обсуждении назвали неуверенно.</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">Chop-Monthly</td><td class="py-2">Системный профилактический разрыв. Бывает каждую ночь на 1-е число, в 00:00, чтобы счётчик сессий не набирал до миллионов секунд. Это норма, в расчёт его не берём.</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">Admin-Reset</td><td class="py-2">Сессию сбросили мы: оборудование или сотрудники через веб-интерфейс (в обсуждении упомянут schedule-pod). Вместе с записью в логе это значит, что всё в порядке, и разрыв не учитываем. Если записей в логе меньше, чем разрывов, дальше проверяем точку доступа в истории сессий.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <!-- ==================== TAB 0: MUST KNOW FOR EXAM ==================== -->
-    <section id="panel-mustknow" class="space-y-4">
+    <section id="panel-mustknow" class="hidden space-y-4">
 
       <!-- Nano Banana Infographics Showcase -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
@@ -184,92 +331,11 @@
           </p>
         </div>
 
-        <!-- Detailed "Who -> To Whom -> What" Breakdown for BOTH Protocols -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1 text-xs">
-          <!-- PPPoE Detailed -->
-          <div class="rounded-xl border border-[var(--primary)] bg-[var(--content)] p-3.5 space-y-2">
-            <div class="font-bold text-sm text-[var(--primary)]">📡 PPPoE по шагам: Кто → Кому → Что отправляет</div>
-            <div class="space-y-1.5 leading-relaxed">
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--primary)]">1. PADI</span>
-                  <span>Клиент ──▶ Всем (поиск BRAS)</span>
-                </div>
-                <div class="mt-0.5">Широковещательный пакет: клиент шлёт <b>свой MAC</b> (MAC получателя пустой), чтобы найти сервер <b>BRAS</b>.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--success)]">2. PADO</span>
-                  <span>BRAS ──▶ Клиенту</span>
-                </div>
-                <div class="mt-0.5">Адресный ответ: BRAS отдаёт клиенту <b>свой MAC-адрес</b> и <b>имя предоставляемой службы</b>.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--primary)]">3. PADR</span>
-                  <span>Клиент ──▶ BRAS</span>
-                </div>
-                <div class="mt-0.5">Клиент отправляет BRAS свои <b>логин и пароль</b> и запрашивает доступ в интернет.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--success)]">4. PADS</span>
-                  <span>BRAS ──▶ Клиенту</span>
-                </div>
-                <div class="mt-0.5">BRAS сверяет логин/пароль с БД и выдаёт клиенту <b>Session ID + сетевые параметры</b>. Интернет работает!</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--warning)]">5. PADT</span>
-                  <span>Клиент ◀──▶ BRAS</span>
-                </div>
-                <div class="mt-0.5">Любая из сторон отправляет пакет для <b>завершения сессии</b>.</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- DHCP opt.82 Detailed -->
-          <div class="rounded-xl border border-[var(--success)] bg-[var(--content)] p-3.5 space-y-2">
-            <div class="font-bold text-sm text-[var(--success)]">🔌 DHCP opt.82 (IPoE) по шагам: Кто → Кому → Что отправляет</div>
-            <div class="space-y-1.5 leading-relaxed">
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--primary)]">Шаг 1</span>
-                  <span>Клиент ──▶ Коммутатор (ДШ)</span>
-                </div>
-                <div class="mt-0.5">Роутер/ПК (стоит <code>Dynamic IP</code>) шлёт в сеть запрос со <b>своим MAC-адресом</b>.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--primary)]">Шаг 2 (Option 82)</span>
-                  <span>Коммутатор ──▶ БД / BRAS</span>
-                </div>
-                <div class="mt-0.5">Коммутатор перехватывает запрос и <b>добавляет к нему свой MAC-адрес + номер порта</b> клиента.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--primary)]">Шаг 3</span>
-                  <span>БД / BRAS (сверка)</span>
-                </div>
-                <div class="mt-0.5">БД проверяет связку из 3 параметров: <b>MAC клиента + MAC коммутатора + № порта</b>.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--success)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--success)]">Шаг 4А (Совпало)</span>
-                  <span>BRAS ──▶ Клиенту</span>
-                </div>
-                <div class="mt-0.5">BRAS выдаёт <b>белый IP-адрес</b> → интернет работает автоматически.</div>
-              </div>
-              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--warning)]">
-                <div class="flex items-center justify-between gap-2 font-bold">
-                  <span class="text-[var(--warning)]">Шаг 4Б (Нет в БД / новый роутер)</span>
-                  <span>BRAS ──▶ Клиенту</span>
-                </div>
-                <div class="mt-0.5">BRAS выдаёт <b>серый IP <code>172.x.x.x</code> (redirect)</b> → доступ только на <code>start.dom.ru</code> (вводим <b>номер договора и пароль</b>).</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Compact pointer: the full step-by-step breakdown lives in "Главные конспекты" (single source of truth) -->
+        <button id="goto-protocol-conspect" class="w-full text-left p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--content)] text-xs hover:border-[var(--primary)] transition cursor-pointer">
+          <span class="font-bold text-[var(--primary)]">📡🔌 PPPoE и DHCP opt.82 по шагам: кто → кому → что отправляет</span>
+          <span class="block mt-1 text-[var(--muted-foreground)]">Полный разбор (5 пакетов <code>PADI→PADO→PADR→PADS→PADT</code> + 4 шага DHCP opt.82) вынесен во вкладку <b>«Главные конспекты»</b>, чтобы не дублировать одну и ту же информацию. Нажми, чтобы перейти →</span>
+        </button>
       </div>
 
       <!-- Callouts: EQM & PM -->
@@ -374,7 +440,7 @@
           </div>
           <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
             <div class="font-bold text-[var(--primary)]">📊 KPI + FLR + Проверка IP на ПК</div>
-            <div>• <b>KPI:</b> <code>AHT</code> (время), <code>ГОК</code> (бизнес-процессы), <code>CSAT</code> (оценки), <code>SL</code> (95/40). <b>FLR</b> — решено с 1-го звонка без СЗ.</div>
+            <div>• <b>KPI:</b> <code>SL</code> (доступность 95/40), <code>ГОК + CSAT</code> (качество), <code>AHT</code> (время). Полный разбор — во вкладке «Главные конспекты». <b>FLR</b> — решено с 1-го звонка без СЗ.</div>
             <div>• <b>Выдача IP на ПК:</b> в Сведениях подключения должен быть <b>Шлюз по умолчанию IPv4</b>.</div>
           </div>
         </div>
@@ -1018,6 +1084,7 @@
     // ==================== MAIN TABS ====================
     const tabBtns = document.querySelectorAll('#main-tabs [role="tab"]');
     const panels = {
+      notes: document.getElementById('panel-notes'),
       mustknow: document.getElementById('panel-mustknow'),
       visuals: document.getElementById('panel-visuals'),
       wizard: document.getElementById('panel-wizard'),
@@ -1026,13 +1093,15 @@
       cards: document.getElementById('panel-cards'),
       quiz: document.getElementById('panel-quiz')
     };
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
-        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== target));
-      });
-    });
+    function activateTab(target) {
+      const btn = document.querySelector(`#main-tabs [data-tab="${target}"]`);
+      if (!btn) return;
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== target));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+    document.getElementById('goto-protocol-conspect').addEventListener('click', () => activateTab('notes'));
 
     // ==================== TAB 1: SVG NETWORK + PROTOCOLS ====================
     const NET_INFO = {
