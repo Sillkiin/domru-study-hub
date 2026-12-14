@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>Дом.ру · Конспекты и тренажёр</title>
   <link rel="stylesheet" href="./assets/site.css">
   <style>
     :root {
+      color-scheme: dark;
       /* Telegram-like calm dark palette (no harsh pure black) */
       --background: #0e1621;
       --card: #17212b;
@@ -22,6 +24,7 @@
       --link: #7ab0e0;
     }
     html.light {
+      color-scheme: light;
       /* Neutral light palette, close to desktop grey */
       --background: #e6e8ea;
       --card: #f5f6f7;
@@ -134,6 +137,12 @@ html.light #connection{--dh:#12654f;--pp:#225697}
 #connection #practice-branch{color:var(--background);background:var(--accent);border-radius:8px;padding:10px 14px}
 #diagnose{scroll-margin:12px}
 #pdf-embed-wrap>div{flex-wrap:wrap}
+/* Authentic EQM & WebARM color badges (matching real EQM screenshots in both dark & light themes) */
+.eqm-cell-green{background:#15803d;color:#ffffff;padding:2px 8px;border-radius:4px;font-weight:700}
+.eqm-cell-red{background:#dc2626;color:#ffffff;padding:2px 8px;border-radius:4px;font-weight:700}
+.eqm-cell-yellow{background:#facc15;color:#111827;padding:2px 8px;border-radius:4px;font-weight:700}
+.webarm-btn-orange{background:#f59e0b;color:#111827;padding:3px 8px;border-radius:5px;font-weight:600;font-size:12px;display:inline-block}
+.webarm-btn-gray{background:var(--card);color:var(--foreground);border:1px solid var(--border);padding:3px 8px;border-radius:5px;font-size:12px;display:inline-block}
 @media(max-width:680px){
  .wire{display:grid;grid-template-columns:1fr;text-align:center;gap:1px;padding:7px}
  .wire span:before{content:'↓ '}
@@ -155,18 +164,20 @@ html.light #connection{--dh:#12654f;--pp:#225697}
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Дом.ру · Техподдержка</span>
-            <h1 class="text-base sm:text-lg font-bold tracking-tight">Конспекты и тренажёр</h1>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Конспекты и тренажёр (Дни 1–3)</h1>
           </div>
-
         </div>
         <button id="theme-toggle" class="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer shrink-0">
           ☀️ Светлая тема
         </button>
       </div>
-
-
-
-
+      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)]">
+        <a href="./docs/router_dhcp_opt82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">📄 DHCP opt.82 ↗</a>
+        <a href="./docs/router_pppoe.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">📄 PPPoE ↗</a>
+        <a href="./docs/frequent_disconnects.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--warning)] transition">📄 Разрывы ↗</a>
+        <a href="./docs/low_speed_dhcp82.pdf" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--success)] transition">📄 Низкая скорость ↗</a>
+        <a href="https://eqm.dom-stp.ru/eqm" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition">🖥️ Стенд EQM ↗</a>
+      </div>
     </header>
 
     <!-- Main Navigation -->
@@ -436,11 +447,11 @@ EQM и ВебАРМ
             <div class="py-2"><b class="text-[var(--primary)]">4. Скорость согласования порта</b> — максимальная физическая скорость работы, с которой согласовались устройство клиента и коммутатор. <span class="font-semibold text-[var(--success)]">Норма: 100 или 1000.</span></div>
             <div class="py-2"><b class="text-[var(--primary)]">5. Duplex порта</b> — режим работы: одновременная передача в обе стороны (<code>Full-Duplex</code>) или поочерёдная (<code>Half-Duplex</code>). <span class="font-semibold text-[var(--success)]">Норма: только Full.</span></div>
             <div class="py-2"><b class="text-[var(--primary)]">6. Дельта ошибок порта</b> — значение, показывающее наличие/отсутствие роста входящих/исходящих ошибок с клиентского порта. <span class="font-semibold text-[var(--success)]">Норма: 0.</span></div>
-          <div><b>7. Port Flop Check</b> — сколько раз пропадал линк. Сопоставь со временем перезагрузок роутера.</div>
-          <div><b>8. Storm Control</b> — число зафиксированных сетевых штормов. Проверь, нет ли петли между двумя LAN-портами.</div>
-          <div><b>9. ICMP</b> — протокол служебных сообщений. Команда ping помогает проверить доступность узла и потери пакетов. Роутер может не отвечать из-за настроек.</div>
-          <div><b>10. TCP/IP</b> — в свойствах сетевого подключения проверь IP-адрес, маску, шлюз и DNS. СК означает сетевую карту, ТП — тарифный план.</div>
-          <div><b>11. WAN и LAN</b> — вход от провайдера и порты локальной сети. MAC — аппаратный адрес сетевого интерфейса. WAN MAC роутера может отличаться от адреса Wi-Fi.</div>
+            <div class="py-2"><b class="text-[var(--primary)]">7. Port Flop Check</b> — сколько раз пропадал линк (упал+поднялся = +1). Формула: <code>флапы − перезагрузки клиента ≥ 3</code> → сверка времени → СЗ на СИ.</div>
+            <div class="py-2"><b class="text-[var(--primary)]">8. Storm Control</b> — число зафиксированных сетевых штормов. Проверь, нет ли петли между двумя LAN-портами (<code>LAN ↔ LAN</code>).</div>
+            <div class="py-2"><b class="text-[var(--primary)]">9. ICMP</b> — протокол служебных сообщений. Пинг IP коммутатора: <b>потери &gt;10% → СЗ на ААО</b>. В <code>Test.exe</code>: 100% потерь = узел закрыт для ICMP (не ошибка).</div>
+            <div class="py-2"><b class="text-[var(--primary)]">10. TCP/IP</b> — в свойствах сетевого подключения проверь IP-адрес, маску, <b>шлюз по умолчанию IPv4</b> и DNS. СК — сетевая карта, ТП — тарифный план.</div>
+            <div class="py-2"><b class="text-[var(--primary)]">11. WAN и LAN</b> — вход от провайдера и порты локальной сети. MAC — аппаратный адрес интерфейса. 4 места поиска MAC: история сессий/EQM, наклейка роутера, свойства Wi-Fi, веб-интерфейс.</div>
           </div>
         </div>
 
@@ -627,12 +638,30 @@ EQM и ВебАРМ
           <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
             <summary class="font-semibold cursor-pointer select-none">🌐 Веб-интерфейс не открывается</summary>
             <ol class="list-decimal pl-4 mt-2 space-y-1">
-              <li>Перезагрузить роутер.</li>
+              <li>Перезагрузить роутер (вынуть БП, НЕ Reset!).</li>
               <li>Проверить схему: нет ли петли <code>LAN ↔ LAN</code>.</li>
-              <li>Открыть с другого устройства.</li>
+              <li>Открыть с другого устройства (интернет не нужен).</li>
               <li>Проверить выдачу IP (есть ли <b>Шлюз по умолчанию IPv4</b>).</li>
-<li>Сброс к заводским настройкам удаляет конфигурацию. Перед сбросом согласуй его с клиентом и убедись, что есть данные для повторной настройки.</li>
+              <li>Сброс к ЗУ согласовать с клиентом (удаляет настройки).</li>
               <li>Не открылся → <b>Тип собственности роутера</b>.</li>
+            </ol>
+          </details>
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
+            <summary class="font-semibold cursor-pointer select-none">📉 Быстрый ход: Частые разрывы</summary>
+            <ol class="list-decimal pl-4 mt-2 space-y-1">
+              <li>Кабель/плотность → EQM (дельта &gt; 0 / 10 / Half → <b>СИ</b>).</li>
+              <li>Соседи (совпадают по времени → <b>ААО</b>).</li>
+              <li>История за <b>24ч</b> (порог <b>≥3</b> с одной причиной): <code>Lost-Carrier</code> → СИ; <code>User-Request</code> → <code>Port Flop − ребуты</code>; <code>Timeout 600с</code> → профиль; <code>Admin-Reset</code> → <code>scheduled PoD</code> / 3 сценария ТД+MAC.</li>
+              <li>&lt;3 разрывов → Wi-Fi (сигнал, 2.4/5 ГГц, помехи) → перенастройка.</li>
+            </ol>
+          </details>
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
+            <summary class="font-semibold cursor-pointer select-none">🚀 Быстрый ход: Низкая скорость</summary>
+            <ol class="list-decimal pl-4 mt-2 space-y-1">
+              <li>Профиль = ТП? → EQM (дельта &gt; 0 → <b>СИ</b>).</li>
+              <li>ТП <b>100+</b>: порт <code>1000 Full</code>, магистраль <code>1000</code>, заявка 100+ (8 жил), тест <code>WAN→LAN</code>.</li>
+              <li>Пинг IP ДШ (<b>&gt;10% → ААО</b>) → отключить <b>VPN</b>.</li>
+              <li>Wi-Fi: 5 ГГц, правило <b>1/2–1/3</b>. Есть ПК → <b><code>Test.exe</code></b> (0–5% → <code>iperf</code>; 5–99% → роутер/<code>ST</code>/ААО; 100% = не ошибка).</li>
             </ol>
           </details>
         </div>
@@ -656,9 +685,10 @@ EQM и ВебАРМ
           <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2.5 text-xs">
             <div class="font-bold">Переключатели стенда (как в EQM)</div>
             <label class="block">
-              <span class="text-[var(--muted-foreground)]">Протокол клиента</span>
+              <span class="text-[var(--muted-foreground)]">Протокол / Тариф клиента</span>
               <select id="eqm-proto" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
-                <option value="dhcp">DHCP opt.82</option>
+                <option value="dhcp">DHCP opt.82 (до 100 Мбит/с)</option>
+                <option value="dhcp100plus">DHCP opt.82 (тариф 100+ Мбит/с)</option>
                 <option value="pppoe">PPPoE</option>
               </select>
             </label>
@@ -678,24 +708,28 @@ EQM и ВебАРМ
                 <option value="client">Есть MAC клиента (50-C7-BF-BB-24-56)</option>
                 <option value="none">Нет MAC адреса (NO)</option>
                 <option value="multi">Несколько MAC адресов</option>
-                <option value="foreign">Чужой MAC</option>
+                <option value="foreign">Чужой MAC (красный)</option>
               </select>
             </label>
             <label class="block">
               <span class="text-[var(--muted-foreground)]">Скорость и Duplex порта</span>
               <select id="eqm-speed" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
-                <option value="100_fd">100 FD (норма)</option>
-                <option value="1000_fd">1000 FD (норма)</option>
-                <option value="100_hd">100 HD (отклонение!)</option>
-                <option value="10_fd">10 FD (отклонение!)</option>
-                <option value="10_hd">10 HD (отклонение!)</option>
+                <option value="100_fd">100 Full-Duplex</option>
+                <option value="1000_fd">1000 Full-Duplex</option>
+                <option value="100_hd">100 Half-Duplex (отклонение!)</option>
+                <option value="10_fd">10 Full-Duplex (отклонение!)</option>
+                <option value="10_hd">10 Half-Duplex (отклонение!)</option>
               </select>
             </label>
             <label class="block">
-              <span class="text-[var(--muted-foreground)]">Ошибки за портом (Дельта)</span>
+              <span class="text-[var(--muted-foreground)]">Ошибки / Storm / Flop / Пинг ДШ</span>
               <select id="eqm-delta" class="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1.5">
-                <option value="0">Нет ошибок (дельта=0)</option>
-                <option value="grow">Копятся ошибки (дельта=65 / 7)</option>
+                <option value="0">Норма (дельта=0, Storm=0, Flop=1, 0% потерь)</option>
+                <option value="grow">Копятся ошибки (478, дельта=65 / 7)</option>
+                <option value="storm">Storm Control = 4 (сетевой шторм / петля!)</option>
+                <option value="flop">Port Flop Check = 9 (при 1 ребуте клиента)</option>
+                <option value="loss">Опрос IP коммутатора: 15% потерь (&gt;10%)</option>
+                <option value="trunk100">Магистральный порт = 100 Мбит/с (при 100+)</option>
               </select>
             </label>
             <div class="pt-1 flex gap-2">
@@ -708,11 +742,11 @@ EQM и ВебАРМ
           <div class="lg:col-span-8 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
-                <div class="font-bold mb-1.5 pb-1 border-b border-[var(--border)]">Коммутатор и порт (1-й день)</div>
+                <div class="font-bold mb-1.5 pb-1 border-b border-[var(--border)]">Коммутатор и порт</div>
                 <div id="eqm-table-left" class="divide-y divide-[var(--border)]"></div>
               </div>
               <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3">
-                <div class="font-bold mb-1.5 pb-1 border-b border-[var(--border)]">Линия, ошибки, соседи</div>
+                <div class="font-bold mb-1.5 pb-1 border-b border-[var(--border)]">Линия, ошибки, нагрузка, соседи</div>
                 <div id="eqm-table-right" class="divide-y divide-[var(--border)]"></div>
               </div>
             </div>
@@ -721,13 +755,29 @@ EQM и ВебАРМ
         </div>
 
         <div id="eqm-sub-session" class="hidden space-y-3 text-xs">
-          <div class="flex flex-wrap gap-2 items-center">
-            <span class="font-semibold">Сценарий сессии:</span>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 flex flex-wrap gap-1.5 items-center">
+            <span class="text-[var(--muted-foreground)] font-semibold mr-1">Кнопки ВебАРМ (цвета как в оригинале):</span>
+            <span class="webarm-btn-orange">Найти сессию</span>
+            <span class="webarm-btn-gray">Показать сессии за период</span>
+            <span class="webarm-btn-orange">Отключить сессию</span>
+            <span class="webarm-btn-orange">Установить MAC/VLAN</span>
+            <span class="webarm-btn-orange">Не авторизованные сессии IPoE</span>
+            <span class="webarm-btn-gray">Лог ошибок</span>
+            <span class="webarm-btn-gray">Проверка/чистка локаута</span>
+            <span class="webarm-btn-gray">Перевод на PPPoE</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="font-semibold">Сценарий сессии / причины:</span>
             <button data-sess="active" class="sess-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Активная сессия</button>
             <button data-sess="none" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Нет сессии</button>
-            <button data-sess="redirect" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Закрытый доступ (172 + redirect)</button>
-            <button data-sess="ban" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Лог: Reject due ban PPPoE</button>
-            <button data-sess="unauth" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Неавторизованные IPoE</button>
+            <button data-sess="redirect" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">172.x + redirect</button>
+            <button data-sess="ban" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Reject due ban PPPoE</button>
+            <button data-sess="unauth" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Неавториз. IPoE</button>
+            <button data-sess="lost" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Lost-Carrier</button>
+            <button data-sess="timeout" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Session-Timeout</button>
+            <button data-sess="userreq" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">User-Request</button>
+            <button data-sess="adminreset" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Admin-Reset (3 сценария)</button>
+            <button data-sess="chop" class="sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Chop-Monthly</button>
           </div>
           <div id="eqm-session-view" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 leading-relaxed"></div>
         </div>
@@ -921,7 +971,23 @@ EQM и ВебАРМ
             <div class="italic text-[var(--muted-foreground)]">«Я вас сейчас переключу на старшего специалиста, оставайтесь, пожалуйста, на линии до соединения».</div>
           </div>
           <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
-            <span class="text-[var(--warning)] font-semibold">Запрет упоминания РКН:</span> говорим <i>«сложности с регулированием работы иностранных онлайн-сервисов»</i>.
+            <span class="text-[var(--warning)] font-semibold">РМ по VPN / YouTube / ТСПУ:</span> <i>«По вопросам ограничения иностранных ресурсов на территории РФ, а также по сервисам их обхода, таким как VPN, мы консультацию предоставить, к сожалению, не можем».</i>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-bold">«Особые клиенты», агрессия и табу на линии</h3>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)] space-y-1">
+            <div class="font-bold text-[var(--error)]">Красная плашка «Особый клиент»</div>
+            <div><b>НЕ консультируем</b> — сразу информируем и переводим на <b>персонального менеджера</b> (даже если клиент просит не переводить).</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div><b>Мат «в воздух»:</b> не принимаем на свой счёт, спокойно идём по схеме.</div>
+            <div><b>Личные оскорбления / цикличность:</b> 1–2 предупреждения → РМ: <i>«Наш с вами диалог не клеится. С вами свяжутся старшие специалисты. Всего доброго»</i> → завершаем звонок.</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="font-bold text-[var(--warning)]">Запрещено (вычет ГОК):</div>
+            <div>• Отправлять в подъезд/щиток · Озвучивать «длину линии» · Спрашивать «Что у вас случилось?» · Забывать предупредить о платных работах в квартире при СЗ.</div>
           </div>
         </div>
 
@@ -988,13 +1054,16 @@ EQM и ВебАРМ
 
     <!-- ==================== TAB 6: QUIZ ==================== -->
     <section id="panel-quiz" class="hidden space-y-4">
-        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">          <div class="pt-1 border-t border-[var(--border)] font-semibold">Чек-лист ДЗ:</div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">          <div class="pt-1 border-t border-[var(--border)] font-semibold">Чек-лист готовности к опросу и ролёвке (Дни 1–3):</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw1" /> 1. Блок-схемы PPPoE / DHCP</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw2" /> 2. Термины EQM и аббревиатуры</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw3" /> 3. Локаут, ЧС IPoE, Проверка линка</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw4" /> 4. Видео от РГ («Добро пожаловать»)</label>
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw5" /> 5. KPI (SL, AHT, ГОК, CSAT) + FCR и FLR + 8 кейсов</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw1" /> 1. 4 PDF-схемы (PPPoE, DHCP, Разрывы, Скорость)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw2" /> 2. 5 пакетов PPPoE (PADI→PADT) и 4 шага DHCP opt.82</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw3" /> 3. Термины EQM, Port Flop, Storm Control, Дельта</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw4" /> 4. Причины разрывов + 3 сценария Admin-Reset</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw5" /> 5. Тарифы 100+, правило 1/2–1/3, Wi-Fi 2.4/5, Test.exe</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw6" /> 6. Movix Pro (синий экран, 9-8-1), Windows 10, SMS</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw7" /> 7. Видео о компании, Шрайтер, «Особые клиенты», табу</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="hw-check accent-[var(--primary)]" data-id="hw8" /> 8. KPI, ГОК (100 б.), «Ачивер», перерывы и 8 кейсов ДЗ</label>
           </div>
         </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
@@ -1325,45 +1394,55 @@ EQM и ВебАРМ
       const delta = document.getElementById('eqm-delta').value;
       const isUpUp = status === 'up_up';
       const badSpeed = ['100_hd', '10_fd', '10_hd'].includes(speed);
+      const mismatch100plus = proto === 'dhcp100plus' && speed === '100_fd';
+      const adminVal = status === 'down_down' ? 'Down' : (status === 'no_eqm' || status === 'no_ping' ? '—' : 'Up');
+      const operVal = (status === 'up_down' || status === 'down_down') ? 'Down' : (status === 'no_eqm' || status === 'no_ping' ? '—' : 'Up');
       const leftRows = [
-        ['Опрос коммутатора', status === 'no_ping' ? 'Не выполнен пинг' : (status === 'no_eqm' ? 'Ошибка EQM' : 'OK'), status === 'no_ping' || status === 'no_eqm'],
-        ['Admin статус', status === 'down_down' ? 'Down' : (status === 'no_eqm' || status === 'no_ping' ? '—' : 'Up'), status === 'down_down'],
-        ['Oper статус', (status === 'up_down' || status === 'down_down') ? 'Down' : (status === 'no_eqm' || status === 'no_ping' ? '—' : 'Up'), status === 'up_down' || status === 'down_down'],
-        ['Коммутатор', 'D-Link DES-1228/ME (Упр.)', false],
-        ['MAC коммутатора', '34:08:04:9E:69:C5', false],
-        ['Номер порта', '9', false],
-        ['MAC за портом', !isUpUp ? 'NO' : (mac === 'client' ? '50-C7-BF-BB-24-56' : mac === 'none' ? 'NO' : mac === 'multi' ? 'NO + 3 MAC (70-4D...)' : 'AA-11-22-33-44-55 (чужой)'), !isUpUp || mac !== 'client'],
-        ['Скорость / duplex', !isUpUp ? '—' : speed.replace('_', ' / ').replace('fd', 'Full-Duplex').replace('hd', 'Half-Duplex'), isUpUp && badSpeed]
+        ['Опрос коммутатора', status === 'no_ping' ? 'Не выполнен пинг' : (status === 'no_eqm' ? 'Ошибка EQM' : (delta === 'loss' ? 'OK (15% потерь!)' : 'OK (0% потерь)')), (status === 'no_ping' || status === 'no_eqm' || delta === 'loss') ? 'red' : ''],
+        ['Admin статус', adminVal, adminVal === 'Up' ? 'green' : (adminVal === 'Down' ? 'red' : '')],
+        ['Oper статус', operVal, operVal === 'Up' ? 'green' : (operVal === 'Down' ? 'red' : '')],
+        ['Производитель', 'D-Link DES-1228/ME', ''],
+        ['MAC коммутатора', '34:08:04:9E:69:C5', ''],
+        ['Номер порта', '9', ''],
+        ['MAC за портом', !isUpUp ? 'NO' : (mac === 'client' ? '50-C7-BF-BB-24-56' : mac === 'none' ? 'NO' : mac === 'multi' ? '3 MAC (70-4D...)' : 'AA-11-22-33-44-55 (чужой)'), (!isUpUp || mac !== 'client') ? 'red' : ''],
+        ['Скорость / duplex', !isUpUp ? '—' : speed.replace('_', ' / ').replace('fd', 'Full-Duplex').replace('hd', 'Half-Duplex'), (isUpUp && (badSpeed || mismatch100plus)) ? 'red' : '']
       ];
       const rightRows = [
-        ['Длина линии', status === 'up_down' || status === 'down_down' ? 'Обрыв open-28; no-cable-0' : '56 м', status === 'up_down' || status === 'down_down'],
-        ['Исходящие ошибки', delta === '0' ? '0, дельта=0' : '478, дельта=65', isUpUp && delta === 'grow'],
-        ['Входящие ошибки', delta === '0' ? '0, дельта=0' : '514, дельта=7', isUpUp && delta === 'grow'],
-        ['Магистральный порт', '25 (1000 Full-Duplex)', false],
-        ['Port Flop / Storm / STP', '3 / 4 / 3 (2-й день)', false],
-        ['CPU load / Uptime', '3% / 3085 min', false],
-        ['Наличие MAC у соседей', 'OK', false],
-        ['Сессии у соседей', 'OK', false]
+        ['Port Flop Check', delta === 'flop' ? '9 (при 1 ребуте!)' : '1', (isUpUp && delta === 'flop') ? 'red' : ''],
+        ['Storm Control', delta === 'storm' ? '4 (ШТОРМ!)' : '0', (isUpUp && delta === 'storm') ? 'red' : ''],
+        ['Исходящие ошибки', delta === 'grow' ? '478, дельта=65' : '0, дельта=0', (isUpUp && delta === 'grow') ? 'red' : ''],
+        ['Входящие ошибки', delta === 'grow' ? '514, дельта=7' : '0, дельта=0', (isUpUp && delta === 'grow') ? 'red' : ''],
+        ['Магистральный порт', delta === 'trunk100' ? '25 (100 Full)' : '25 (1000 Full)', delta === 'trunk100' ? 'red' : ''],
+        ['Момент. нагрузка ДШ', '1.16', 'green'],
+        ['Недельная нагрузка ДШ', 'N/A', 'red'],
+        ['Разрывы у соседей', 'Lost-Carrier', 'yellow'],
+        ['Длина линии (не озвуч.!)', status === 'up_down' || status === 'down_down' ? 'open-28' : '56 м', '']
       ];
-      const fmt = rows => rows.map(([k, v, bad]) => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="text-[var(--muted-foreground)]">${k}</span><span class="font-mono font-semibold text-right ${bad ? 'text-[var(--error)]' : ''}">${v}</span></div>`).join('');
+      const clsMap = { green: 'eqm-cell-green', red: 'eqm-cell-red', yellow: 'eqm-cell-yellow', '': '' };
+      const fmt = rows => rows.map(([k, v, tone]) => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="text-[var(--muted-foreground)] shrink-0">${k}</span><span class="font-mono font-semibold text-right ${clsMap[tone] || ''}">${v}</span></div>`).join('');
       const unavailable = status === 'no_eqm' || status === 'no_ping';
       document.getElementById('eqm-table-left').innerHTML = fmt(unavailable ? leftRows.slice(0,1) : leftRows);
       document.getElementById('eqm-table-right').innerHTML = unavailable ? 'Показания недоступны' : fmt(rightRows);
       let t = '', d = '';
       if (status === 'no_ping') { t = '🔧 СЗ на СИ'; d = 'Не выполнен пинг коммутатора → сразу оформляем СЗ на СИ.'; }
       else if (status === 'down_down') { t = '🖥️ СЗ на ДИ (ААО)'; d = 'Admin Down / Oper Down → порт выключен программно → СЗ на ААО.'; }
-      else if (status === 'up_down') { t = '💡 Проверка индикации на роутере'; d = 'Есть индикация → кабель и схема → СЗ на СИ. Нет индикации → питание/розетка → тип собственности.'; }
-      else if (status === 'no_eqm') { t = '🔌 Ветка «Нет информации EQM»'; d = 'Кабель → индикация → схема → линк → лог Reject due ban PPPoE → локаут → start.dom.ru.'; }
-      else if (mac === 'multi') { t = '🔀 Несколько MAC за портом'; d = 'Проверяем схему (кабель в WAN?) → линк (нет → СЗ на СИ; есть → настройки роутера).'; }
-      else if (mac === 'foreign') { t = '🕵️ Чужой MAC за портом'; d = 'Отключаем кабель из WAN и смотрим реакцию Oper status. Есть → ветка MAC клиента. Нет → ветка Нет EQM.'; }
-      else if (badSpeed || delta === 'grow') { t = '⚠️ Отклонение по порту!'; d = 'Перезапускаем порт → переподключаем кабель → если осталось (как в Кейсе 8), создаём СЗ на СИ.'; }
-      else if (mac === 'none') { t = '❓ Нет MAC за портом'; d = 'Перезапуск порта → схема → кабель → тест WAN→LAN (нет MAC → СЗ на СИ; есть → перенастройка роутера).'; }
+      else if (status === 'up_down') { t = '💡 Проверка индикации и питания'; d = 'Есть индикация → кабель и схема → СЗ на СИ. Нет индикации → другая розетка/БП → тип собственности.'; }
+      else if (status === 'no_eqm') { t = '🔌 Ветка «Нет информации EQM»'; d = 'EQM и проверка сессий — разные программы! Кабель → индикация → схема → линк (WAN→LAN) → лог Reject → локаут → start.dom.ru.'; }
+      else if (delta === 'loss') { t = '🖥️ СЗ на ААО (Потери > 10% до ДШ)'; d = 'Опрос IP коммутатора показал 15% потерь (>10%) → СЗ на ААО.'; }
+      else if (delta === 'storm') { t = '🌪️ Storm Control > 0 (Сетевой шторм / Петля!)'; d = 'Клиент закольцевал кабель (LAN1 ↔ LAN2). Уточняем схему, убираем перемычку.'; }
+      else if (badSpeed || delta === 'grow') { t = '⚠️ Отклонение по порту (Дельта > 0 или 10/Half)'; d = 'Смотрим только правую цифру после «=», ошибки вручную не сбрасываем! Переподключаем кабель → не помогло → СЗ на СИ.'; }
+      else if (delta === 'flop') { t = '📉 Port Flop Check: 9 − 1 = 8 (≥ 3!)'; d = 'Вычитаем перезагрузки клиента (9 − 1 = 8 ≥ 3). Сверяем время разрывов (±1 ч) → совпадает → СЗ на СИ.'; }
+      else if (delta === 'trunk100' && proto === 'dhcp100plus') { t = '🔧 Магистральный порт 100 при тарифе 100+'; d = 'Магистраль 100 Мбит/с ограничивает тариф 100+ → СЗ на СИ.'; }
+      else if (mismatch100plus) { t = '⚡ Порт 100 Full при тарифе 100+!'; d = 'Проверь: 1) заявку «Переключение 100+» (8 жил); 2) гигабитность WAN роутера (не TP-Link WR844!); 3) тест WAN→LAN (в LAN 1000, в WAN 100 = неисправен WAN).'; }
+      else if (mac === 'multi') { t = '🔀 Несколько MAC за портом'; d = 'Проверяем схему (кабель в WAN? не режим AP?) → линк → настройки роутера.'; }
+      else if (mac === 'foreign') { t = '🕵️ Чужой MAC за портом (красный)'; d = 'Отключаем кабель из WAN и кликаем Oper status. Упал → наш клиент. Нет реакции → ветка Нет EQM.'; }
+      else if (mac === 'none') { t = '❓ Нет MAC за портом'; d = 'Перезапуск порта → схема → тест WAN→LAN (нет MAC → СЗ на СИ; появился → перенастройка роутера).'; }
       else {
-        t = 'Параметры порта в норме. Проверь лог ошибок';
-        d = 'При Reject due ban PPPoE в этой ветке предусмотрен перевод на PPPoE. Если записи нет, проверь локаут и неавторизованные сессии IPoE. Сравни MAC клиента, MAC коммутатора и порт. ' +
-          (proto === 'dhcp' ? 'Затем проверь портал и Dynamic IP.' : 'Затем проверь настройки PPPoE, запись «Неверный пароль», чёрный список IPoE и сессии соседей.');
+        t = '✅ Параметры порта в норме. Проверь лог ошибок и сессию';
+        d = 'При Reject due ban PPPoE → перевод на PPPoE. Нет записи → локаут → неавторизованные сессии IPoE. ' +
+          (proto === 'pppoe' ? 'Затем настройки PPPoE, «Неверный пароль», ЧС IPoE и сессии соседей.' : 'Затем start.dom.ru и Dynamic IP (при низкой скорости → VPN / Wi-Fi / Test.exe).');
       }
-      document.getElementById('eqm-verdict').innerHTML = `<div class="text-xs font-bold uppercase text-[var(--primary)]">Подсказка по блок-схеме (${proto.toUpperCase()})</div><div class="text-sm font-bold">${t}</div><p class="text-xs text-[var(--muted-foreground)]">${d}</p>`;
+      document.getElementById('eqm-verdict').innerHTML = `<div class="text-xs font-bold uppercase text-[var(--primary)]">Подсказка по блок-схеме (${proto === 'dhcp100plus' ? 'DHCP 100+' : proto.toUpperCase()})</div><div class="text-sm font-bold">${t}</div><p class="text-xs text-[var(--muted-foreground)]">${d}</p>`;
     }
     ['eqm-proto', 'eqm-status', 'eqm-mac', 'eqm-speed', 'eqm-delta'].forEach(id => document.getElementById(id).addEventListener('change', renderEqmMain));
     document.getElementById('eqm-btn-reboot').addEventListener('click', () => { document.getElementById('eqm-action-toast').textContent = '✓ Порт 9 перезапущен. Проверь, появилась ли сессия и ушли ли отклонения.'; });
@@ -1371,11 +1450,16 @@ EQM и ВебАРМ
     renderEqmMain();
 
     const SESS_DATA = {
-      active: '<b>Активная сессия:</b> Логин <code>w9512345</code> · IP <code>95.79.42.118</code> (белый) · MAC <code>50-C7-BF-BB-24-56</code> · Профиль <code>Standard</code>.<br/><b>Действие:</b> нажимаем «Отключить сессию» (убийство сессии) → ждём 1–2 мин → перезагружаем роутер.',
-      none: '<b>Нет активной сессии.</b><br/><b>Действие:</b> перезагружаем роутер по питанию → если сессия не поднялась, запускаем диагностику EQM.',
-      redirect: '<b>Сессия с закрытым доступом:</b> IP <code>172.16.45.12</code> (серый!) · Профиль <code>redirect</code>.<br/><b>Причина:</b> чаще всего <b>неоплата</b> или <b>новое устройство / первое подключение</b> (авторизация на <code>start.dom.ru</code>).',
-      ban: '<b>Reject due ban PPPoE</b> — отклонена попытка PPPoE. Сравни тип в ВебАРМ с WAN. При MAC клиента и исправном порте в PDF указан перевод на PPPoE. Если данных EQM нет и в ВебАРМ DHCP, сначала уточни модель роутера.',
-      unauth: '<b>Неавторизованные сессии IPoE:</b> MAC <code>50-C7-BF-BB-24-56</code> · MAC коммутатора <code>34:08:04:9E:69:C5</code> · Порт <code>9</code>.<br/><b>Действие:</b> сверяем с EQM → нажимаем <b>«Привязать опцию 82»</b>.'
+      active: '<b>Активная сессия:</b> Логин <code>v2145122</code> · IP <code>100.96.231.2</code> · MAC <code>dc:e3:05:18:64:3d</code> · Профиль <code>SLA_P5L0N198</code>.<br/><b>Действие:</b> нажимаем оранжевую кнопку «Отключить сессию» → ждём 1–2 мин → перезагружаем роутер по питанию.',
+      none: '<b>Нет активной сессии.</b><br/><b>Действие:</b> перезагружаем роутер по питанию (НЕ Reset!) → если сессия не поднялась, запускаем диагностику EQM.',
+      redirect: '<b>Сессия с закрытым доступом:</b> IP <code>172.16.45.12</code> · Профиль <code>SLA-REDIRECT-*</code>.<br/><b>Причина:</b> неоплата (ДЗ), неактивированный тариф или новое устройство → авторизация на <code>start.dom.ru</code>.',
+      ban: '<b>Reject due ban PPPoE</b> — отклонена попытка PPPoE. При MAC клиента и исправном порте → «Перевод на PPPoE». Если нет данных EQM и в ВебАРМ DHCP — сначала уточни модель роутера.',
+      unauth: '<b>Неавторизованные сессии IPoE:</b> MAC <code>50-C7-BF-BB-24-56</code> · MAC коммутатора <code>34:08:04:9E:69:C5</code> · Порт <code>9</code>.<br/><b>Действие:</b> сверяем с EQM → привязываем опцию 82.',
+      lost: '<b>Lost-Carrier / Lost-Service / NAS-* (≥3 за 24ч):</b> физический обрыв (кабель, свет, скачок напряжения) или сброс BRAS → <b>СЗ на СИ</b> (сверь с соседями).',
+      timeout: '<b>Session-Timeout (ровные интервалы 600 сек):</b> истёк лимит сессии / нет продления IP. Проверь профиль <code>SLA-REDIRECT-*</code> (долг/неактивен ТП). Обычный профиль + ровно 600с → <b>СЗ на СИ</b>.',
+      userreq: '<b>User-Request (≥3 за 24ч):</b> завершение со стороны клиента/роутера. Считаем <code>Port Flop Check − перезагрузки клиента</code> (порог ≥3 + сверка времени → <b>СЗ на СИ</b>). При прямом кабеле проверь <code>DoS detected</code>.',
+      adminreset: '<b>Admin-Reset (≥3 за 24ч):</b> сначала сверь <code>scheduled PoD / shadow pod</code>. Иначе 3 сценария:<br/>1) <b>Разные ТД + разные MAC</b> → смена пароля в «Мой Дом.ру» + привязка MAC.<br/>2) <b>1 ТД + разные MAC</b> → кабель в LAN или режим «Точка доступа» (AP).<br/>3) <b>1 ТД + 1 MAC</b> → <code>Check double sessions</code> / наложение по времени → <b>СЗ на ААО</b>.',
+      chop: '<b>Chop-Monthly:</b> плановый профилактический разрыв <b>1-го числа в 00:00</b> для обновления атрибутов тарифа. <b>Не неисправность!</b>'
     };
     function renderSess(k) {
       document.querySelectorAll('.sess-btn').forEach(b => { b.className = b.dataset.sess === k ? 'sess-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer' : 'sess-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer'; });
